@@ -1,0 +1,21 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing the two great branches of Reinforcement Learning: **Value-based (가치 기반)** and **Policy-based (정책 기반)** diverging gracefully from a shared Reinforcement Learning origin.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet and the central wooden signpost pedestal. NO room backgrounds, NO landscapes/skies, NO borders, NO slide frames, NO boxes around the edges.
+- **Centerpiece (Two Great Branches Signpost & Streams)**:
+  - **Center Origin**: A charming carved warm-wood and antique-brass signpost pillar standing in the center with a clean central brass plaque reading strictly `"강화학습"`.
+  - **Left Branch (Value-based)**: Extending gracefully to the left from the central pillar is a luminous sky-blue wooden directional sign arrow reading cleanly `"가치 기반"` with neat smaller sub-label `"Value-based"`, accompanied by a glowing azure medallion reading `"Q(s, a)"` and a couple of tiny sparkling golden score coins.
+  - **Right Branch (Policy-based)**: Extending gracefully to the right from the central pillar is a luminous warm-amber wooden directional sign arrow reading cleanly `"정책 기반"` with neat smaller sub-label `"Policy-based"`, accompanied by a glowing golden-coral medallion reading `"π(a|s)"` and a cute miniature brass steering wheel icon.
+- **Professor Hojin (Center-Back behind/beside Pillar)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly just behind and slightly beside the signpost, smiling brightly with both open hands gesturing gracefully toward the left and right branches.
+- **Dorothy (Left Foreground)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Standing happily on the left beneath the `"가치 기반"` sign, looking up excitedly and pointing gently toward the `"Q(s, a)"` medallion.
+- **Jiny (Right Foreground)**: ONE adorable black-and-white cow-pattern tuxedo Korean shorthair cat with bright olive-green eyes, baby pink button nose, miniature round wire-rim scholar glasses, and a neat red collar with a tiny gold bell. Sitting happily on the right beneath the `"정책 기반"` sign, raising one little paw toward the `"π(a|s)"` medallion.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE cat (Jiny, black-and-white tuxedo Korean shorthair with glasses & red collar) and NO dogs.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact crisp labels appear: `"강화학습"`, `"가치 기반"`, `"Value-based"`, `"Q(s, a)"`, `"정책 기반"`, `"Policy-based"`, and `"π(a|s)"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

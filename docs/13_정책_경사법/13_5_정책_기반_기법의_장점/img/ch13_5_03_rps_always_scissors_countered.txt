@@ -1,0 +1,17 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing why a deterministic agent loses completely in Rock-Paper-Scissors (`가위바위보: 패턴 간파!`): Tinny stubbornly plays Scissors every single time (`매번 가위 100%`), so Dorothy easily reads the pattern and beats Tinny every round with Rock (`바위로 완벽 제압!`), while Referee Jiny holds up the `0 : 5` losing score.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Top Header Label**: Crisp dark-teal hand-lettering centered cleanly near the top: `"가위바위보: 패턴 간파!"`.
+- **Tinny (Left, Predictable Loser Pose)**: A cute small bipedal humanoid robot with a warm matte silver tin chassis, white ceramic enamel shoulder/chest plates, antique brass servo joints, retro monitor head displaying shocked surprised `O_O` cyan LED dot-matrix eyes, a brass coiled spring antenna topped with a glowing bulb, and a circular chest window showing tiny brass cogs and a glowing amber heart core. Extending its right hand forward in a rigid **Scissors (two-finger V)** gesture. Floating cleanly above Tinny is a neat coral-red label: `"매번 가위 100%"`.
+- **Dorothy (Right, Clever Winner Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Grinning playfully with a confident wink as she thrusts forward a winning **Rock (closed fist)** gesture right across from Tinny's scissors, with tiny golden victory sparkles! Floating cleanly above Dorothy is a crisp emerald-gold label: `"바위로 완벽 제압!"`.
+- **Jiny (Bottom-Center Foreground, Referee Pose)**: ONE adorable black-and-white cow-pattern tuxedo Korean shorthair cat with bright olive-green eyes, baby pink button nose, miniature round wire-rim scholar glasses, and a neat red collar with a tiny gold bell. Sitting neatly between Tinny and Dorothy in the foreground, holding up a small warm wooden score paddle reading strictly `"0 : 5"` with an amused expression.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE cat (Jiny, black-and-white tuxedo Korean shorthair with glasses & red collar) and NO dogs.
+  - Only the exact four crisp labels appear: `"가위바위보: 패턴 간파!"`, `"매번 가위 100%"`, `"바위로 완벽 제압!"`, and `"0 : 5"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

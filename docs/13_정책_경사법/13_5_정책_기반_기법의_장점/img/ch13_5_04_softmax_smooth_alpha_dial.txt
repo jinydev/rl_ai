@@ -1,0 +1,20 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing **Softmax smooth probability transition (`소프트맥스 (Softmax)` / `부드러운 확률 전이`)**: Dorothy gently turns a precision brass learning-rate dial (`α`) so action probabilities glide calmly from `50.1% / 49.9%` to `50.2% / 49.8%` without any sudden jump.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet, stool, and wooden console base. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Top Header Label**: Crisp dark-teal hand-lettering centered cleanly near the top: `"소프트맥스 (Softmax)"` with neat emerald-green Korean subtitle right below: `"부드러운 확률 전이"`.
+- **Centerpiece (Precision Brass Dimmer Console)**: Standing cleanly in the center is a charming warm-wood and antique-brass fine-tuning probability console:
+  - Upper glowing display shows a silky-smooth emerald-to-blue horizontal balance strip transitioning gently with two crisp readouts connected by a small golden arrow: `"50.1% : 49.9%"` → `"50.2% : 49.8%"`.
+  - Lower center features a sleek gleaming brass rotary dimmer knob clearly engraved `"α"` with soft glowing curved motion arcs showing a tiny, gentle micro-turn!
+- **Dorothy (Left, Delicate Turning Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Smiling serenely as she gently turns the smooth `"α"` brass knob with her fingertips.
+- **Jiny (Right, Approving Pose)**: ONE adorable black-and-white cow-pattern tuxedo Korean shorthair cat with bright olive-green eyes, baby pink button nose, miniature round wire-rim scholar glasses, and a neat red collar with a tiny gold bell. Standing happily on a small wooden footstool on the right, nodding calmly with a pleased smile toward the smooth `"50.2% : 49.8%"` display.
+- **Toto (Bottom-Left Foreground)**: ONE small, fluffy bichon-maltese mix puppy with a strictly uniform solid warm milk-white / cream-white curly coat (ZERO spots, ZERO patches), glossy black button nose, round black button eyes, and a neat sky-blue neckerchief bandana tied around its neck. Sitting calmly and happily beside Dorothy's ruby red sneakers.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE cat (Jiny, black-and-white tuxedo Korean shorthair with glasses & red collar) and ONE dog (Toto, uniform solid cream-white with NO spots).
+  - Only the exact crisp labels appear: `"소프트맥스 (Softmax)"`, `"부드러운 확률 전이"`, `"50.1% : 49.9%"`, `"50.2% : 49.8%"`, and `"α"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

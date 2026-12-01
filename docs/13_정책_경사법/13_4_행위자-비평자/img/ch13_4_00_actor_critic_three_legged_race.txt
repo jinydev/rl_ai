@@ -1,0 +1,20 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing **Actor-Critic (행위자-비평자)** as the joyful fusion of Policy-based and Value-based RL: **Dorothy (Actor — Policy `π(a|s)`)** and **Tinny (Critic — Value `V(s)`)** running together in perfect sync in a cheerful **three-legged race (2인 3각 경기)** while Professor Hojin cheers them on.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet. NO room backgrounds, NO outdoor track/sky, NO borders, NO slide frames, NO boxes around the edges.
+- **Top Title Label**: Crisp emerald-teal celebratory hand-lettering centered cleanly near the top: `"Actor-Critic"` with neat Korean hand-lettering right below it: `"행위자-비평자"`.
+- **Center-Left Action Duo (Three-Legged Race — 2인 3각)**:
+  - **Dorothy (Left Runner — Actor)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Running forward enthusiastically with one arm around Tinny's shoulder and her outer arm pumping dynamically. Floating cleanly above her head is a warm amber-gold badge label reading strictly `"행위자 (Actor)"` and `"π(a|s)"`.
+  - **Tinny (Right Runner — Critic)**: A cute bipedal humanoid robot about the same height as Dorothy, with a warm matte silver tin chassis, white ceramic enamel shoulder/chest plates, antique brass servo joints, retro monitor head displaying happy beaming cyan LED dot-matrix eyes, a brass coiled spring antenna topped with a glowing bulb, and a circular chest window showing tiny brass cogs and a glowing amber heart core. Striding joyfully in perfect unison beside Dorothy, holding up a tiny glowing blue evaluation scorecard in its outer hand. Floating cleanly above Tinny's head is a sky-blue badge label reading strictly `"비평자 (Critic)"` and `"V(s)"`.
+  - **The Bond**: Dorothy's right ankle and Tinny's left ankle are neatly tied together with a bright gleaming golden silk ribbon bow, with tiny golden sparkles and gentle motion curves showing effortless, harmonious teamwork!
+- **Professor Hojin (Right Background, Cheering Coach)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the right, smiling widely while cheering them on with one hand raised encouragingly.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - NO cats and NO dogs in this scene.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact crisp labels appear: `"Actor-Critic"`, `"행위자-비평자"`, `"행위자 (Actor)"`, `"π(a|s)"`, `"비평자 (Critic)"`, and `"V(s)"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

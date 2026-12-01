@@ -1,0 +1,22 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing factoring the baseline `b(S)` outside the summation `Σₐ`: because `b(S)` depends only on state `S` and is completely independent of action `a`, Dorothy cleanly lifts the `b(S)` crystal block out of the `Σₐ` summation archway and places it in front (`b(S) · Σₐ`).
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet and the archway base. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges, NO chalkboard.
+- **Centerpiece (Factoring `b(S)` Outside `Σₐ`)**:
+  - **Top label**: Neat dark-teal Korean hand-lettering floating cleanly at the top center: `"행동 a와 무관"`.
+  - **Summation Archway (Center)**: A charming sculpted warm-wood and brass giant summation symbol **`Σ`** with a neat small brass subscript **`a`** (`Σₐ`) standing on a compact wooden pedestal. Inside the open curve of `Σₐ`, three small pastel floating action tiles (`a₁`, `a₂`, `a₃`) spin gently.
+  - **Moving `b(S)` Block**: A luminous emerald-and-gold crystal cube clearly labeled strictly `"b(S)"` being lifted smoothly out from inside the `Σₐ` archway to the left-front side along a graceful glowing golden curved dotted arrow!
+  - **Bottom Summary Label**: Crisp warm-gold lettering floating cleanly near the bottom center reading strictly `"b(S) · Σₐ"`.
+- **Dorothy (Left, Action Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Smiling cheerfully as she holds the glowing emerald-gold `"b(S)"` cube with both hands just outside the left side of the `Σₐ` archway.
+- **Professor Hojin (Right, Encouraging Pose)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the right, smiling approvingly and gesturing with one open hand toward Dorothy pulling `"b(S)"` outside `Σₐ`.
+- **Tinny (Bottom-Right Foreground)**: A cute small bipedal humanoid robot with a warm matte silver tin chassis, white ceramic enamel shoulder/chest plates, antique brass servo joints, retro monitor head displaying happy smiling cyan LED dot-matrix eyes, a brass coiled spring antenna topped with a glowing bulb, and a circular chest window showing tiny brass cogs and a glowing amber heart core. Standing happily beside Professor Hojin's grey sneakers, raising both little robot hands in cheer.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - NO cats and NO dogs in this scene.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact crisp labels appear: `"행동 a와 무관"`, `"b(S)"`, `"Σₐ"`, `"a₁"`, `"a₂"`, `"a₃"`, and `"b(S) · Σₐ"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

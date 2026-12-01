@@ -631,6 +631,10 @@
 
 <p>앞서 13.2절에서 우리는 인과율(Causality)을 적용해 시점 <em>t</em> 이전의 무관한 과거 보상 노이즈를 제거한 REINFORCE를 완성했습니다.</p>
 
+<p><img src="img/ch13_3_00_recap_reinforce_causality.png" alt="그림 13-3-0: 인과율을 적용해 시점 t 이전의 과거 보상 노이즈를 제거하고 미래 수익 G_t 중심의 REINFORCE를 완성한 복습" /></p>
+
+<p><em>그림 13-3-0: 인과율을 적용해 시점 t 이전의 과거 보상 노이즈를 제거하고 미래 수익 G_t 중심의 REINFORCE를 완성한 복습</em></p>
+
 <hr />
 
 <p>하지만 REINFORCE는 여전히 몬테카를로 방식을 취하고 있어, 에피소드 길이가 길어지거나 환경의 확률적 변동성이 클 때 여전히 <strong>높은 분산(Variance)</strong>에 시달립니다.</p>
@@ -641,7 +645,12 @@
 
 <hr />
 
-<p>이번 절에서는 정책 경사의 참된 기댓값(Bias = 0)은 100% 온전히 보존하면서도, 샘플의 분산만을 드라마틱하게 깎아내는 마법 같은 기술인 <strong>베이스라인(Baseline)</strong>을 소개합니다.</p>
+<p>이번 절에서는 이 높은 분산 문제를 해결하는 마법 같은 기술인 <strong>베이스라인(Baseline)</strong>을 소개합니다.</p>
+
+<ul>
+  <li><strong>기댓값은 100% 보존 (<code class="language-plaintext highlighter-rouge">Bias = 0</code>)</strong>: 정책 경사의 참된 학습 방향은 조금도 틀어지지 않습니다.</li>
+  <li><strong>분산만 극적으로 감소 (<code class="language-plaintext highlighter-rouge">Variance ↓</code>)</strong>: 학습을 흔드는 샘플 간 변동성(노이즈)만 깔끔하게 깎아냅니다.</li>
+</ul>
 
 <p><img src="img/ch13_3_01_baseline_intro_magic.png" alt="그림 13-3-2: 편향은 0으로 보존하면서 분산만을 극적으로 낮추는 베이스라인 프리즘" /></p>
 
@@ -651,7 +660,9 @@
 
 <h2 id="1331-베이스라인의-직관적-아이디어-예측값을-빼면-분산이-줄어든다">13.3.1 베이스라인의 직관적 아이디어: 예측값을 빼면 분산이 줄어든다</h2>
 
-<p>쉬운 일상 예시로 베이스라인의 위력을 먼저 체감해 보겠습니다. 세 학생 A, B, C가 어떤 시험을 치렀고 각각 90점, 40점, 50점을 받았다고 가정해 보죠.</p>
+<p>쉬운 일상 예시로 베이스라인의 위력을 먼저 체감해 보겠습니다. </p>
+
+<p>세 학생 A, B, C가 어떤 시험을 치렀고 각각 90점, 40점, 50점을 받았다고 가정해 보죠.</p>
 
 <table>
   <thead>
@@ -690,14 +701,27 @@
 <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">원 점수의 분산:</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">var</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
 
 
+
+
+
+
 </code></pre></div></div>
+
+<p>결과</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>원 점수의 분산: 466.6666666666667
 
 
+
+
+
+
 </code></pre></div></div>
 
-<p>원 점수의 분산은 약 466.67로 매우 큽니다. 데이터 편차가 심하기 때문입니다.</p>
+<hr />
+
+<p>원 점수의 분산은 약 466.67로 매우 큽니다.<br />
+데이터 편차가 심하기 때문입니다.</p>
 
 <p><img src="img/ch13_3_01_raw_score_variance_explosion.png" alt="그림 13-3-4: 원점수의 극심한 데이터 산포와 거대한 분산(466.67) 경고" /></p>
 
@@ -737,12 +761,22 @@
 <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">편차 데이터의 분산:</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">var</span><span class="p">(</span><span class="n">diff</span><span class="p">))</span>
 
 
+
+
+
 </code></pre></div></div>
+
+<p>결과</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>편차 데이터의 분산: 32.666666666666664
 
 
+
+
+
 </code></pre></div></div>
+
+<hr />
 
 <p>놀랍게도 분산이 466.67에서 <strong>32.67</strong>로 무려 14배 이상 격감했습니다!</p>
 
@@ -766,7 +800,15 @@
 
 <h2 id="1332-베이스라인을-적용한-정책-경사-정리">13.3.2 베이스라인을 적용한 정책 경사 정리</h2>
 
-<p>이제 이 통계적 지혜를 REINFORCE 목적식에 그대로 이식해 보겠습니다. 13.2절의 REINFORCE는 다음 수식으로 표현되었습니다:</p>
+<p>이제 이 통계적 지혜를 REINFORCE 목적식에 그대로 이식해 보겠습니다.</p>
+
+<p><img src="img/ch13_3_02_transplant_baseline_into_reinforce.png" alt="그림 13-3-7-A: 기존 REINFORCE의 높은 분산 문제를 해결하기 위해 베이스라인(Baseline - b(s)) 모듈을 목적식에 이식하는 모습" /></p>
+
+<p><em>그림 13-3-7-A: 기존 REINFORCE의 높은 분산 문제를 해결하기 위해 베이스라인(Baseline - b(s)) 모듈을 목적식에 이식하는 모습</em></p>
+
+<hr />
+
+<p>13.2절의 REINFORCE는 다음 수식으로 표현되었습니다:</p>
 
 \[\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^T G_t \nabla_\theta \log \pi_\theta(A_t \mid S_t) \right]\]
 
@@ -788,7 +830,9 @@
 
 <hr />
 
-<p>여기서 빼주는 항 $b(S_t)$ 를 <strong>베이스라인(Baseline)</strong> 이라고 부릅니다. 놀랍게도 $b(S_t)$ 가 행동 $A_t$ 에 의존하지 않고 오직 상태 $S_t$ 에만 의존하는 함수라면, <strong>어떤 함수를 가져다 써도 정책 경사의 기댓값은 전혀 변하지 않습니다!</strong></p>
+<p>여기서 빼주는 항 $b(S_t)$ 를 <strong>베이스라인(Baseline)</strong> 이라고 부릅니다. </p>
+
+<p>놀랍게도 $b(S_t)$ 가 행동 $A_t$ 에 의존하지 않고 오직 상태 $S_t$ 에만 의존하는 함수라면, <strong>어떤 함수를 가져다 써도 정책 경사의 기댓값은 전혀 변하지 않습니다!</strong></p>
 
 <p><img src="img/ch13_3_02_any_state_baseline_valid.png" alt="그림 13-3-10: 상태 의존 함수라면 어떤 기준선을 사용해도 기댓값이 보존되는 원리" /></p>
 
@@ -810,9 +854,31 @@
 &amp;= b(S_t) \cdot 0 = 0
 \end{aligned}\]
 
+<p><img src="img/ch13_3_02_baseline_term_collapses_to_zero.png" alt="그림 13-3-10-A: 행동 확률 총합 1의 미분이 0이 되어 베이스라인 항의 기댓값 b(S)·0 = 0으로 소거되는 3단계 전개" /></p>
+
+<p><em>그림 13-3-10-A: 행동 확률 총합 1의 미분이 0이 되어 베이스라인 항의 기댓값 b(S)·0 = 0으로 소거되는 3단계 전개</em></p>
+
 <hr />
 
-<p>여기서 로그 미분법 공식 ($\nabla \log f = \nabla f / f$)에 의해 $\pi_\theta(a \mid S_t) \cdot \nabla_\theta \log \pi_\theta(a \mid S_t) = \nabla_\theta \pi_\theta(a \mid S_t)$ 가 됩니다. 또한 $b(S_t)$ 는 행동 $a$ 와 무관하므로 시그마 밖으로 묶어낼 수 있습니다. 모든 가능한 행동 확률의 합은 정의상 항상 1입니다 ($\sum_a \pi_\theta(a \mid S_t) = 1$). 상수 1의 기울기는 0입니다.</p>
+<p>여기서 로그 미분법 공식 ($\nabla \log f = \nabla f / f$)에 의해 $\pi_\theta(a \mid S_t) \cdot \nabla_\theta \log \pi_\theta(a \mid S_t) = \nabla_\theta \pi_\theta(a \mid S_t)$ 가 됩니다.</p>
+
+<p><img src="img/ch13_3_02_log_derivative_cancel_pi.png" alt="그림 13-3-10-B: 로그 미분법 공식(∇ log f = ∇f / f)으로 분모·분자의 π가 약분되어 ∇π만 남는 원리" /></p>
+
+<p><em>그림 13-3-10-B: 로그 미분법 공식(∇ log f = ∇f / f)으로 분모·분자의 π가 약분되어 ∇π만 남는 원리</em></p>
+
+<hr />
+
+<p>또한 $b(S_t)$ 는 행동 $a$ 와 무관하므로 시그마 밖으로 묶어낼 수 있습니다.</p>
+
+<p><img src="img/ch13_3_02_factor_bs_outside_sigma.png" alt="그림 13-3-10-C: 행동 a와 무관한 상태 의존 함수 b(S)를 시그마(Σ_a) 밖으로 깔끔하게 묶어내는 모습" /></p>
+
+<p><em>그림 13-3-10-C: 행동 a와 무관한 상태 의존 함수 b(S)를 시그마(Σ_a) 밖으로 깔끔하게 묶어내는 모습</em></p>
+
+<hr />
+
+<p>모든 가능한 행동 확률의 합은 정의상 항상 1입니다 ($\sum_a \pi_\theta(a \mid S_t) = 1$). </p>
+
+<p>상수 1의 기울기는 0입니다.</p>
 
 <p><img src="img/ch13_3_02_baseline_expectation_zero_proof.png" alt="그림 13-3-11: 행동 확률 총합이 1이므로 상수의 미분이 0이 되는 수학적 유도 과정" /></p>
 
@@ -821,7 +887,15 @@
 <hr />
 
 <p><strong>증명 종료!</strong><br />
-베이스라인 항의 기댓값은 완전히 0이 되므로, 목적 함수의 기울기 $\nabla_\theta J(\theta)$ 에 단 1%의 편향(Bias)도 주지 않습니다. 그러면서도 $(G_t - b(S_t))$ 의 분산은 획기적으로 낮아지게 됩니다.</p>
+베이스라인 항의 기댓값은 완전히 0이 되므로, 목적 함수의 기울기 $\nabla_\theta J(\theta)$ 에 단 1%의 편향(Bias)도 주지 않습니다.</p>
+
+<p><img src="img/ch13_3_02_zero_bias_true_gradient_compass.png" alt="그림 13-3-11-A: 증명 종료! 베이스라인을 차감해도 목적 함수의 기울기 ∇J(θ)가 단 1%의 편향(Bias = 0%) 없이 정북 방향을 가리키는 나침반" /></p>
+
+<p><em>그림 13-3-11-A: 증명 종료! 베이스라인을 차감해도 목적 함수의 기울기 ∇J(θ)가 단 1%의 편향(Bias = 0%) 없이 정북 방향을 가리키는 나침반</em></p>
+
+<hr />
+
+<p>그러면서도 $(G_t - b(S_t))$ 의 분산은 획기적으로 낮아지게 됩니다.</p>
 
 <p><img src="img/ch13_3_02_proof_complete_zero_bias_trophy.png" alt="그림 13-3-12: 증명 완료(Q.E.D.)! 단 1%의 편향도 없이 분산만을 줄인 승리" /></p>
 
@@ -839,7 +913,12 @@
 
 <hr />
 
-<p>수학적으로 분산을 최소화하는 최적의 베이스라인은 바로 <strong>현재 상태의 기대 수익을 나타내는 상태 가치 함수 $V^{\pi_\theta}(S_t)$</strong> 입니다!</p>
+<p>앞선 시험 예시에서 <strong>예상 평균 점수</strong>를 기준선으로 뺐을 때 분산이 크게 줄었던 것처럼, 강화학습에서 분산을 가장 효과적으로 줄여주는 기준선은 <strong>상태 가치 함수 $V^{\pi_\theta}(S_t)$</strong> 입니다.</p>
+
+<ul>
+  <li><strong>$V(S_t)$의 의미</strong>: 현재 상태 $S_t$ 에서 <strong>평소 평균적으로 얻을 것으로 기대되는 수익</strong>입니다.</li>
+  <li><strong>적용 효과</strong>: 기준선 $b(S_t)$ 자리에 $V(S_t)$ 를 대입하면, 실제 얻은 수익 $G_t$ 가 <strong>“평소 평균보다 얼마나 더 잘했는지(또는 못했는지)”</strong> 만 깔끔하게 남게 됩니다.</li>
+</ul>
 
 \[\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^T (G_t - V(S_t)) \nabla_\theta \log \pi_\theta(A_t \mid S_t) \right]\]
 
@@ -851,16 +930,17 @@
 
 <hr />
 
-<p>여기서 가중치 항인 $(G_t - V(S_t))$ 를 주목해 주십시오. 이 항은 강화학습에서 대단히 중요한 개념인 <strong>이점(Advantage, $A(s, a)$)</strong> 의 몬테카를로 추정량입니다:</p>
+<p>여기서 가중치 항인 $(G_t - V(S_t))$ 를 주목해 주십시오. </p>
+
+<p>이 항은 강화학습에서 대단히 중요한 개념인 <strong>이점(Advantage, $A(s, a)$)</strong> 의 몬테카를로 추정량입니다:</p>
 
 \[A(S_t, A_t) = G_t - V(S_t)\]
 
 <p>[식 13.11] 이점(Advantage)의 개념 (실제 얻은 결과 - 그 상태에서 평균적으로 기대했던 결과)</p>
 
-<hr />
+<p><img src="./img/02_baseline_variance_reduction.jpg" alt="그림 13-6 베이스라인을 통한 분산 저감과 상대적 이점 구조" /></p>
 
-<p><strong>그림 13-6</strong> 가치 함수 기준선 $V(S)$ 를 빼줌으로써 평균보다 뛰어난 행동만 선별 강화하고 양수 보상 쏠림을 방지하는 베이스라인의 원리<br />
-<img src="./img/02_baseline_variance_reduction.jpg" alt="그림 13-6 베이스라인을 통한 분산 저감과 상대적 이점 구조" /></p>
+<p><strong>그림 13-6</strong> 가치 함수 기준선 $V(S)$ 를 빼줌으로써 평균보다 뛰어난 행동만 선별 강화하고 양수 보상 쏠림을 방지하는 베이스라인의 원리</p>
 
 <hr />
 
@@ -874,10 +954,10 @@
 
 <hr />
 
-<ul>
-  <li><strong>베이스라인이 없을 때:</strong><br />
-모든 시점의 보상이 양수이므로 $G_t &gt; 0$ 입니다. 따라서 에이전트가 어떤 멍청한 실수를 저질렀더라도, 에피소드가 우연히 조금 길게 이어졌다면 그 실수 행동의 확률조차 강제로 상승합니다! 모든 행동의 확률이 함께 올라가기 때문에 최적 행동을 가려내는 데 엄청난 양의 시행착오가 낭비됩니다.</li>
-</ul>
+<h4 id="베이스라인이-없을-때">베이스라인이 없을 때:</h4>
+<p>모든 시점의 보상이 양수이므로 $G_t &gt; 0$ 입니다. 따라서 에이전트가 어떤 멍청한 실수를 저질렀더라도, 에피소드가 우연히 조금 길게 이어졌다면 그 실수 행동의 확률조차 강제로 상승합니다!</p>
+
+<p>모든 행동의 확률이 함께 올라가기 때문에 최적 행동을 가려내는 데 엄청난 양의 시행착오가 낭비됩니다.</p>
 
 <p><img src="img/ch13_3_03_without_baseline_mistakes_reinforced.png" alt="그림 13-3-16: 베이스라인 부재 시 오래 버텼다는 이유로 엉뚱한 실수가 강화되는 오류" /></p>
 
@@ -885,14 +965,11 @@
 
 <hr />
 
+<h5 id="베이스라인-vs_t-을-적용했을-때">베이스라인 $V(S_t)$ 을 적용했을 때:</h5>
+<p>현재 상태에서 평균적으로 50스텝을 버틸 수 있었다면 $V(S_t) \approx 50$ 입니다.</p>
 <ul>
-  <li><strong>베이스라인 $V(S_t)$ 을 적용했을 때:</strong><br />
-현재 상태에서 평균적으로 50스텝을 버틸 수 있었다면 $V(S_t) \approx 50$ 입니다.
-    <ul>
-      <li>만약 이번 행동으로 70스텝을 버텼다면: $G_t - V(S_t) = 70 - 50 = \mathbf{+20}$ (기대 이상! 확률 대폭 상향)</li>
-      <li>만약 이번 행동으로 20스텝만에 넘어져버렸다면: $G_t - V(S_t) = 20 - 50 = \mathbf{-30}$ (기대 이하! 실수이므로 확률 하향)</li>
-    </ul>
-  </li>
+  <li>만약 이번 행동으로 70스텝을 버텼다면: $G_t - V(S_t) = 70 - 50 = \mathbf{+20}$ (기대 이상! 확률 대폭 상향)</li>
+  <li>만약 이번 행동으로 20스텝만에 넘어져버렸다면: $G_t - V(S_t) = 20 - 50 = \mathbf{-30}$ (기대 이하! 실수이므로 확률 하향)</li>
 </ul>
 
 <p><img src="img/ch13_3_03_relative_advantage_plus20_minus30.png" alt="그림 13-3-17: 기대치 V(s)=50 대비 상대적 성과 판정: +20(칭찬)과 -30(벌점)" /></p>
@@ -901,7 +978,12 @@
 
 <hr />
 
-<p>이처럼 베이스라인은 단순히 분산을 줄이는 것을 넘어, <strong>절대적인 보상 크기에 휘둘리지 않고 ‘평균 대비 상대적으로 잘했는가 못했는가’를 기준으로 정책을 똑똑하게 갱신</strong>하도록 만듭니다.</p>
+<p>이처럼 베이스라인의 역할은 단순히 분산을 줄이는 데서 그치지 않습니다.</p>
+
+<ul>
+  <li><strong>절대 점수에 휘둘리지 않음</strong>: 보상이 모두 양수이거나 크기가 들쭉날쭉해도 학습이 흔들리지 않습니다.</li>
+  <li><strong>상대적 평가로 똑똑한 갱신</strong>: 항상 <strong>‘평소 평균보다 잘했는가, 못했는가’</strong> 를 기준으로 진짜 좋은 행동만 정확하게 골라 강화합니다.</li>
+</ul>
 
 <p><img src="img/ch13_3_03_relative_advantage_baseline_chart.png" alt="그림 13-3-18: 베이스라인을 통한 상대적 이점 평가 및 분산 감소 효과" /></p>
 
@@ -925,10 +1007,10 @@
 
 <hr />
 
-<ol>
-  <li><strong>기본 REINFORCE:</strong><br />
-3단계 뒤에 끝나므로 이 상태의 수익은 $G = 3$ 입니다. 순진한 REINFORCE는 이 상태에서 에이전트가 취한 행동 $a$ 에 대해 가중치 +3을 부여하여 행동 확률을 강화합니다. 어차피 3스텝 뒤에 죽을 운명인데, 무의미한 행동의 확률을 올리는 심각한 자원 낭비가 발생합니다.</li>
-</ol>
+<h4 id="1기본-reinforce">1.기본 REINFORCE:</h4>
+<p>3단계 뒤에 끝나므로 이 상태의 수익은 $G = 3$ 입니다. 
+순진한 REINFORCE는 이 상태에서 에이전트가 취한 행동 $a$ 에 대해 가중치 +3을 부여하여 행동 확률을 강화합니다. 
+어차피 3스텝 뒤에 죽을 운명인데, 무의미한 행동의 확률을 올리는 심각한 자원 낭비가 발생합니다.</p>
 
 <p><img src="img/ch13_3_04_vanilla_reinforce_doomed_action_waste.png" alt="그림 13-3-20: 불가피하게 쓰러지는 카트폴에 무의미한 +3 보상을 주는 기본 REINFORCE의 낭비" /></p>
 
@@ -936,12 +1018,12 @@
 
 <hr />
 
-<ol>
-  <li><strong>베이스라인 적용:</strong><br />
-가치 함수가 이 상태를 학습했다면 이미 $V(s) = 3$ 임을 알고 있습니다.<br />
-따라서 실제 가중치는 $G - V(s) = 3 - 3 = 0$ 이 됩니다!<br />
-가중치가 0이므로 정책 네트워크는 쓸데없이 행동 확률을 건드리지 않고 파라미터를 그대로 보존합니다.</li>
-</ol>
+<h4 id="2베이스라인-적용">2.베이스라인 적용:</h4>
+<p>가치 함수가 이 상태를 학습했다면 이미 $V(s) = 3$ 임을 알고 있습니다.</p>
+
+<p>따라서 실제 가중치는 $G - V(s) = 3 - 3 = 0$ 이 됩니다!</p>
+
+<p>가중치가 0이므로 정책 네트워크는 쓸데없이 행동 확률을 건드리지 않고 파라미터를 그대로 보존합니다.</p>
 
 <p><img src="img/ch13_3_04_baseline_zero_weight_for_inevitable.png" alt="그림 13-3-21: G - V(s) = 3 - 3 = 0: 가중치 0으로 쓸데없는 정책 흔들림을 원천 차단" /></p>
 

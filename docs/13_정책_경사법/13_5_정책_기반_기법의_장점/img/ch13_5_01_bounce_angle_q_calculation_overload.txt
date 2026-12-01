@@ -1,0 +1,18 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing how astronomically difficult it is to calculate every ball bounce trajectory and wall reflection angle to predict the exact scalar value `Q(s, a)`: Tinny gets dizzy holding a protractor and calculator in front of a tabletop Breakout/Pong game packed with chaotic criss-crossing reflection-angle lines, while Professor Hojin smiles knowingly.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet and the tabletop game stand legs. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges, NO chalkboard.
+- **Top Header Label**: Crisp coral-red hand-lettering centered cleanly near the top: `"Q(s, a) = ???"` with neat dark-coral Korean hand-lettering right below it: `"반사각 계산 폭주!"`.
+- **Centerpiece (Tangled Bounce-Angle Tabletop Game)**: Standing cleanly in the center on a compact wooden stand is an upright framed retro wooden Breakout/Pong game board showing colorful small pastel bricks at the top, a horizontal wooden paddle at the bottom, and a bright ball bouncing frantically in a dense, tangled geometric web of dotted red and sky-blue trajectory lines ricocheting off the walls at countless sharp angles (with tiny geometric angle arcs along the walls).
+- **Tinny (Left, Overwhelmed Calculator Pose)**: A cute small bipedal humanoid robot with a warm matte silver tin chassis, white ceramic enamel shoulder/chest plates, antique brass servo joints, retro monitor head displaying comical dizzy swirling cyan LED spiral eyes, tiny cute white steam puffs rising gently around its brass spring bulb antenna, and a circular chest window showing tiny brass cogs and a glowing amber heart core. Standing on the left holding a brass protractor in one hand and a little vintage calculator in the other, overwhelmed by all the bounce angles!
+- **Professor Hojin (Right, Explaining Pose)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the right, smiling gently with an understanding expression while gesturing with an open hand toward the chaotic bounce-angle web.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - NO cats and NO dogs in this scene.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact two crisp labels appear: `"Q(s, a) = ???"` and `"반사각 계산 폭주!"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

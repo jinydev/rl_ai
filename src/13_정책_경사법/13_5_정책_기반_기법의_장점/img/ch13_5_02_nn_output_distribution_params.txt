@@ -1,0 +1,22 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing how a policy neural network (`정책 신경망`) outputs the parameters of a continuous probability distribution (`μ`, `σ`) directly from its output layer to smoothly form a Gaussian Policy (`가우스 정책`).
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet and the machine base. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Top Header Label**: Crisp dark-teal hand-lettering centered cleanly near the top: `"연속 확률 분포 모수 출력"`.
+- **Centerpiece (Policy Neural Network Parameter Emitter)**:
+  - **Center-Left Machine**: A charming compact warm-wood and antique-brass scientific machine on short sturdy legs with a clean glowing glass window showing interconnected golden neural-network nodes, with a crisp brass plate reading strictly `"정책 신경망"`.
+  - **Dual Brass Output Nozzles (Center)**: Two sleek horizontal brass output spouts extend from the right side of the `"정책 신경망"` machine:
+    - Upper spout emits a radiant golden glowing crystal orb labeled cleanly `"μ"`.
+    - Lower spout emits a luminous sky-blue glowing crystal orb labeled cleanly `"σ"`.
+  - **Right Side Output (Smooth Bell Curve)**: Swirling golden and sky-blue sparkles from `"μ"` and `"σ"` combine seamlessly in mid-air to form a silky-smooth, glowing emerald-gold Gaussian bell curve above a horizontal axis, with crisp forest-green Korean hand-lettering right beneath the curve: `"가우스 정책"`.
+- **Tinny (Left, Operating Pose)**: A cute small bipedal humanoid robot with a warm matte silver tin chassis, white ceramic enamel shoulder/chest plates, antique brass servo joints, retro monitor head displaying happy smiling cyan LED dot-matrix eyes, a brass coiled spring antenna topped with a glowing bulb, and a circular chest window showing tiny brass cogs and a glowing amber heart core. Standing on the left happily pulling a tiny brass lever on the side of the `"정책 신경망"` machine.
+- **Dorothy (Right, Delighted Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Standing warmly on the right, smiling brightly with sparkling eyes as she gestures happily beneath the smooth glowing `"가우스 정책"` bell curve.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - NO cats and NO dogs in this scene.
+  - Only the exact five crisp labels appear: `"연속 확률 분포 모수 출력"`, `"정책 신경망"`, `"μ"`, `"σ"`, and `"가우스 정책"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

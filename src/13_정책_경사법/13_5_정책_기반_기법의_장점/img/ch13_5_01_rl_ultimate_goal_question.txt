@@ -1,0 +1,19 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration posing the central opening question of Section 13.5.1: **"What is the ultimate goal of an RL agent?" (`강화학습의 궁극적 목표는?`)**, showing Professor Hojin invitingly asking the question while Dorothy and Tinny think curiously in front of a glowing golden bullseye target marked with a shimmering question mark `?`.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet and the wooden target easel legs. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Top Header Label**: Crisp warm dark-teal hand-lettering centered cleanly near the top: `"강화학습의 궁극적 목표는?"`.
+- **Centerpiece (Glowing Bullseye Target Stand)**: Standing cleanly in the center between Dorothy (left) and Professor Hojin (right) is a charming hand-crafted warm-wood easel/tripod holding a colorful concentric archery bullseye target (soft cream, sky-blue, warm coral, and golden center). Floating right over the glowing golden bullseye center is a radiant embossed golden question mark `"?"` surrounded by tiny twinkling sparkles!
+- **Dorothy (Left, Thoughtful Curious Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Tilting her head curiously with one finger gently resting against her cheek/chin in a lively thinking pose while gazing at the glowing `"?"` bullseye.
+- **Tinny (Bottom-Left Foreground, Curious Pose)**: A cute small bipedal humanoid robot with a warm matte silver tin chassis, white ceramic enamel shoulder/chest plates, antique brass servo joints, retro monitor head displaying curious wide cyan LED dot-matrix eyes, a brass coiled spring antenna topped with a glowing bulb, and a circular chest window showing tiny brass cogs and a glowing amber heart core. Standing beside Dorothy's sneakers, tilting its monitor head curiously upward toward the bullseye.
+- **Professor Hojin (Right, Inviting Teacher Pose)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the right, smiling kindly and gesturing with an open welcoming hand toward the glowing `"?"` target as he poses the question.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - NO cats and NO dogs in this scene.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact crisp labels appear: `"강화학습의 궁극적 목표는?"` and `"?"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

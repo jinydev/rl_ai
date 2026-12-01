@@ -1,0 +1,20 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing **Critic (`비평자 (Critic)`) learning**: minimizing the Mean Squared Error (`MSE ↓`) between the `TD 타깃` and its own prediction `V_w(Sₜ)` to steadily boost state-evaluation precision (`평가 정확도 ↑`).
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet, stool, and calibration stand. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Top Header Label**: Crisp sky-blue/teal hand-lettering centered cleanly near the top: `"비평자 (Critic)"`.
+- **Centerpiece (Precision Calibration Dial Stand)**: A charming warm-wood and antique-brass scientific precision meter standing on a compact tripod in the center:
+  - Inside the clean circular dial face, a golden reference needle labeled `"TD 타깃"` and a luminous sky-blue needle labeled `"V_w(Sₜ)"` are converging right together toward alignment, with tiny inward arrows showing the shrinking gap between them!
+  - Floating cleanly beside the dial are two crisp badges: coral-to-teal `"MSE ↓"` and forest-green `"평가 정확도 ↑"`.
+- **Jiny (Left, Tuning Pose)**: ONE adorable black-and-white cow-pattern tuxedo Korean shorthair cat with bright olive-green eyes, baby pink button nose, miniature round wire-rim scholar glasses, and a neat red collar with a tiny gold bell. Standing focused on a small wooden footstool on the left, delicately turning a gleaming brass calibration knob on the side of the meter with both paws to align `"V_w(Sₜ)"` accurately onto `"TD 타깃"`.
+- **Professor Hojin (Right, Approving Pose)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the right, smiling proudly and gesturing with an open hand toward the converging `"MSE ↓"` / `"평가 정확도 ↑"` dial.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE cat (Jiny, black-and-white tuxedo Korean shorthair with glasses & red collar) and NO dogs.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact crisp labels appear: `"비평자 (Critic)"`, `"TD 타깃"`, `"V_w(Sₜ)"`, `"MSE ↓"`, and `"평가 정확도 ↑"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

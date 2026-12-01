@@ -1,0 +1,21 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing the effort to solve REINFORCE's high-variance problem by transplanting the statistical wisdom of a Baseline (`- b(s)`) directly into the REINFORCE engine.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet and the machine base. NO room backgrounds, NO borders, NO slide frames, NO banners, NO boxes around the edges.
+- **Centerpiece (The REINFORCE Engine)**: A charming hand-crafted vintage brass-and-warm-wood scientific machine standing on a compact tripod base in the center. A clean brass nameplate on the front reads strictly `"REINFORCE"`.
+  - **Left side of the machine (The Problem)**: The left side of the machine vibrates with jagged, chaotic red zigzag waves and a few small orange-red sparks shooting out from an overloaded pressure dial whose needle shakes in the red zone. Floating cleanly near the jagged red wave is a small, neat Korean label in dark crimson hand-lettering: `"높은 분산"`.
+  - **Center open core slot (The Transplant)**: A glowing open socket at the heart of the machine receives a luminous emerald-green and warm-gold crystal stabilizer core labeled cleanly `"Baseline - b(s)"`.
+  - **Right side of the machine (The Solution)**: Coming out of the right nozzle of the machine, the chaotic red wave transforms smoothly into a calm, steady, glowing emerald-and-gold horizontal sine wave flowing peacefully to the right, with a small neat Korean label in forest-green hand-lettering: `"분산 감소!"`.
+- **Dorothy (Center-Left, Action Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small round `'STEM HERO'` patch on the bib, an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Leaning forward with focused determination and a bright smile, she uses both hands carefully to plug the glowing `"Baseline - b(s)"` crystal module directly into the center slot of the `"REINFORCE"` machine.
+- **Professor Hojin (Right, Guiding Pose)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the right side of the machine, smiling encouragingly while gesturing gracefully with one open hand toward the smooth emerald-gold output wave (`"분산 감소!"`).
+- **Toto (Bottom-Left Foreground)**: ONE small, fluffy bichon-maltese mix puppy with a strictly uniform solid warm milk-white / cream-white curly coat (ZERO spots, ZERO patches), glossy black button nose, round black button eyes, and a neat sky-blue neckerchief bandana tied around its neck. Sitting happily beside Dorothy's ruby red sneakers, looking up excitedly with a wagging tail.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), gentle watercolor-like cel shading with warm highlights.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE dog (Toto, solid cream-white with NO spots) and NO cats.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact four labels appear: `"REINFORCE"`, `"Baseline - b(s)"`, `"높은 분산"`, and `"분산 감소!"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

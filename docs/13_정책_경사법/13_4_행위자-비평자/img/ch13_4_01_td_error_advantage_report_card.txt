@@ -1,0 +1,20 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing the TD error `δₜ` as the perfect **Advantage report card (`이점 (Advantage)` / `δₜ 성적표`)** measuring how much better (`δₜ > 0`, `예상 이상! ↑`) or worse (`δₜ < 0`, `예상 이하 ↓`) an action performed compared to expectation.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet, stool, and wooden easel legs. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Top Header Label**: Crisp emerald-teal hand-lettering centered cleanly near the top: `"이점 (Advantage)"`.
+- **Centerpiece (The `δₜ` Advantage Report Card on Wooden Easel)**: A charming warm-wood tabletop easel standing in the center holding a neat parchment-and-brass report card titled strictly `"δₜ 성적표"` at the top, divided cleanly into two clear visual bands:
+  - **Upper Band (Positive Advantage — Emerald & Gold)**: A glowing golden star badge beside crisp forest-green text reading `"δₜ > 0"` and `"예상 이상! ↑"`.
+  - **Lower Band (Negative Advantage — Soft Coral)**: A small coral downward indicator beside crisp coral-red text reading `"δₜ < 0"` and `"예상 이하 ↓"`.
+- **Jiny (Left, Critic Judge Pose)**: ONE adorable black-and-white cow-pattern tuxedo Korean shorthair cat with bright olive-green eyes, baby pink button nose, miniature round wire-rim scholar glasses, and a neat red collar with a tiny gold bell. Standing proudly on a small wooden footstool on the left, holding a cute brass star-shaped judge's stamp in one paw as the Critic grading the performance.
+- **Dorothy (Right-Center, Joyful Actor Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Standing happily on the right side of the easel, smiling brightly with sparkling eyes and pointing joyfully at the glowing `"δₜ > 0"` `"예상 이상! ↑"` score!
+- **Toto (Bottom-Right Foreground)**: ONE small, fluffy bichon-maltese mix puppy with a strictly uniform solid warm milk-white / cream-white curly coat (ZERO spots, ZERO patches), glossy black button nose, round black button eyes, and a neat sky-blue neckerchief bandana tied around its neck. Sitting cheerfully beside Dorothy's ruby red sneakers, wagging its tail happily.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE cat (Jiny, black-and-white tuxedo Korean shorthair with glasses & red collar) and ONE dog (Toto, uniform solid cream-white with NO spots).
+  - Only the exact crisp labels appear: `"이점 (Advantage)"`, `"δₜ 성적표"`, `"δₜ > 0"`, `"예상 이상! ↑"`, `"δₜ < 0"`, and `"예상 이하 ↓"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

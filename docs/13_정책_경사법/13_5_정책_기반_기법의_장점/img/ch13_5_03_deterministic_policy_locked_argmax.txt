@@ -1,0 +1,21 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing how value-based methods converge to a rigid **Deterministic Policy (`결정론적 정책`)** via `argmax Q(s, a)`: stubbornly padlocked `100% 고정!` onto the single highest-value action (`8.9`) while ignoring all other options (`3.2`, `6.1`).
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet and the wooden signpost base. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Top Header Label**: Crisp dark-teal hand-lettering centered cleanly near the top: `"결정론적 정책"` with neat smaller sub-label right below: `"argmax Q(s, a)"`.
+- **Centerpiece (Padlocked Choice Dial)**: A charming warm-wood and antique-brass 3-way mechanical selector board standing on a sturdy wooden base in the center:
+  - Three neat brass plaques along the top arc read `"3.2"`, a bright highlighted center plaque `"8.9"`, and `"6.1"`.
+  - A heavy brass mechanical pointer needle is locked upright onto `"8.9"` with a cute gleaming brass padlock clamped onto it, accompanied by a bold coral-gold tag reading strictly `"100% 고정!"`.
+- **Tinny (Left, Rigid Marching Pose)**: A cute small bipedal humanoid robot with a warm matte silver tin chassis, white ceramic enamel shoulder/chest plates, antique brass servo joints, retro monitor head displaying determined focused straight cyan LED dot-matrix eyes, a brass coiled spring antenna topped with a glowing bulb, and a circular chest window showing tiny brass cogs and a glowing amber heart core. Marching stiffly in place on the left pointing straight ahead at the locked `"8.9"` choice!
+- **Professor Hojin (Right, Explaining Pose)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the right, smiling knowingly while gesturing with an open hand toward the padlocked `"100% 고정!"` needle.
+- **Toto (Bottom-Right Foreground)**: ONE small, fluffy bichon-maltese mix puppy with a strictly uniform solid warm milk-white / cream-white curly coat (ZERO spots, ZERO patches), glossy black button nose, round black button eyes, and a neat sky-blue neckerchief bandana tied around its neck. Sitting happily beside Professor Hojin's grey sneakers, tilting its head curiously at the padlock.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE dog (Toto, uniform solid cream-white with NO spots) and NO cats.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact crisp labels appear: `"결정론적 정책"`, `"argmax Q(s, a)"`, `"3.2"`, `"8.9"`, `"6.1"`, and `"100% 고정!"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

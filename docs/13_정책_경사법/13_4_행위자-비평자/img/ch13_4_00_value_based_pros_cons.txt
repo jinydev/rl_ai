@@ -1,0 +1,19 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing the strengths and limitations of **Value-based methods (가치 기반 기법: DQN, SARSA)**: greedily picking the highest-scoring discrete action via `Q(s, a)` gives low variance (`낮은 분산`), but struggles with smooth continuous actions (`연속 행동 한계`).
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet and the machine base. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Centerpiece (Value-Based Discrete Scoreboard Machine)**: A charming vintage warm-wood and antique-brass arcade-style button console standing in the center. A clean top brass plate reads strictly `"가치 기반"`.
+  - On the console face is a small neat label `"Q(s, a)"` above three chunky discrete push-buttons displaying scores: `"2.1"`, a bright glowing golden highlighted button `"9.5"`, and `"4.0"`.
+  - **Pro Badge (Top-Left)**: Floating cleanly above the left side, a calm green mini gauge icon with neat forest-green Korean hand-lettering: `"낮은 분산"`.
+  - **Con Badge (Top-Right)**: Floating cleanly above the right side, a small continuous brass steering wheel with a gentle red cross mark and neat coral-red Korean hand-lettering: `"연속 행동 한계"`.
+- **Dorothy (Left, Action Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Smiling brightly as she eagerly presses the glowing golden `"9.5"` highest-score button!
+- **Tinny (Right, Puzzled Pose)**: A cute small bipedal humanoid robot with a warm matte silver tin chassis, white ceramic enamel shoulder/chest plates, antique brass servo joints, retro monitor head displaying curious wide cyan LED dot-matrix eyes, a brass coiled spring antenna topped with a glowing bulb, and a circular chest window showing tiny brass cogs and a glowing amber heart core. Standing on the right looking up slightly puzzled at the continuous steering wheel icon (`"연속 행동 한계"`).
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - NO cats and NO dogs in this scene.
+  - Only the exact crisp labels appear: `"가치 기반"`, `"Q(s, a)"`, `"2.1"`, `"9.5"`, `"4.0"`, `"낮은 분산"`, and `"연속 행동 한계"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

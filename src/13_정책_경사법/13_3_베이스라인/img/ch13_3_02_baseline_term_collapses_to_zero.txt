@@ -1,0 +1,21 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing the mathematical proof that the baseline term's expectation collapses cleanly to zero (`b(S) · 0 = 0`): because the sum of all action probabilities equals constant `1`, its gradient `∇(1)` is `0`, making `b(S) · 0 = 0`.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges, NO chalkboard.
+- **Centerpiece (3-Step Visual Collapse Cascade)**: Positioned cleanly in the center between Professor Hojin (left) and Dorothy (right), three charming floating brass-and-wood scientific medallions connected vertically from top to bottom by two bright golden downward arrows:
+  1. **Top Medallion**: A bright, complete circular pie-wheel divided cleanly into colorful slices that fit together into a glowing golden `"1"` at its center, with neat dark-teal Korean hand-lettering beside it: `"확률 합 = 1"`.
+  2. **Middle Medallion**: Connected by a downward golden arrow, a clean horizontal flat brass level-bar with a perfectly centered bubble showing zero slope, labeled cleanly `"∇(1) = 0"`, with neat Korean hand-lettering beside it: `"상수 미분 = 0"`.
+  3. **Bottom Climax**: Connected by a downward golden arrow, large glowing warm-gold lettering reading strictly `"b(S) · 0 = 0"`, where soft golden sparkles and tiny twinkling stars radiate peacefully around the final `0`.
+- **Professor Hojin (Left, Guiding Pose)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the left, holding a slim wooden pointer gesturing gently toward the middle `"∇(1) = 0"` step while smiling.
+- **Dorothy (Right, Aha! Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO garbled text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Standing on the right with delighted "Aha!" eyes and an excited smile, gesturing warmly with both hands toward the glowing `"b(S) · 0 = 0"` result.
+- **Toto (Bottom-Right Foreground)**: ONE small, fluffy bichon-maltese mix puppy with a strictly uniform solid warm milk-white / cream-white curly coat (ZERO spots, ZERO patches), glossy black button nose, round black button eyes, and a neat sky-blue neckerchief bandana tied around its neck. Sitting happily beside Dorothy's ruby red sneakers, looking up cheerfully at the sparkling `0`.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE dog (Toto, uniform solid cream-white with NO spots) and NO cats.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact short labels appear: `"확률 합 = 1"`, `"∇(1) = 0"`, `"상수 미분 = 0"`, and `"b(S) · 0 = 0"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

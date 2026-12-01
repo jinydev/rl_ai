@@ -1,0 +1,20 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing **Discretization / Quantization (`이산화 (Quantization)`)**: slicing a smooth continuous value ribbon (`연속값`) into tiny discrete `0.1`-unit blocky steps (`0.1 단위`) so a value-based method can try to handle continuous control.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet, stool, and wooden workbench legs. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Top Header Label**: Crisp dark-teal hand-lettering centered cleanly near the top: `"이산화 (Quantization)"`.
+- **Centerpiece (Workbench Slicing Continuous Values into `0.1` Blocks)**: A charming compact warm-wood craft workbench in the center:
+  - **Left side of the bench**: A smooth, seamless, glowing sky-blue continuous curved ribbon flowing cleanly with neat blue Korean hand-lettering above it: `"연속값"`.
+  - **Center slicing point**: Dorothy using a cute brass-edged wooden craft ruler/cleaver to chop the smooth ribbon neatly into individual discrete blocks.
+  - **Right side of the bench**: A row of chunky, stepped wooden-and-blue discrete cube blocks neatly labeled `"0.1"`, `"0.2"`, `"0.3"`, `"0.4"`, with neat warm-amber Korean hand-lettering above them: `"0.1 단위"`.
+- **Dorothy (Left, Action Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Leaning forward with focused, earnest determination as she slices the smooth continuous bar into tiny `0.1` discrete blocks.
+- **Jiny (Right, Inspecting Pose)**: ONE adorable black-and-white cow-pattern tuxedo Korean shorthair cat with bright olive-green eyes, baby pink button nose, miniature round wire-rim scholar glasses, and a neat red collar with a tiny gold bell. Standing on a small wooden footstool on the right, holding a tiny brass magnifying glass up to the chopped `"0.1"`, `"0.2"`, `"0.3"`, `"0.4"` blocks with an intrigued, slightly skeptical expression.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE cat (Jiny, black-and-white tuxedo Korean shorthair with glasses & red collar) and NO dogs.
+  - Only the exact crisp labels appear: `"이산화 (Quantization)"`, `"연속값"`, `"0.1 단위"`, `"0.1"`, `"0.2"`, `"0.3"`, and `"0.4"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

@@ -1,0 +1,21 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing the "Eureka!" moment where the wisdom of **Chapter 10's Temporal Difference (TD) learning (`시간차 (TD) 학습`)** shines forth to enable immediate 1-step learning (`1스텝 즉시 갱신!`) instead of waiting until the end of an episode.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Centerpiece (The Radiant Chapter 10 TD Wisdom)**:
+  - **Top Glowing Header**: Warm golden-teal celebratory hand-lettering floating cleanly near the top center: `"시간차 (TD) 학습"`.
+  - **Open Storybook of Wisdom**: Held open in Dorothy's hands in the center-left is a charming leather-bound adventure book with a neat golden cover corner/bookmark reading strictly `"10장"`. Warm golden light beams and twinkling golden stars rise magically from its open pages!
+  - **Floating 1-Step TD Arc (Center)**: Rising inside the golden glow between Dorothy and Professor Hojin are two sleek glowing brass stepping-stone medallions labeled `"Sₜ"` and `"Sₜ₊₁"` connected by a swift, sparkling emerald-gold single-step hop arrow, with crisp forest-green Korean hand-lettering right above the arc: `"1스텝 즉시 갱신!"`.
+- **Dorothy (Left, Eureka Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Holding the open glowing `"10장"` book with both hands, looking up with bright delighted "Eureka!" eyes at the radiant TD stepping arc.
+- **Professor Hojin (Right, Guiding Pose)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the right, smiling proudly and gesturing with an open hand toward the sparkling `"Sₜ"` → `"Sₜ₊₁"` 1-step arc.
+- **Toto (Bottom-Left Foreground)**: ONE small, fluffy bichon-maltese mix puppy with a strictly uniform solid warm milk-white / cream-white curly coat (ZERO spots, ZERO patches), glossy black button nose, round black button eyes, and a neat sky-blue neckerchief bandana tied around its neck. Sitting happily beside Dorothy's ruby red sneakers, looking up excitedly at the golden light!
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE dog (Toto, uniform solid cream-white with NO spots) and NO cats.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact crisp labels appear: `"시간차 (TD) 학습"`, `"10장"`, `"1스텝 즉시 갱신!"`, `"Sₜ"`, and `"Sₜ₊₁"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

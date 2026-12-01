@@ -1,0 +1,19 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing the strengths and limitations of **Policy-based methods (정책 기반 기법: REINFORCE)**: directly optimizing `π(a|s)` enables smooth continuous and stochastic action control (`연속·확률 행동`), but suffers from high Monte Carlo variance and delayed updates (`높은 분산 · 지연 갱신`).
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet and the steering stand. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Centerpiece (Policy-Based Smooth Steering Dial)**: A charming warm-wood and antique-brass helm stand in the center holding a sleek, smoothly turning golden steering wheel with soft flowing pastel probability ribbons around it. A clean brass nameplate reads strictly `"정책 기반"` with `"π(a|s)"` neatly engraved on the center hub.
+  - **Pro Badge (Top-Left)**: Floating cleanly above the left side, a smooth glowing emerald wave icon with neat forest-green Korean hand-lettering: `"연속·확률 행동"`.
+  - **Con Badge (Top-Right)**: Floating cleanly above the right side, a small jagged red zigzag spark wave beside a tiny sand hourglass icon, with neat coral-red Korean hand-lettering: `"높은 분산 · 지연 갱신"`.
+- **Jiny (Left, Steering Pose)**: ONE adorable black-and-white cow-pattern tuxedo Korean shorthair cat with bright olive-green eyes, baby pink button nose, miniature round wire-rim scholar glasses, and a neat red collar with a tiny gold bell. Standing proudly on a small wooden footstool on the left, gracefully turning the smooth golden `"π(a|s)"` steering wheel with both front paws.
+- **Professor Hojin (Right, Explaining Pose)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the right, holding a charming antique brass sand hourglass in one hand and gesturing thoughtfully toward the `"높은 분산 · 지연 갱신"` icon with the other.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE cat (Jiny, black-and-white tuxedo Korean shorthair with glasses & red collar) and NO dogs.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact crisp labels appear: `"정책 기반"`, `"π(a|s)"`, `"연속·확률 행동"`, and `"높은 분산 · 지연 갱신"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.

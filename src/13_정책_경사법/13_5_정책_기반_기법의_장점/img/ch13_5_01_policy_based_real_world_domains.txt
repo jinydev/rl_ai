@@ -1,0 +1,23 @@
+### Scene Concept
+An expressive Studio Ghibli 2D educational illustration visualizing why **Policy-based RL (`정책 기반`)** has become the indispensable backbone of three major modern AI frontiers: **Robotics (`로보틱스`)**, **Control Engineering (`제어 공학`)**, and **Generative AI (`생성형 AI (RLHF)`)**.
+
+### Composition & Layout (1:1 Square, Pure White `#FFFFFF` Background)
+- **Background**: Pure solid `#FFFFFF` white background everywhere around the subjects, with only soft, subtle warm-grey contact shadows directly beneath the characters' feet. NO room backgrounds, NO borders, NO slide frames, NO boxes around the edges.
+- **Centerpiece (Policy-Based Hub Powering 3 Modern Frontiers)**:
+  - **Central Glowing Core**: Floating cleanly at chest-height in the center between Dorothy (left) and Professor Hojin (right) is a radiant warm-gold and emerald compass-gear medallion clearly labeled `"정책 기반"`.
+  - **Three Graceful Connecting Golden Beams** arc upward from the `"정책 기반"` core to three charming illustrated circular medallions arranged neatly in a balanced upper arc:
+    1. **Upper-Left Medallion**: A sleek brass-and-white articulated robotic arm delicately lifting a crystal, with crisp dark-teal Korean hand-lettering below it: `"로보틱스"`.
+    2. **Upper-Center Medallion**: A charming miniature hovering drone and smooth brass steering wheel gliding steadily, with crisp dark-teal Korean hand-lettering below it: `"제어 공학"`.
+    3. **Upper-Right Medallion**: A luminous glowing speech-bubble crystal paired with a tiny golden thumbs-up alignment star, with crisp dark-teal Korean hand-lettering below it: `"생성형 AI (RLHF)"`.
+- **Dorothy (Left, Amazed Pose)**: A cheerful elementary-school-aged Korean girl with 4.5-head junior proportions, wavy chestnut brown twin pigtails tied with colorful round beads, soft bangs, bright amber-brown eyes, and rosy cheeks. Wearing blue denim overalls with a small neat round star emblem on the bib (NO text on bib), an orange-and-yellow horizontal striped short-sleeve t-shirt underneath, white ankle socks, and ruby red canvas sneakers. Looking up in bright-eyed wonder, lifting one hand slightly toward the glowing `"로보틱스"` medallion.
+- **Professor Hojin (Right, Guiding Pose)**: A friendly early-40s Korean male professor with a youthful face, smooth skin (NO wrinkles, NO aged lines), neatly parted stylish salt-and-pepper short black hair, and thin round metal wire-rim glasses. Wearing a completely plain solid dark charcoal navy short-sleeve collared polo shirt (STRICTLY plain solid fabric — NO badges, NO logos, NO emblems, NO name tags, NO text on shirt), medium-wash blue straight denim jeans, and grey suede retro sneakers. Standing warmly on the right, smiling proudly and gesturing with an open hand toward the `"정책 기반"` core powering all three fields.
+- **Jiny (Bottom-Right Foreground)**: ONE adorable black-and-white cow-pattern tuxedo Korean shorthair cat with bright olive-green eyes, baby pink button nose, miniature round wire-rim scholar glasses, and a neat red collar with a tiny gold bell. Sitting neatly beside Professor Hojin's grey sneakers, gazing up admiringly at the glowing medallions.
+
+### Art Style & Quality Constraints
+- **Style**: Studio Ghibli-inspired 2D anime cel-shaded storybook illustration.
+- **Line Art**: Crisp, warm dark espresso brown ink outlines (`#26211E`), warm sunlit cel shading.
+- **Strict Character & Text Fidelity**:
+  - Exactly ONE cat (Jiny, black-and-white tuxedo Korean shorthair with glasses & red collar) and NO dogs.
+  - Professor Hojin's polo shirt MUST be completely plain solid dark charcoal navy with zero logos or text.
+  - Only the exact four crisp labels appear: `"정책 기반"`, `"로보틱스"`, `"제어 공학"`, and `"생성형 AI (RLHF)"`.
+  - NO Japanese characters, NO garbled text, NO extra watermarks, NO UI frames or borders.
