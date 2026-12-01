@@ -28,7 +28,7 @@ title: "20.3 행동 학습의 확장: Dreamer"
 2. **해석적 그래디언트 역전파 (Analytic Policy Gradient)**:
    - 월드 모델이 미분 가능한 신경망이므로, 미래의 상상된 보상과 가치 함수를 거쳐 정책 신경망까지 **시간 역전파(BPTT: Backpropagation Through Time)**를 통해 그래디언트를 직접 흘려보냅니다.
 3. **액터-크리틱과의 결합**:
-   - 잠재 상태 $z$를 입력받는 액터 $\pi_\phi(a|z)$와 크리틱 $v_\psi(z)$를 상상된 잠재 궤적 속에서 동시에 훈련시킵니다.
+   - 잠재 상태 $z$ 를 입력받는 액터 $\pi_\phi(a \mid z)$ 와 크리틱 $v_\psi(z)$ 를 상상된 잠재 궤적 속에서 동시에 훈련시킵니다.
 
 ```
 [Dreamer의 잠재 공간 상상 훈련 파이프라인]
@@ -53,13 +53,32 @@ Dreamer의 가장 핵심적인 인공신경망 심장은 **RSSM(Recurrent State-
 
 현실 세계는 **과거의 맥락을 길게 기억해야 하는 결정론적(Deterministic) 흐름**과 **다양한 우연이 발생하는 확률적(Stochastic) 불확실성**이 공존합니다. RSSM은 이 두 가지를 하나로 융합했습니다:
 
-$$s_t = (h_t, z_t)$$
+
+$$
+s_t = (h_t, z_t)
+$$
+
 
 * **결정론적 은닉 상태 ($h_t$)**: GRU/LSTM과 같은 순환신경망으로 과거의 모든 시계열 이력을 압축 기억합니다:
-  $$h_t = f_\theta(h_{t-1}, z_{t-1}, a_{t-1})$$
+
+
+$$
+h_t = f_\theta(h_{t-1}, z_{t-1}, a_{t-1})
+$$
+
+
 * **확률적 잠재 상태 ($z_t$)**: 불확실성을 표현하는 범주형(Categorical) 또는 가우시안 잠재 변수입니다:
-  $$z_t \sim p_\theta(z_t \mid h_t) \quad (\text{사전 분포 / Prior})$$
-  $$z_t \sim q_\phi(z_t \mid h_t, x_t) \quad (\text{사후 분포 / Posterior})$$
+
+
+$$
+z_t \sim p_\theta(z_t \mid h_t) \quad (\text{사전 분포 / Prior})
+$$
+
+
+$$
+z_t \sim q_\phi(z_t \mid h_t, x_t) \quad (\text{사후 분포 / Posterior})
+$$
+
 
 ```
 [RSSM의 내부 상태 전이 구조]

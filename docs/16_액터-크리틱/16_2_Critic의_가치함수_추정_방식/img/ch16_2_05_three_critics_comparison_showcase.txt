@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp line art, warm vibrant flat cel shading, masterpiece. Grand showcase of the three Critic methods. On a wooden display pedestal stand three trophies: a bronze gear trophy labeled 'QAC', a silver ribbon trophy labeled 'AAC', and a radiant glowing golden championship trophy labeled 'TDAC (Champion)'. Dorothy, Professor Hojin (early 40s youthful professor in navy polo without badges, round wire glasses), Jiny the tuxedo cat with glasses, and Toto the cream-white puppy all gather together admiring the golden TDAC trophy with happy celebratory smiles. Pure solid clean white background (#FFFFFF), isolated celebration asset, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, snu, snu badge, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Dorothy, Prof Hojin early 40s navy polo, Jiny cat, Toto puppy, three trophies showcase, Ghibli cel shading, 1:1 square white background

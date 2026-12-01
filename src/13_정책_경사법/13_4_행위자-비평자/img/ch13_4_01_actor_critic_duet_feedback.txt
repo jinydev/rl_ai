@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D animation style educational concept illustration. Solid pure white background (#FFFFFF) with subtle soft contact shadow on the floor. Professor Hojin (youthful Korean engineering professor in his early 40s, smooth skin, no wrinkles, stylish salt-and-pepper short black hair, thin round metal wire-rim glasses, kind intelligent smile, wearing a plain solid dark charcoal navy polo shirt with NO badges or logos, medium-wash blue jeans, grey suede sneakers) stands on the left, warmly guiding a cooperative learning demonstration. Dorothy acts as the 'Actor (Policy pi)', dynamically taking an action step forward while holding an inventor notebook. Jiny the lab assistant cat acts as the 'Critic (Value V)', sitting attentively on a stool holding a small evaluation clipboard showing 'TD Error delta = R + gamma*V(S') - V(S)'. Toto sits happily between them watching the duet. Between Actor Dorothy and Critic Jiny floats a glowing circular feedback diagram: Dorothy outputs Action A_t, receives Reward R_t and Next State S_{t+1}, Critic Jiny computes TD Error delta_t, and sends the feedback arrow back to Dorothy to update Policy weights. Clean dark espresso line art (#26211E), warm vibrant flat cel shading, 1:1 square ratio.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Professor Hojin early 40s navy polo guiding Actor Dorothy and Critic Jiny duet with circular feedback loop, Toto puppy, Ghibli cel shading, 1:1 square white background

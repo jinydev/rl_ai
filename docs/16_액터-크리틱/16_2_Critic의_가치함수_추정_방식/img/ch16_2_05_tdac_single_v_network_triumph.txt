@@ -1,0 +1,13 @@
+[TAG LAYER]
+studio ghibli style, clean anime line art, 2D cel shading, masterpiece, best quality, pure solid white background, isolated cutout, soft contact shadow
+
+[PROMPT]
+Studio Ghibli 2D anime style, clean crisp dark espresso line art (#26211E), warm flat cel shading, storybook educational illustration, masterpiece. Engineering victory scene: Dorothy discards a heavy bulky double-engine backpack (Q and V networks) and joyfully runs ahead carrying a sleek, lightweight single-engine backpack labeled 'V(s) Network Only'. Toto the dog happily bounds alongside her up a sunlit trail. Pure solid clean white background (#FFFFFF), isolated character and prop cutout, subtle soft contact shadow at feet, centered, 1:1 square ratio, zero slide frames, no Japanese text.
+
+[NEGATIVE PROMPT]
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, dark background, blurry, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, extra fingers, garbled text, kanji, hiragana, katakana, japanese text
+
+[LORA INFO]
+Model: Dorothy Universe Master v1.0
+Aspect Ratio: 1:1 (1024x1024)
+Target: ch16_2_05_tdac_single_v_network_triumph

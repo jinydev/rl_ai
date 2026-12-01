@@ -65,6 +65,10 @@ def get_chapter_badge(folder_path, raw_title):
         "10_TD법": "PART 10 · TD법",
         "11_신경망과_Q_러닝": "PART 11 · 심층 강화학습",
         "12_DQN": "PART 12 · DQN",
+        "13_정책_경사법": "PART 13 · 정책 경사법",
+        "14_가치_기반_에이전트": "PART 14 · 가치 기반 에이전트",
+        "15_정책_기반_에이전트": "PART 15 · 정책 기반 에이전트",
+        "16_액터-크리틱": "PART 16 · 액터-크리틱",
     }
 
     # 1. Match subchapters like 01.1, 2.3, 3_1, 5_4
@@ -142,9 +146,9 @@ class PresentationBuilder:
         p.font.color.rgb = COLOR_WHITE
         p.alignment = PP_ALIGN.CENTER
 
-        # 3. 메인 강의 타이틀 (36pt Bold)
-        title_text = cover_data.get("title", self.folder_name.replace("_", " "))
-        title_box = slide.shapes.add_textbox(Inches(0.8), Inches(1.22), Inches(7.5), Inches(0.65))
+        # 3. 메인 강의 타이틀 (36pt Bold, 긴 제목은 자동 축소하여 겹침 방지)
+        title_text = clean_math_and_symbols(cover_data.get("title", self.folder_name.replace("_", " ")))
+        title_box = slide.shapes.add_textbox(Inches(0.8), Inches(1.22), Inches(8.2), Inches(0.85))
         tf = title_box.text_frame
         tf.word_wrap = True
         tf.margin_top = 0
@@ -152,15 +156,17 @@ class PresentationBuilder:
         tf.margin_left = 0
         tf.margin_right = 0
         p = tf.paragraphs[0]
-        p.text = clean_math_and_symbols(title_text)
+        p.text = title_text
         p.font.name = FONT_NAME
-        p.font.size = Pt(36)
+        title_pt = 36 if len(title_text) <= 22 else (30 if len(title_text) <= 32 else 26)
+        p.font.size = Pt(title_pt)
         p.font.bold = True
         p.font.color.rgb = COLOR_TITLE
 
         # 4. 부제목 설명문 (18pt Regular)
         sub_text = cover_data.get("subtitle", "경험으로 미지의 세계를 개척하는 강화학습의 원리와 실전 구현")
-        sub_box = slide.shapes.add_textbox(Inches(0.8), Inches(1.98), Inches(7.5), Inches(1.10))
+        sub_top = Inches(1.98) if len(title_text) <= 22 else Inches(2.22)
+        sub_box = slide.shapes.add_textbox(Inches(0.8), sub_top, Inches(7.5), Inches(1.20))
         tf = sub_box.text_frame
         tf.word_wrap = True
         tf.margin_top = 0
@@ -180,7 +186,8 @@ class PresentationBuilder:
             notes_slide.notes_text_frame.text = convert_to_tts_script(script_text.strip())
 
     def add_common_header(self, slide, title_text, subtitle_text, page_str):
-        # 제목
+        # 제목 (32pt Bold, 1줄 유지 위해 긴 제목은 24~28pt로 자동 보정)
+        clean_title = clean_math_and_symbols(title_text)
         t_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.4), Inches(10.5), Inches(0.55))
         tf = t_box.text_frame
         tf.word_wrap = True
@@ -189,9 +196,9 @@ class PresentationBuilder:
         tf.margin_left = 0
         tf.margin_right = 0
         p = tf.paragraphs[0]
-        p.text = clean_math_and_symbols(title_text)
+        p.text = clean_title
         p.font.name = FONT_NAME
-        p.font.size = Pt(32)
+        p.font.size = Pt(32 if len(clean_title) <= 26 else (26 if len(clean_title) <= 36 else 23))
         p.font.bold = True
         p.font.color.rgb = COLOR_TITLE
 
@@ -240,12 +247,15 @@ class PresentationBuilder:
         img_info = slide_data.get("image")
         body_text = slide_data.get("body", "")
         code_block = slide_data.get("code")
+        table_data = slide_data.get("table")
         script = slide_data.get("script", "")
 
         if img_info and os.path.exists(img_info["path"]):
-            self._render_two_column_layout(slide, img_info, body_text, code_block)
+            self._render_two_column_layout(slide, img_info, body_text, code_block, table_data)
         elif code_block:
             self._render_wide_code_slide(slide, body_text, code_block)
+        elif table_data:
+            self._render_wide_table_layout(slide, body_text, table_data)
         else:
             self._render_wide_text_layout(slide, body_text)
 
@@ -255,7 +265,54 @@ class PresentationBuilder:
             tts_script = convert_to_tts_script(script.strip())
             notes_slide.notes_text_frame.text = tts_script
 
-    def _render_two_column_layout(self, slide, img_info, body_text, code_block=None):
+    def _render_table_shape(self, slide, table_data, left, top, width, height, font_pt=14):
+        rows = len(table_data)
+        cols = max(len(r) for r in table_data)
+        tbl_shape = slide.shapes.add_table(rows, cols, left, top, width, height)
+        tbl = tbl_shape.table
+        for r_idx, row in enumerate(table_data):
+            for c_idx in range(cols):
+                cell = tbl.cell(r_idx, c_idx)
+                val = clean_math_and_symbols(row[c_idx]) if c_idx < len(row) else ""
+                cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+                cell.margin_left = Inches(0.12)
+                cell.margin_right = Inches(0.12)
+                cell.margin_top = Inches(0.06)
+                cell.margin_bottom = Inches(0.06)
+                cell.fill.solid()
+                if r_idx == 0:
+                    cell.fill.fore_color.rgb = COLOR_TITLE
+                elif r_idx % 2 == 1:
+                    cell.fill.fore_color.rgb = COLOR_WHITE
+                else:
+                    cell.fill.fore_color.rgb = RGBColor(248, 250, 252)
+                p = cell.text_frame.paragraphs[0]
+                p.text = val
+                p.font.name = FONT_NAME
+                p.font.size = Pt(font_pt)
+                p.font.bold = (r_idx == 0 or c_idx == 0)
+                p.font.color.rgb = COLOR_WHITE if r_idx == 0 else COLOR_BODY
+                p.alignment = PP_ALIGN.CENTER if (r_idx == 0 or cols <= 2) else PP_ALIGN.LEFT
+
+    def _render_wide_table_layout(self, slide, body_text, table_data):
+        top_y = Inches(1.95)
+        avail_h = Inches(4.85)
+        if body_text and body_text.strip():
+            intro_h = Inches(0.85)
+            intro_box = slide.shapes.add_textbox(Inches(0.8), Inches(1.85), Inches(11.733), intro_h)
+            tf = intro_box.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = clean_math_and_symbols(body_text.replace("\n", " "))
+            p.font.name = FONT_NAME
+            p.font.size = Pt(18)
+            p.font.color.rgb = COLOR_BODY
+            top_y = Inches(2.75)
+            avail_h = Inches(4.10)
+        font_pt = 14 if len(table_data) <= 7 else 12
+        self._render_table_shape(slide, table_data, Inches(0.8), top_y, Inches(11.733), avail_h, font_pt=font_pt)
+
+    def _render_two_column_layout(self, slide, img_info, body_text, code_block=None, table_data=None):
         img_path = img_info["path"]
         caption = img_info.get("caption", "")
 
@@ -361,6 +418,23 @@ class PresentationBuilder:
                 r_width - (pad_h * 2), code_h - (pad_v * 2),
                 c_font_size
             )
+        elif table_data:
+            if body_text and body_text.strip():
+                text_h = Inches(1.65)
+                t_box = slide.shapes.add_textbox(r_left, top_y, r_width, text_h)
+                tf = t_box.text_frame
+                tf.word_wrap = True
+                tf.margin_left = 0
+                tf.margin_right = 0
+                tf.margin_top = 0
+                tf.margin_bottom = 0
+                self._populate_text_frame(tf, body_text)
+                tbl_top = top_y + text_h + Inches(0.20)
+                tbl_h = min(Inches(2.6), avail_h - text_h - Inches(0.20))
+            else:
+                tbl_top = top_y + Inches(0.4)
+                tbl_h = Inches(3.6)
+            self._render_table_shape(slide, table_data, r_left, tbl_top, r_width, tbl_h, font_pt=16)
         else:
             r_box = slide.shapes.add_textbox(r_left, top_y, r_width, avail_h)
             tf = r_box.text_frame
@@ -505,12 +579,33 @@ class PresentationBuilder:
             buNone = parse_xml(f'<a:buNone {nsdecls("a")}/>')
             pPr.append(buNone)
 
+            for r in p._p.xpath(".//a:t"):
+                r.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+
     def _populate_text_frame(self, tf, body_text, is_wide=False):
         clean_text = re.sub(r"<div align=.*?>.*?</div>", "", body_text)
         clean_text = re.sub(r">\s*\[!CAUTION\]", "⚠️ [주의 및 약속]", clean_text)
+        clean_text = re.sub(r">\s*\[!WARNING\]", "⚠️ [주의]", clean_text)
         clean_text = re.sub(r">\s*\[!NOTE\]", "💡 [핵심 노트]", clean_text)
+        clean_text = re.sub(r">\s*\[!TIP\]", "💡 [실전 팁]", clean_text)
+        clean_text = re.sub(r">\s*\[!IMPORTANT\]", "📌 [핵심 포인트]", clean_text)
         clean_text = re.sub(r"###+\s*", "", clean_text)
         lines = [l for l in clean_text.split("\n") if l.strip()]
+
+        # Auto-adjust font size slightly only when body is dense so it never overflows
+        total_chars = sum(len(l.strip()) for l in lines)
+        if not is_wide:
+            if total_chars > 360 or len(lines) > 7:
+                body_pt, quote_pt, line_sp, space_af = 17.5, 16.5, 1.32, 8
+            elif total_chars > 270 or len(lines) > 5:
+                body_pt, quote_pt, line_sp, space_af = 19.0, 18.0, 1.36, 10
+            else:
+                body_pt, quote_pt, line_sp, space_af = 21.0, 20.0, 1.42, 12
+        else:
+            if total_chars > 420 or len(lines) > 8:
+                body_pt, quote_pt, line_sp, space_af = 18.5, 17.5, 1.35, 10
+            else:
+                body_pt, quote_pt, line_sp, space_af = 22.0, 21.0, 1.45, 12
 
         first = True
         for line in lines:
@@ -520,34 +615,38 @@ class PresentationBuilder:
 
             if line_str.startswith(">"):
                 clean_quote = clean_math_and_symbols(re.sub(r"^>\s*", "", line_str))
+                if not clean_quote:
+                    continue
                 p = tf.paragraphs[0] if first else tf.add_paragraph()
                 first = False
                 p.text = clean_quote
                 p.font.name = FONT_NAME
-                p.font.size = Pt(20 if not is_wide else 21)
+                p.font.size = Pt(quote_pt)
                 p.font.color.rgb = COLOR_BODY
-                p.line_spacing = 1.45
-                p.space_after = Pt(14)
+                p.line_spacing = line_sp
+                p.space_after = Pt(space_af)
                 continue
 
             # 일반 본문 텍스트: 앞머리 기호 정제
-            raw_clean = re.sub(r"^[-*•\d\.\)]\s*", "", line_str)
+            raw_clean = re.sub(r"^[-*•]\s+", "", line_str)
             clean_line = clean_math_and_symbols(raw_clean)
+            if not clean_line:
+                continue
 
             p = tf.paragraphs[0] if first else tf.add_paragraph()
             first = False
             p.text = clean_line
             p.font.name = FONT_NAME
-            p.font.size = Pt(21 if not is_wide else 22)
+            p.font.size = Pt(body_pt)
             p.font.color.rgb = COLOR_BODY
-            p.line_spacing = 1.40
-            p.space_after = Pt(10)
+            p.line_spacing = line_sp
+            p.space_after = Pt(space_af)
 
             pPr = p._p.get_or_add_pPr()
-            pPr.set("marL", "457200")
-            pPr.set("indent", "-274320")
+            pPr.set("marL", "342900")
+            pPr.set("indent", "-342900")
 
-            buClr = parse_xml(f'<a:buClr {nsdecls("a")}><a:srgbClr val="9CA3AF"/></a:buClr>')
+            buClr = parse_xml(f'<a:buClr {nsdecls("a")}><a:srgbClr val="2563EB"/></a:buClr>')
             buChar = parse_xml(f'<a:buChar {nsdecls("a")} char="•"/>')
             pPr.append(buClr)
             pPr.append(buChar)
@@ -750,6 +849,7 @@ def parse_slides_file(folder_path):
         img_info = None
         img_match = re.search(r"!\[(.*?)\]\((.*?)\)", p_content)
         caption_match = re.search(r"\*\*(그림 [^\*]+)\*\*\s*(.*)", p_content)
+        italic_cap_match = re.search(r"(?<!\*)\*(그림 [^\*\n]+)\*(?!\*)", p_content)
 
         if img_match:
             img_rel_path = img_match.group(2)
@@ -757,6 +857,8 @@ def parse_slides_file(folder_path):
             caption_text = ""
             if caption_match:
                 caption_text = f"{caption_match.group(1)} {caption_match.group(2)}"
+            elif italic_cap_match:
+                caption_text = italic_cap_match.group(1)
             else:
                 caption_text = img_match.group(1)
 
@@ -766,16 +868,52 @@ def parse_slides_file(folder_path):
                     "caption": caption_text
                 }
 
-        # E. 본문 텍스트 정제
-        text_lines = []
+        # D-2. 마크다운 표(Table) 추출 및 본문에서 분리
+        table_data = None
+        table_lines = [l for l in lines if l.startswith("|") and l.endswith("|")]
+        if len(table_lines) >= 2:
+            parsed_rows = []
+            for tl in table_lines:
+                cells = [c.strip() for c in tl.strip("|").split("|")]
+                if all(re.match(r"^:?-+:?$", c) for c in cells if c):
+                    continue
+                parsed_rows.append(cells)
+            if parsed_rows:
+                table_data = parsed_rows
+
+        # E. 본문 텍스트 정제 (멀티라인 $$ ... $$ 수식 블록 병합 후 정제)
+        non_meta_lines = []
+        in_display_math = False
+        math_buf = []
         for l in lines:
             if l.startswith("#"):
                 continue
-            if l.startswith("![") or l.startswith("**그림"):
+            if l.startswith("![") or l.startswith("**그림") or re.match(r"^\*그림 [^\*]+\*$", l):
                 continue
             if "<div" in l:
                 continue
-            clean_l = clean_math_and_symbols(l)
+            if l.startswith("|") and l.endswith("|"):
+                continue
+            if l == "$$":
+                if not in_display_math:
+                    in_display_math = True
+                    math_buf = []
+                else:
+                    in_display_math = False
+                    joined_math = " ".join(math_buf)
+                    if joined_math.strip():
+                        non_meta_lines.append(joined_math)
+                continue
+            if in_display_math:
+                math_buf.append(l)
+                continue
+            non_meta_lines.append(l)
+
+        text_lines = []
+        for l in non_meta_lines:
+            # 마크다운 링크 [label](url) -> label 변환
+            l_nolink = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", l)
+            clean_l = clean_math_and_symbols(l_nolink)
             if clean_l.startswith("출력 결과:") or clean_l.startswith("학습 진행 로그:"):
                 continue
             if clean_l:
@@ -788,6 +926,7 @@ def parse_slides_file(folder_path):
             "subtitle": subtitle,
             "image": img_info,
             "code": code_block,
+            "table": table_data,
             "body": body_text,
             "script": script
         })

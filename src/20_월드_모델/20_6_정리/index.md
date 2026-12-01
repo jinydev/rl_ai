@@ -16,7 +16,7 @@ title: "20.6 정리"
 
 | 모델 / 기법 | 핵심 아키텍처 및 메커니즘 | 주요 의의 및 대표 성과 |
 | :--- | :--- | :--- |
-| **World Models (2018)**<br>*(Ha & Schmidhuber)* | • **V (VAE)**: $64\times 64\times 3$ 픽셀을 32차원 잠재 벡터 $z$로 압축<br>• **M (MDN-RNN)**: 혼합 밀도 순환신경망으로 다음 잠재 상태 확률 예측<br>• **C (Linear)**: 진화 전략(CMA-ES)으로 최적화된 초경량 선형 제어기 | • 실제 환경 접근 0회! 오직 "꿈속에서의 상상 롤아웃"만으로 학습 후 CarRacing 만점 완주 |
+| **World Models (2018)**<br>*(Ha & Schmidhuber)* | • **V (VAE)**: $64\times 64\times 3$ 픽셀을 32차원 잠재 벡터 $z$ 로 압축<br>• **M (MDN-RNN)**: 혼합 밀도 순환신경망으로 다음 잠재 상태 확률 예측<br>• **C (Linear)**: 진화 전략(CMA-ES)으로 최적화된 초경량 선형 제어기 | • 실제 환경 접근 0회! 오직 "꿈속에서의 상상 롤아웃"만으로 학습 후 CarRacing 만점 완주 |
 | **Dreamer (2020~2024)**<br>*(Danijar Hafner et al.)* | • **RSSM**: 결정론적 $h_t$(GRU)와 확률적 $z_t$(Categorical)의 융합<br>• **잠재 상상 롤아웃**: 픽셀 복원 없이 잠재 공간에서 Actor-Critic BPTT 역전파 | • 고정 하이퍼파라미터로 마인크래프트(Minecraft)에서 사전 지식 없이 다이아몬드 자율 채굴 성공 |
 | **Genie (2024)**<br>*(Google DeepMind)* | • **ST-Tokenizer**: 시공간 비디오 이산 토큰화<br>• **LAM (잠재 행동 모델)**: 레이블 없는 비디오에서 8가지 잠재 행동 자동 유추<br>• **ST-Transformer**: 11B 파라미터 시공간 인터랙티브 생성기 | • 단 1장의 사진/스케치를 실시간 플레이 가능한 조작형 2D/3D 게임 환경으로 즉시 변환 |
 | **NVIDIA Cosmos (2025~2026)**<br>*(NVIDIA Physical AI)* | • **Predict**: 7B/14B DiT 기반의 물리적 엄밀성을 갖춘 미래 시공간 예측<br>• **Transfer**: Isaac Sim 가상 데이터를 실제 센서 노이즈가 반영된 실사로 변환<br>• **Reason**: VLM 기반의 물리적 상식 및 충돌 위험성 인과 추론 | • 휴머노이드 로봇 및 자율주행을 위한 차세대 피지컬 AI 파운데이션 월드 모델 표준 확립 |

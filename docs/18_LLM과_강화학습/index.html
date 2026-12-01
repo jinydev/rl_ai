@@ -1863,7 +1863,7 @@
         <div class="bd-content ps-lg-4">
             <h1 id="chapter-18-대형언어모델llm과-강화학습-rlhf에서-dpo-그리고-grpo까지">CHAPTER 18 대형언어모델(LLM)과 강화학습: RLHF에서 DPO, 그리고 GRPO까지</h1>
 
-<p><strong>그림 17-0</strong> 거대한 초거대 언어모델 마법서 앞에서 인간의 선호(RLHF)를 반영하고, KL 제약 다이얼을 정밀하게 조율하며 생성형 AI를 유익한 어시스턴트로 정렬하는 도로시와 지니, 그리고 이호진 교수님
+<p><strong>그림 18-0</strong> 거대한 초거대 언어모델 마법서 앞에서 인간의 선호(RLHF)를 반영하고, KL 제약 다이얼을 정밀하게 조율하며 생성형 AI를 유익한 어시스턴트로 정렬하는 도로시와 지니, 그리고 이호진 교수님
 <img src="./18_LLM과_강화학습.png" alt="CHAPTER 18 대형언어모델(LLM)과 강화학습" /></p>
 
 <hr />
@@ -1877,7 +1877,7 @@
 
 <hr />
 
-<h2 id="170-개요-생성형-ai-혁명의-심장-강화학습">17.0 개요: 생성형 AI 혁명의 심장, 강화학습</h2>
+<h2 id="180-개요-생성형-ai-혁명의-심장-강화학습">18.0 개요: 생성형 AI 혁명의 심장, 강화학습</h2>
 
 <p>2022년 말 출시되어 전 세계를 충격에 빠뜨린 OpenAI의 <strong>ChatGPT(InstructGPT)</strong>를 가능하게 한 핵심 기술은 단순히 모델의 크기(파라미터 수)를 키운 것이 아니었습니다. 바로 16장에서 배운 <strong>PPO 알고리즘을 인간 피드백(RLHF)과 결합한 사후 학습(Post-training)</strong>이었습니다.</p>
 
@@ -1885,16 +1885,7 @@
 <ul>
   <li><strong>상태 ($S_t$)</strong>: 지금까지 생성된 프롬프트와 토큰들의 시퀀스 $(x, y_1, y_2, \dots, y_{t-1})$</li>
   <li><strong>행동 ($A_t$)</strong>: 모델이 다음에 생성할 수만 개의 어휘(Vocabulary) 중 하나인 단어 토큰 $y_t$</li>
-  <li>
-    <table>
-      <tbody>
-        <tr>
-          <td>**정책 ($\pi_\theta(a</td>
-          <td>s)$)**: 주어진 컨텍스트에서 다음 토큰을 생성할 확률 분포 $P(y_t \mid x, y_{&lt;t})$</td>
-        </tr>
-      </tbody>
-    </table>
-  </li>
+  <li><strong>정책 ($\pi_\theta(a \mid s)$)</strong>: 주어진 컨텍스트에서 다음 토큰을 생성할 확률 분포 $P(y_t \mid x, y_{&lt;t})$</li>
   <li><strong>보상 ($R$)</strong>: 문장이 완성되었을 때 인간 선호도에 따라 주어지는 스칼라 보상값</li>
 </ul>
 
@@ -1905,39 +1896,39 @@
 <h2 id="학습-로드맵-roadmap">학습 로드맵 (Roadmap)</h2>
 
 <ol>
-  <li><strong><a href="./18_1_LLM_사후_학습과_정렬의_필요성/">17.1 LLM 사후 학습과 정렬의 필요성</a></strong>:
+  <li><strong><a href="./18_1_LLM_사후_학습과_정렬의_필요성/">18.1 LLM 사후 학습과 정렬의 필요성</a></strong>:
     <ul>
       <li>사전 학습(Pre-training)의 한계와 사후 학습(Post-training)의 2단계 구조</li>
       <li>정렬의 3대 핵심 원칙: 유용성(Helpful), 진실성(Honest), 무해성(Harmless)</li>
     </ul>
   </li>
-  <li><strong><a href="./18_2_보상_모델링/">17.2 보상 모델링 (Reward Modeling)</a></strong>:
+  <li><strong><a href="./18_2_보상_모델링/">18.2 보상 모델링 (Reward Modeling)</a></strong>:
     <ul>
       <li>인간 선호 쌍 데이터셋 ($y_w \succ y_l$)의 수집 원리</li>
       <li>브래들리-테리(Bradley-Terry) 확률 모델과 보상 손실 함수 유도</li>
     </ul>
   </li>
-  <li><strong><a href="./18_3_RLHF_파이프라인과_PPO_정렬/">17.3 RLHF 파이프라인과 PPO 정렬</a></strong>:
+  <li><strong><a href="./18_3_RLHF_파이프라인과_PPO_정렬/">18.3 RLHF 파이프라인과 PPO 정렬</a></strong>:
     <ul>
       <li>InstructGPT의 3단계 전체 파이프라인</li>
       <li>4대 모델(Actor, Critic, Ref, Reward)의 역할과 KL 발산 페널티의 필요성</li>
     </ul>
   </li>
-  <li><strong><a href="./18_4_직접_선호_최적화_DPO/">17.4 직접 선호 최적화 (DPO: Direct Preference Optimization)</a></strong>:
+  <li><strong><a href="./18_4_직접_선호_최적화_DPO/">18.4 직접 선호 최적화 (DPO: Direct Preference Optimization)</a></strong>:
     <ul>
       <li>PPO-RLHF의 복잡성과 메모리 병목 극복</li>
       <li>최적 보상 함수의 해석적 닫힌 해 유도 및 단일 목적 함수 최적화</li>
     </ul>
   </li>
-  <li><strong><a href="./18_5_GRPO와_추론형_LLM_정렬/">17.5 GRPO와 추론형 LLM 정렬</a></strong>:
+  <li><strong><a href="./18_5_GRPO와_추론형_LLM_정렬/">18.5 GRPO와 추론형 LLM 정렬</a></strong>:
     <ul>
       <li>Critic 네트워크를 제거하고 그룹 내 상대적 비교로 Advantage를 산출하는 GRPO</li>
       <li>과정 보상 모델(PRM)과 AI 피드백 강화학습(RLAIF / DeepSeek-R1)</li>
     </ul>
   </li>
-  <li><strong><a href="./18_6_정리/">17.6 정리 및 요약</a></strong>:
+  <li><strong><a href="./18_6_정리/">18.6 정리 및 요약</a></strong>:
     <ul>
-      <li>정렬 기법별 비교표, 확인 퀴즈, 18장(게임과 강화학습)으로의 연결</li>
+      <li>정렬 기법별 비교표, 확인 퀴즈, 19장(게임과 강화학습)으로의 연결</li>
     </ul>
   </li>
 </ol>

@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp line art, rich warm flat cel shading, masterpiece. Joyful celebration of CartPole 500-step balancing mastery. On a small presentation platform, a sleek wooden CartPole simulator cart balances a slender vertical wooden pole in perfect 90-degree upright equilibrium without wavering. Above the cart floats a glowing golden score badge: '500 / 500 Max Score!'. Dorothy, Professor Hojin (early 40s youthful professor in navy polo without badges, round wire glasses), Jiny the tuxedo cat with glasses, and Toto the cream-white puppy all cheer and celebrate together with big smiles and raised hands in triumph. Pure solid clean white background (#FFFFFF), isolated celebration asset, subtle contact shadow, 1:1 square aspect ratio, no slide templates, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, snu, snu badge, snu logo, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+CartPole 500 points, Dorothy, Prof Hojin early 40s navy polo, Jiny, Toto, celebratory triumph, Ghibli cel shading, 1:1 square white background

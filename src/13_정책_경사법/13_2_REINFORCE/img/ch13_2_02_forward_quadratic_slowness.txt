@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece. The quadratic slowness of forward calculation O(T^2). A comical mini robot turtle struggles under an enormous growing stack of calculation sheets, panting with sweat droplets while trying to compute G_t forward from scratch every time. Dorothy looks sympathetic, realizing they need a faster algorithm. Pure solid clean white background (#FFFFFF), isolated humorous cutout, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Robot turtle struggling under O(T^2) stack of calculation sheets, Dorothy sympathetic, Ghibli cel shading, 1:1 square white background

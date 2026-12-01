@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>15.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC | 밑바닥부터 시작하는 딥러닝 4</title>
+<title>16.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC | 밑바닥부터 시작하는 딥러닝 4</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="15.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC" />
+<meta property="og:title" content="16.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC" />
 <meta name="author" content="Hojin" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="직접 구현하며 익히는 강화 학습 알고리즘 강의 노트" />
@@ -18,9 +18,9 @@
 <meta property="og:site_name" content="밑바닥부터 시작하는 딥러닝 4" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="15.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC" />
+<meta name="twitter:title" content="16.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Hojin"},"description":"직접 구현하며 익히는 강화 학습 알고리즘 강의 노트","headline":"15.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC","url":"https://rl.ai.jiny.dev/16_%EC%95%A1%ED%84%B0-%ED%81%AC%EB%A6%AC%ED%8B%B1/16_2_Critic%EC%9D%98_%EA%B0%80%EC%B9%98%ED%95%A8%EC%88%98_%EC%B6%94%EC%A0%95_%EB%B0%A9%EC%8B%9D/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Hojin"},"description":"직접 구현하며 익히는 강화 학습 알고리즘 강의 노트","headline":"16.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC","url":"https://rl.ai.jiny.dev/16_%EC%95%A1%ED%84%B0-%ED%81%AC%EB%A6%AC%ED%8B%B1/16_2_Critic%EC%9D%98_%EA%B0%80%EC%B9%98%ED%95%A8%EC%88%98_%EC%B6%94%EC%A0%95_%EB%B0%A9%EC%8B%9D/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -1863,7 +1863,7 @@
         
         
         
-        <li class="breadcrumb-item active" aria-current="page">15.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC</li>
+        <li class="breadcrumb-item active" aria-current="page">16.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC</li>
         
         
         
@@ -1871,130 +1871,207 @@
 </nav>
 
         <div class="bd-content ps-lg-4">
-            <h1 id="152-critic의-가치함수-추정-방식과-구분-qac-aac-그리고-tdac">15.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC</h1>
+            <h1 id="162-critic의-가치함수-추정-방식과-구분-qac-aac-그리고-tdac">16.2 Critic의 가치함수 추정 방식과 구분: QAC, AAC, 그리고 TDAC</h1>
 
-<p><img src="./16_2_Critic의_가치함수_추정_방식.png" alt="15.2 Critic의 가치함수 추정 방식" />
-<strong>그림 15-2</strong> 이호진 교수님이 크리틱(Critic)의 3대 가치함수 추정 방식(QAC, AAC, TDAC)의 수학적 원리와 어드밴티지 도출 과정을 도로시와 지니에게 설명하는 모습</p>
-
-<hr />
-
-<blockquote>
-  <p><strong>도로시와 토토의 비유로 이해하기</strong>:
-시험 문제를 맞혔을 때 칭찬을 받는 방식도 세 가지가 있습니다:</p>
-  <ol>
-    <li>“이번 문제에서 1번을 찍었으니 80점짜리 행동이야!” (QAC: 행동 가치 $Q(s, a)$ 직접 제시)</li>
-    <li>“이 문제의 평균 점수는 50점인데, 너는 80점짜리 1번을 골랐으니 +30점이나 이득(Advantage)을 봤어!” (AAC: $Q(s, a) - V(s)$)</li>
-    <li>“원래 네 실력($V(s)$)은 50점이었는데, 1번을 풀고 다음 문제로 넘어간 뒤 보니 실제 실력이 80점($R + \gamma V(s’)$)으로 껑충 뛰었네? +30점 서프라이즈!” (TDAC: TD 오차 $\delta_t$)
-가장 똑똑한 방법은 바로 3번(TDAC)입니다. 왜냐하면 별도로 $Q$ 네트워크를 만들 필요 없이 단 하나의 $V$ 네트워크만으로 완벽한 평가가 가능하기 때문입니다!</li>
-  </ol>
-</blockquote>
+<p><img src="./img/ch16_2_01_critic_evaluation_surrogate_concept.png" alt="16.2 Critic의 가치함수 추정 방식" /><br />
+<em>그림 16-6 “어떻게 채점해야 배우가 가장 빠르게 실력을 키울까?” 세 가지 채점표(QAC, AAC, TDAC)를 들고 고민하는 교수님과 호기심 어린 도로시</em></p>
 
 <hr />
 
-<h2 id="1521-정책-경사-정리의-일반화-형태">15.2.1 정책 경사 정리의 일반화 형태</h2>
+<h2 id="1단계-크리틱의-고민--어떻게-채점해야-배우가-가장-잘-배울까">1단계: 크리틱의 고민 — “어떻게 채점해야 배우가 가장 잘 배울까?”</h2>
 
-<p>정책 경사 정리는 목적 함수 $J(\theta)$의 기울기를 다음과 같이 일반화된 형태로 표현할 수 있음을 증명합니다:</p>
+<p>앞 절에서 우리는 배우(Actor)와 코치(Critic)가 힘을 합치는 Actor-Critic의 기본 뼈대를 배웠습니다.</p>
 
-\[\nabla_\theta J(\theta) = \mathbb{E}_{\pi_\theta} \left[ \nabla_\theta \log \pi_\theta(a \mid s) \, \Psi_t \right]\]
+<p>그렇다면 코치인 크리틱(Critic)은 과연 <strong>어떤 기준으로 점수를 매겨야</strong> 배우의 실력을 가장 빠르고 안정적으로 키워줄 수 있을까요?</p>
 
-<p>[식 15.3] 일반화된 정책 경사 공식</p>
+<p>수학자들은 13장의 정책 경사 정리 공식을 아래와 같이 <strong>‘평가 척도 $\Psi_t$’</strong> 라는 빈칸이 있는 만능 형태로 일반화했습니다:</p>
 
-<p>여기서 <strong>$\Psi_t$</strong>는 행동 $a$의 우수성을 평가하는 ‘평가 척도(Critic Surrogate)’이며, 연구자들은 이 자리에 무엇을 넣느냐에 따라 크게 세 가지 클래식 액터-크리틱 알고리즘을 개발했습니다:</p>
+\[\nabla_\theta J(\theta) = \mathbb{E}_{\pi_\theta} \left[ \nabla_\theta \log \pi_\theta(A_t \mid S_t) \, \Psi_t \right]\]
+
+<p>[식 16.3] 일반화된 정책 경사 공식 (Universal Policy Gradient)</p>
+
+<p>여기서 $\Psi_t$ 는 <strong>“지금 취한 행동 $A_t$ 가 얼마나 훌륭했는가?”</strong> 를 나타내는 가중치입니다.</p>
+
+<p><img src="./img/ch16_2_01_general_policy_gradient_formula.png" alt="일반화된 정책 경사 공식과 평가 척도 렌즈" /><br />
+<em>그림 16-6-1 일반화된 정책 경사 공식의 만능 렌즈 $\Psi_t$: 다양한 평가 척도를 갈아 끼울 수 있는 유연한 수식 구조를 칠판 앞에서 설명하는 이호진 교수님과 도로시</em></p>
+
+<p>이 자리에 무엇을 넣느냐에 따라 강화학습 역사에 한 획을 그은 <strong>3대 클래식 액터-크리틱 알고리즘</strong>이 탄생했습니다:</p>
 
 <ol>
-  <li><strong>$\Psi_t = Q(s, a)$</strong>: <strong>QAC (Q Actor-Critic)</strong></li>
-  <li><strong>$\Psi_t = A(s, a) = Q(s, a) - V(s)$</strong>: <strong>AAC (Advantage Actor-Critic)</strong></li>
-  <li><strong>$\Psi_t = \delta_t = R_{t+1} + \gamma V(S_{t+1}) - V(S_t)$</strong>: <strong>TDAC (Temporal Difference Actor-Critic)</strong></li>
+  <li><strong>QAC (Q Actor-Critic)</strong>: $\Psi_t = Q(S_t, A_t)$ (행동의 절대 점수 직접 부여)</li>
+  <li><strong>AAC (Advantage Actor-Critic)</strong>: $\Psi_t = A(S_t, A_t) = Q(S_t, A_t) - V(S_t)$ (평균 대비 이득 점수 부여)</li>
+  <li><strong>TDAC (Temporal Difference Actor-Critic)</strong>: $\Psi_t = \delta_t = R_{t+1} + \gamma V(S_{t+1}) - V(S_t)$ (1스텝 서프라이즈 오차 활용)</li>
+</ol>
+
+<p><img src="./img/ch16_2_02_three_critics_trio.png" alt="3대 클래식 액터-크리틱 트리오 도구" /><br />
+<em>그림 16-6-2 강화학습 역사를 수놓은 3대 크리틱 평가 도구: QAC의 Q값 점수판, AAC의 어드밴티지 저울, 그리고 TDAC의 1스텝 TD 번개 나침반</em></p>
+
+<hr />
+
+<p><img src="./img/ch16_2_02_qac_absolute_scale_variance.png" alt="QAC 절대 행동가치 채점의 한계" /><br />
+<em>그림 16-7 모든 시험 문제가 1000점 만점이라 사소한 차이(+1005 vs +995)에도 점수 스케일이 너무 커서 헷갈려하는 QAC의 한계 시각화</em></p>
+
+<hr />
+
+<h2 id="2단계-qac-q-actor-critic--이번-행동은-절대-점수-80점짜리야">2단계: QAC (Q Actor-Critic) — “이번 행동은 절대 점수 80점짜리야!”</h2>
+
+<p>가장 먼저 연구자들이 시도한 직관적인 방법은 12장 DQN에서 맹활약했던 <strong>행동 가치 함수 $Q(s, a)$</strong> 를 크리틱 신경망으로 직접 만드는 것이었습니다:</p>
+
+<ul>
+  <li>
+    <p><strong>원리</strong>: 크리틱이 $Q_w(s, a)$ 신경망을 학습시켜, 현재 상태 $S_t$ 에서 고른 행동 $A_t$ 의 기대 점수를 통째로 액터에게 알려줍니다:</p>
+
+\[\nabla_\theta J(\theta) = \mathbb{E} \left[ \nabla_\theta \log \pi_\theta(A_t \mid S_t) \, Q_w(S_t, A_t) \right]\]
+  </li>
+  <li>
+    <p><strong>크리틱 학습</strong>: SARSA처럼 1스텝 TD 타깃을 사용하여 $Q_w$ 를 갱신합니다:</p>
+
+\[L(w) = \frac{1}{2} \left( R_{t+1} + \gamma Q_w(S_{t+1}, A_{t+1}) - Q_w(S_t, A_t) \right)^2\]
+  </li>
+</ul>
+
+<h3 id="️-qac의-치명적-함정-절대-점수의-스케일-문제">⚠️ QAC의 치명적 함정: “절대 점수의 스케일 문제”</h3>
+
+<p>만약 모든 문제의 $Q$ 값이 기본적으로 $+1,000$ 점 근처인 환경이라면 어떨까요?</p>
+
+<ul>
+  <li>행동 1: $Q = 1,005$ 점 (아주 좋은 행동)</li>
+  <li>행동 2: $Q = 995$ 점 (상대적으로 별로인 행동)<br />
+둘 다 $+1,000$ 이라는 거대한 양수 값을 갖기 때문에, 액터 신경망은 <strong>별로인 행동 2조차도 확률을 크게 올려버리는 비효율</strong>이 발생합니다. 결국 그래디언트의 분산이 여전히 줄어들지 않는 한계에 부딪힙니다.</li>
+</ul>
+
+<hr />
+
+<p><img src="./img/ch16_2_03_aac_advantage_baseline_magic.png" alt="AAC 어드밴티지 베이스라인 차감" /><br />
+<em>그림 16-8 평균 기대 점수($V(s)$)를 기준선(Baseline)으로 싹둑 잘라내어, 오직 순수한 초과 이득($A(s, a)$)만 남겨 분산을 날려버리는 도로시와 지니</em></p>
+
+<hr />
+
+<h2 id="3단계-aac-advantage-actor-critic--평균-실력보다-얼마나-더-잘했니">3단계: AAC (Advantage Actor-Critic) — “평균 실력보다 얼마나 더 잘했니?”</h2>
+
+<p>절대 점수 $Q(s, a)$ 의 스케일 문제를 해결하기 위해, 연구자들은 <strong>기준선(Baseline)</strong> 이라는 천재적인 아이디어를 도입했습니다!</p>
+
+<blockquote>
+  <p>“이 상태에서 에이전트가 평균적으로 기대할 수 있는 기본 점수($V(s)$, 상태 가치)를 기준선으로 삼고, 이번에 선택한 행동이 그 평균보다 얼마나 더 높은 이득을 안겨주었는가(Advantage)만 평가하자!”</p>
+</blockquote>
+
+<p>수학적으로는 이를 <strong>어드밴티지 함수(Advantage Function)</strong> 라고 부릅니다:</p>
+
+\[A(s, a) = Q(s, a) - V(s)\]
+
+<p>[식 16.4] 어드밴티지 함수 정의</p>
+
+<ul>
+  <li>평균 50점짜리 상태에서 80점짜리 행동을 했다면? $\rightarrow A = 80 - 50 = +30$ (훌륭함, 확률 증가!)</li>
+  <li>평균 50점짜리 상태에서 30점짜리 행동을 했다면? $\rightarrow A = 30 - 50 = -20$ (실망스러움, 확률 감소!)</li>
+</ul>
+
+<h3 id="-왜-분산이-극적으로-줄어들까요">💡 왜 분산이 극적으로 줄어들까요?</h3>
+
+<p>상태 $s$ 에만 의존하는 평균 베이스라인 $V(s)$ 를 빼주더라도, 수학적으로 목적 함수의 기댓값(방향)은 정확히 보존(0)됩니다:</p>
+
+\[\mathbb{E}_{a \sim \pi} \left[ \nabla_\theta \log \pi_\theta(a \mid s) \, V(s) \right] = 0\]
+
+<p>즉, <strong>편향(Bias)은 1도 생기지 않으면서 요동치는 분산(Variance)만 획기적으로 날려버리는 기적</strong>이 일어납니다!</p>
+
+<p><img src="./img/ch16_2_04_advantage_baseline_cancellation.png" alt="베이스라인 차감과 어드밴티지 추출" /><br />
+<em>그림 16-8-1 베이스라인 $V(s)$ 차감의 마법: 무거운 $Q(s, a)$ 바위를 황금 자로 측정해 잘라내고, 편향 없이 순수한 어드밴티지($A = +30$) 깃털만 남겨 분산을 날려버리는 도로시와 지니</em></p>
+
+<hr />
+
+<h3 id="️-aac의-아쉬운-점-신경망이-3개나-필요하다">⚠️ AAC의 아쉬운 점: 신경망이 3개나 필요하다?</h3>
+
+<p>하지만 AAC에도 고민이 있었습니다: 정책망 $\pi_\theta$ 외에, $Q_w(s, a)$ 신경망과 $V_v(s)$ 신경망을 <strong>둘 다 따로 만들어 학습</strong>시켜야 하므로 계산량과 메모리가 2배로 들었습니다.</p>
+
+<hr />
+
+<p><img src="./img/ch16_2_04_tdac_single_v_network_triumph.png" alt="TDAC V망 하나로 통일한 기적" /><br />
+<em>그림 16-9 무거운 Q망을 과감히 버리고 단 하나의 슬림한 가치 신경망($V(s)$)만으로 완벽한 평가를 해내어 환호하는 틴맨 로봇</em></p>
+
+<hr />
+
+<h2 id="4단계-tdac-td-actor-critic--1스텝-오차-하나로-끝내는-현대적-표준">4단계: TDAC (TD Actor-Critic) — 1스텝 오차 하나로 끝내는 현대적 표준</h2>
+
+<p>“잠깐, 굳이 무거운 $Q(s, a)$ 신경망을 따로 학습시킬 필요가 있을까? <strong>1스텝 TD 오차 $\delta_t$ 가 곧 어드밴티지의 훌륭한 근사치</strong>잖아!”</p>
+
+<p>강화학습 역사상 가장 눈부신 단순화가 여기서 탄생합니다:</p>
+
+\[A(S_t, A_t) = Q(S_t, A_t) - V(S_t) \approx \underbrace{\left( R_{t+1} + \gamma V(S_{t+1}) \right)}_{\text{1스텝 TD로 근사한 } Q} - V(S_t) = \delta_t\]
+
+<p>[식 16.5] 1스텝 TD 오차와 어드밴티지의 동치성</p>
+
+<hr />
+
+<h3 id="-tdac의-경이로운-공학적-이점">🚀 TDAC의 경이로운 공학적 이점:</h3>
+
+<ol>
+  <li><strong>$Q$ 신경망의 완전한 퇴출</strong>: 이제 우리는 복잡한 행동 가치망 $Q(s, a)$ 를 만들 필요가 없습니다!</li>
+  <li><strong>단 하나의 상태 가치망 $V_w(s)$ 면 충분</strong>:
+    <ul>
+      <li>크리틱은 오직 상태 $s$ 를 보고 가치 $V(s)$ 하나만 예측합니다.</li>
+      <li>크리틱 손실 함수: $L(w) = \frac{1}{2} \delta_t^2$ (예측 오차 최소화)</li>
+      <li>액터 갱신 공식: $\theta \leftarrow \theta + \alpha_\theta \, \delta_t \nabla_\theta \log \pi_\theta(A_t \mid S_t)$</li>
+    </ul>
+  </li>
+  <li><strong>메모리 절약과 초고속 학습</strong>: 신경망 파라미터가 획기적으로 줄어들어 연산 속도가 비교할 수 없이 빨라집니다.</li>
 </ol>
 
 <hr />
 
-<h2 id="1522-3대-critic-추정-방식의-수식-비교">15.2.2 3대 Critic 추정 방식의 수식 비교</h2>
-
-<h3 id="1-q-actor-critic-qac">1) Q-Actor-Critic (QAC)</h3>
-<ul>
-  <li><strong>개념</strong>: Critic이 <strong>행동 가치 함수 $Q_w(s, a)$</strong>를 직접 모델링합니다.</li>
-  <li><strong>Actor 목적 함수 기울기</strong>:
-\(\nabla_\theta J(\theta) = \mathbb{E} \left[ \nabla_\theta \log \pi_\theta(A_t \mid S_t) \, Q_w(S_t, A_t) \right]\)</li>
-  <li><strong>Critic 손실 함수</strong>: SARSA처럼 1스텝 TD 타깃을 사용하여 학습합니다:
-\(L(w) = \frac{1}{2} \left( R_{t+1} + \gamma Q_w(S_{t+1}, A_{t+1}) - Q_w(S_t, A_t) \right)^2\)</li>
-  <li><strong>한계점</strong>: $Q_w(s, a)$의 절대적인 스케일이 클 경우, 여전히 그래디언트의 분산이 충분히 줄어들지 않습니다. (예: 모든 행동의 $Q$값이 $+1000$ 근처라면 모든 행동 확률이 같이 올라가려 함)</li>
-</ul>
+<p><img src="./img/ch16_2_05_three_critics_comparison_showcase.png" alt="3대 Critic 방식 한눈에 비교하기" /><br />
+<em>그림 16-10 QAC, AAC, TDAC의 진화 과정을 한눈에 보여주는 3대 크리틱 트로피 쇼케이스</em></p>
 
 <hr />
 
-<h3 id="2-advantage-actor-critic-aac">2) Advantage Actor-Critic (AAC)</h3>
-<ul>
-  <li><strong>개념</strong>: 행동 가치 $Q(s, a)$에서 기준선(Baseline)인 상태 가치 $V(s)$를 차감한 <strong>어드밴티지(Advantage)</strong>를 평가지표로 사용합니다:
-\(A(s, a) = Q(s, a) - V(s)\)</li>
-  <li><strong>왜 분산이 줄어드는가? (수학적 증명)</strong>:
-상태 $s$에만 의존하는 임의의 함수 $B(s)$를 목적 함수 기울기에서 빼주어도 기댓값은 정확히 0이 됩니다:
-\(\mathbb{E}_{a \sim \pi} \left[ \nabla_\theta \log \pi_\theta(a \mid s) \, B(s) \right] = \sum_a \pi_\theta(a \mid s) \frac{\nabla_\theta \pi_\theta(a \mid s)}{\pi_\theta(a \mid s)} B(s) = B(s) \nabla_\theta \sum_a \pi_\theta(a \mid s) = B(s) \nabla_\theta (1) = 0\)
-따라서 평균 기대 보상에 해당하는 <strong>상태 가치 $V(s)$를 베이스라인으로 차감</strong>하면 편향(Bias)은 1도 생기지 않으면서 분산(Variance)만 획기적으로 낮출 수 있습니다!</li>
-  <li><strong>한계점</strong>: $Q_w(s, a)$ 신경망과 $V_v(s)$ 신경망을 <strong>둘 다 따로 학습</strong>시켜야 하므로 연산량과 메모리가 2배로 듭니다.</li>
-</ul>
+<h2 id="5단계-3대-critic-모델링-기법-한눈에-비교하기">5단계: 3대 Critic 모델링 기법 한눈에 비교하기</h2>
 
-<hr />
-
-<h3 id="3-td-actor-critic-tdac--현대적-표준">3) TD Actor-Critic (TDAC) — 현대적 표준</h3>
-<ul>
-  <li><strong>개념</strong>: 1스텝 TD 오차 $\delta_t$가 어드밴티지 $A(s, a)$의 훌륭한 <strong>불편 추정량(Unbiased Estimate)</strong>이라는 사실을 활용합니다!
-\(A(S_t, A_t) = Q(S_t, A_t) - V(S_t) \approx \left( R_{t+1} + \gamma V(S_{t+1}) \right) - V(S_t) = \delta_t\)</li>
-  <li><strong>경이로운 공학적 이점</strong>:
-    <ul>
-      <li>$Q$ 네트워크를 완전히 없애고, <strong>오직 상태 가치망 $V_w(s)$ 하나만 유지</strong>하면 충분합니다!</li>
-      <li>Critic은 상태 가치망 $V_w(s)$의 평균제곱오차(MSE)를 최소화하도록 갱신됩니다:
-\(L(w) = \frac{1}{2} \delta_t^2 = \frac{1}{2} \left( R_{t+1} + \gamma V_{w^-}(S_{t+1}) - V_w(S_t) \right)^2\)</li>
-      <li>Actor는 계산된 $\delta_t$를 스칼라 가중치로 삼아 즉시 갱신됩니다:
-\(\theta \leftarrow \theta + \alpha_\theta \, \delta_t \nabla_\theta \log \pi_\theta(A_t \mid S_t)\)</li>
-    </ul>
-  </li>
-</ul>
-
-<hr />
-
-<h2 id="1523-3대-critic-모델링-기법-종합-비교표">15.2.3 3대 Critic 모델링 기법 종합 비교표</h2>
+<p>크리틱의 세 가지 추정 방식을 표 하나로 깔끔하게 정리해 봅시다:</p>
 
 <table>
   <thead>
     <tr>
-      <th style="text-align: left">분류</th>
-      <th style="text-align: left">추정 가치 함수</th>
-      <th style="text-align: left">필요한 신경망 개수</th>
-      <th style="text-align: left">분산 수준</th>
-      <th style="text-align: left">계산 효율성</th>
-      <th style="text-align: left">비고</th>
+      <th>구분</th>
+      <th>평가 척도 (Ψt\Psi_tΨt​)</th>
+      <th>필요한 신경망 개수</th>
+      <th>분산 수준</th>
+      <th>연산 효율</th>
+      <th>비고 및 현재 위상</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>QAC</strong></td>
-      <td style="text-align: left">$Q(s, a)$</td>
-      <td style="text-align: left">2개 ($\pi_\theta, Q_w$)</td>
-      <td style="text-align: left">중간</td>
-      <td style="text-align: left">보통</td>
-      <td style="text-align: left">절대 가치 크기로 인한 분산 잔존</td>
+      <td>QAC</td>
+      <td>Q(s,a)Q(s, a)Q(s,a)</td>
+      <td>2개 (πθ,Qw\pi_\theta, Q_wπθ​,Qw​)</td>
+      <td>다소 높음</td>
+      <td>보통</td>
+      <td>절대 점수 크기로 인한 분산 잔존</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>AAC</strong></td>
-      <td style="text-align: left">$Q(s, a) - V(s)$</td>
-      <td style="text-align: left">3개 ($\pi_\theta, Q_w, V_v$)</td>
-      <td style="text-align: left">낮음</td>
-      <td style="text-align: left">낮음</td>
-      <td style="text-align: left">$Q$와 $V$ 이중 학습 부담</td>
+      <td>AAC</td>
+      <td>Q(s,a)−V(s)Q(s, a) - V(s)Q(s,a)−V(s)</td>
+      <td>3개 (πθ,Qw,Vv\pi_\theta, Q_w, V_vπθ​,Qw​,Vv​)</td>
+      <td>낮음</td>
+      <td>낮음</td>
+      <td>QQQ 와 VVV 이중 학습 부담</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>TDAC</strong></td>
-      <td style="text-align: left">$\delta_t = R + \gamma V’ - V$</td>
-      <td style="text-align: left"><strong>2개 ($\pi_\theta, V_w$)</strong></td>
-      <td style="text-align: left"><strong>매우 낮음</strong></td>
-      <td style="text-align: left"><strong>최상</strong></td>
-      <td style="text-align: left"><strong>현대 A2C, PPO의 사실상 표준</strong></td>
+      <td>TDAC</td>
+      <td>δt=R+γV′−V\delta_t = R + \gamma V’ - Vδt​=R+γV′−V</td>
+      <td>2개 (πθ,Vw\pi_\theta, V_wπθ​,Vw​)</td>
+      <td>매우 낮음</td>
+      <td>최상</td>
+      <td>현대 A2C, PPO의 사실상 표준!</td>
     </tr>
   </tbody>
 </table>
 
-<p>이처럼 TD 오차 $\delta_t$를 활용하는 TDAC 방식은 단일 상태 가치망 $V(s)$만으로 행동의 상대적 우수성(이점)을 완벽하게 근사할 수 있어, 심층 강화학습의 실질적인 표준 구현 방식으로 정착되었습니다.</p>
+<hr />
+
+<p>결론적으로, 단 하나의 상태 가치망 $V(s)$ 만으로 행동의 순수한 우수성을 완벽히 평가하는 <strong>TDAC(시간차 액터-크리틱)</strong> 방식이 오늘날 딥마인드와 OpenAI의 모든 첨단 알고리즘의 표준 스펙으로 자리 잡았습니다.</p>
+
+<p><img src="./img/ch16_2_06_tdac_modern_standard.png" alt="현대 표준 TDAC의 승리와 축하" /><br />
+<em>그림 16-10-1 A2C와 PPO의 깃발이 펄럭이는 정상에서 현대 심층 강화학습의 영원한 표준 스펙으로 우뚝 선 TDAC의 트로피를 기념하는 팀 도로시</em></p>
 
 
             <!-- 구글 애드센스 출력 -->

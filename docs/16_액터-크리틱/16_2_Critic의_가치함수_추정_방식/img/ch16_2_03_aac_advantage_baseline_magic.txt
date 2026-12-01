@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp line art, warm vibrant flat cel shading, masterpiece. The magic of subtracting the baseline. Dorothy, an adorable 9-year-old anime girl in her blue denim overalls and red sneakers, uses a glowing golden pair of scissors to cut away a large gray base block labeled 'Baseline V(s) = 50' from a score tower. What remains above is a sparkling golden gem of pure Advantage '+30' (A = Q - V) floating brightly. Jiny the cat with scholar glasses purrs with satisfaction, and Toto the cream-white puppy wags his tail joyfully at the clean, pure signal. Pure solid clean white background (#FFFFFF), isolated presentation graphic cutout, 1:1 square ratio, no slide UI, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, snu, snu badge, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Dorothy cutting baseline, Jiny cat, Toto puppy, sparkling advantage gem, Ghibli cel shading, 1:1 square white background

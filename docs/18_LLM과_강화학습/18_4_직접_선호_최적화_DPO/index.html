@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>17.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길 | 밑바닥부터 시작하는 딥러닝 4</title>
+<title>18.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길 | 밑바닥부터 시작하는 딥러닝 4</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="17.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길" />
+<meta property="og:title" content="18.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길" />
 <meta name="author" content="Hojin" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="직접 구현하며 익히는 강화 학습 알고리즘 강의 노트" />
@@ -18,9 +18,9 @@
 <meta property="og:site_name" content="밑바닥부터 시작하는 딥러닝 4" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="17.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길" />
+<meta name="twitter:title" content="18.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Hojin"},"description":"직접 구현하며 익히는 강화 학습 알고리즘 강의 노트","headline":"17.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길","url":"https://rl.ai.jiny.dev/18_LLM%EA%B3%BC_%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5/18_4_%EC%A7%81%EC%A0%91_%EC%84%A0%ED%98%B8_%EC%B5%9C%EC%A0%81%ED%99%94_DPO/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Hojin"},"description":"직접 구현하며 익히는 강화 학습 알고리즘 강의 노트","headline":"18.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길","url":"https://rl.ai.jiny.dev/18_LLM%EA%B3%BC_%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5/18_4_%EC%A7%81%EC%A0%91_%EC%84%A0%ED%98%B8_%EC%B5%9C%EC%A0%81%ED%99%94_DPO/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -1863,7 +1863,7 @@
         
         
         
-        <li class="breadcrumb-item active" aria-current="page">17.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길</li>
+        <li class="breadcrumb-item active" aria-current="page">18.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길</li>
         
         
         
@@ -1871,10 +1871,10 @@
 </nav>
 
         <div class="bd-content ps-lg-4">
-            <h1 id="174-직접-선호-최적화-dpo-보상-모델과-critic을-걷어낸-수학적-지름길">17.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길</h1>
+            <h1 id="184-직접-선호-최적화-dpo-보상-모델과-critic을-걷어낸-수학적-지름길">18.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길</h1>
 
-<p><img src="./18_4_직접_선호_최적화_DPO.png" alt="17.4 직접 선호 최적화 DPO" />
-<strong>그림 17-4</strong> 복잡한 보상 모델과 PPO 크리틱 장치를 완전히 건너뛰고, 우아한 닫힌 해 수식 하나로 선호도 쌍에서 정책으로 직행하는 지름길 다리를 건너는 도로시와 지니</p>
+<p><img src="./18_4_직접_선호_최적화_DPO.png" alt="18.4 직접 선호 최적화 DPO" />
+<strong>그림 18-4</strong> 복잡한 보상 모델과 PPO 크리틱 장치를 완전히 건너뛰고, 우아한 닫힌 해 수식 하나로 선호도 쌍에서 정책으로 직행하는 지름길 다리를 건너는 도로시와 지니</p>
 
 <hr />
 
@@ -1888,30 +1888,30 @@
 
 <hr />
 
-<h2 id="1741-dpo의-이론적-도출-최적-보상-함수의-역치환">17.4.1 DPO의 이론적 도출: 최적 보상 함수의 역치환</h2>
+<h2 id="1841-dpo의-이론적-도출-최적-보상-함수의-역치환">18.4.1 DPO의 이론적 도출: 최적 보상 함수의 역치환</h2>
 
 <p>스탠퍼드 연구팀(Rafailov et al., NeurIPS 2023)은 KL 제약이 걸린 RLHF의 목적 함수를 깊이 파고들었습니다:</p>
 
 \[\max_\pi \mathbb{E}_{x \sim \mathcal{D}, y \sim \pi} \left[ r(x, y) \right] - \beta D_{\text{KL}}\left( \pi(y \mid x) \parallel \pi_{\text{ref}}(y \mid x) \right)\]
 
-<p>놀랍게도 이 볼록 최적화 문제의 <strong>최적 정책 $\pi^*(y \mid x)$는 해석적인 닫힌 형태(Closed-form Solution)</strong>로 정확히 구해집니다:</p>
+<p>놀랍게도 이 볼록 최적화 문제의 <strong>최적 정책 $\pi^*(y \mid x)$ 는 해석적인 닫힌 형태(Closed-form Solution)</strong>로 정확히 구해집니다:</p>
 
 \[\pi^*(y \mid x) = \frac{1}{Z(x)} \pi_{\text{ref}}(y \mid x) \exp\left( \frac{1}{\beta} r(x, y) \right)\]
 
-<p>[식 17.5] 최적 정책의 깁스-볼츠만 분포 표현식 (단, $Z(x) = \sum_y \pi_{\text{ref}}(y \mid x) \exp\left(\frac{1}{\beta} r(x, y)\right)$)</p>
+<p>[식 18.5] 최적 정책의 깁스-볼츠만 분포 표현식 (단, $Z(x) = \sum_y \pi_{\text{ref}}(y \mid x) \exp\left(\frac{1}{\beta} r(x, y)\right)$)</p>
 
-<p>이제 이 수식의 양변에 로그를 취하고 정리하면, <strong>보상 함수 $r(x, y)$를 정책 확률 $\pi$와 참조 정책 $\pi_{\text{ref}}$의 비율로 역추출</strong>할 수 있습니다!</p>
+<p>이제 이 수식의 양변에 로그를 취하고 정리하면, <strong>보상 함수 $r(x, y)$ 를 정책 확률 $\pi$ 와 참조 정책 $\pi_{\text{ref}}$ 의 비율로 역추출</strong>할 수 있습니다!</p>
 
 \[r(x, y) = \beta \log \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta \log Z(x)\]
 
-<p>[식 17.6] 정책으로 표현된 암묵적 보상 함수 (Implicit Reward)</p>
+<p>[식 18.6] 정책으로 표현된 암묵적 보상 함수 (Implicit Reward)</p>
 
 <hr />
 
-<h2 id="1742-dpo-손실-함수-the-dpo-objective">17.4.2 DPO 손실 함수 (The DPO Objective)</h2>
+<h2 id="1842-dpo-손실-함수-the-dpo-objective">18.4.2 DPO 손실 함수 (The DPO Objective)</h2>
 
-<p>이제 식 [17.6]의 암묵적 보상 표현을 17.2절에서 배웠던 브래들리-테리 선호 손실 함수에 그대로 대입합니다. 
-그러면 계산하기 까다로웠던 정규화 분모 상수 $\beta \log Z(x)$가 뺄셈에 의해 <strong>마법처럼 소거(Cancel Out)</strong>됩니다!</p>
+<p>이제 식 [18.6]의 암묵적 보상 표현을 18.2절에서 배웠던 브래들리-테리 선호 손실 함수에 그대로 대입합니다. 
+그러면 계산하기 까다로웠던 정규화 분모 상수 $\beta \log Z(x)$ 가 뺄셈에 의해 <strong>마법처럼 소거(Cancel Out)</strong>됩니다!</p>
 
 \[r(x, y_w) - r(x, y_l) = \beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \log \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}\]
 
@@ -1919,11 +1919,11 @@
 
 \[\mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}} \left[ \log \sigma \left( \beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \log \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)} \right) \right]\]
 
-<p>[식 17.7] DPO의 핵심 손실 함수</p>
+<p>[식 18.7] DPO의 핵심 손실 함수</p>
 
 <hr />
 
-<h2 id="1743-ppo-rlhf-vs-dpo-비교-요약">17.4.3 PPO-RLHF vs DPO 비교 요약</h2>
+<h2 id="1843-ppo-rlhf-vs-dpo-비교-요약">18.4.3 PPO-RLHF vs DPO 비교 요약</h2>
 
 <table>
   <thead>

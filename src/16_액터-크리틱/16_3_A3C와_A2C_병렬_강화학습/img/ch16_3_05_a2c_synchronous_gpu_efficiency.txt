@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp line art, rich warm flat cel shading, masterpiece. A2C synchronous triumph with GPU acceleration! Professor Hojin, a youthful engineering professor in his early 40s (smooth face, no wrinkles, neat salt-and-pepper hair, thin round wire glasses, plain navy polo shirt without badges, blue jeans), blows a shiny silver coach whistle, raising his hand calmly. In front of him, all robot and puppy workers stop in neat perfect synchronization, stacking their experience blocks into one large, tidy glowing batch cube. Below, a sleek, powerful glowing graphics card GPU platform processes the entire batch in one dazzling burst of light. Dorothy and Toto cheerfully celebrate this seamless efficiency. Pure solid clean white background (#FFFFFF), isolated presentation graphic cutout, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, snu, snu badge, snu logo, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Prof Hojin early 40s navy polo, whistle, synchronous batch cube, glowing GPU, Dorothy and Toto, Ghibli cel shading, 1:1 square white background

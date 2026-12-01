@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece. Spectacular GPU matrix acceleration scene! A sleek futuristic green-tinted GPU processor engine with glowing neon circuitry humming with power. The large rectangular tensor batch slides into the GPU slot, and in a single synchronized flash of emerald laser light, thousands of tiny matrix multiplications compute simultaneously, outputting unified instant weight updates. Dorothy and Toto wear retro safety goggles, cheering at the sheer speed and power. Pure solid clean white background (#FFFFFF), isolated presentation graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Futuristic emerald GPU processor engine, matrix acceleration laser flash, Dorothy and Toto in safety goggles, Ghibli cel shading, 1:1 square white background

@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp line art, rich warm flat cel shading, masterpiece. Two-Head Network neural architecture metaphor. A cute mechanical tree sculpture on a wooden workbench: the sturdy main trunk is labeled 'Shared Backbone (Feature Extractor)', and at the top it splits cleanly into two graceful branches: the left branch blooms into a blue mechanical flower labeled 'Actor Head (Action Probabilities)', and the right branch blooms into a golden crystal bud labeled 'Critic Head (State Value V(s))'. Dorothy and Jiny the tuxedo cat with scholar glasses proudly present this elegant unified blueprint. Toto the cream-white puppy happily sits beside the workbench. Pure solid clean white background (#FFFFFF), isolated architectural asset, 1:1 square aspect ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, snu, snu badge, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Two-head neural tree, Dorothy, Jiny cat with glasses, Toto puppy, Ghibli cel shading, 1:1 square white background

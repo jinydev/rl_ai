@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D animation style educational concept illustration. Solid pure white background (#FFFFFF) with subtle soft contact shadow on the floor. Professor Hojin (youthful Korean engineering professor in his early 40s, smooth skin, no wrinkles, stylish salt-and-pepper short black hair, thin round metal wire-rim glasses, kind intelligent smile, wearing a plain solid dark charcoal navy polo shirt with NO badges or logos, medium-wash blue jeans, grey suede sneakers) stands beside a physical pendulum simulation robot. Dorothy holds a smooth wireless robotic joystick, controlling a sleek robotic pendulum arm. Jiny the lab assistant cat holds a small wooden pointer pointing to a floating holographic Gaussian normal distribution curve (Bell curve). Toto the puppy sits happily watching the pendulum swing smoothly. Between them, a floating holographic diagram illustrates 'Continuous Action Policy': A smooth glowing emerald-and-cyan Gaussian bell curve with center labeled 'Mean mu' and width labeled 'Spread sigma', showing how the neural network smoothly samples continuous motor torque action 'a ~ N(mu, sigma^2)'. Clean dark espresso line art (#26211E), vibrant warm flat cel shading, 1:1 square ratio.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Professor Hojin early 40s navy polo, Dorothy with joystick, Jiny cat, Toto, pendulum robot and Gaussian bell curve mu and sigma, Ghibli cel shading, 1:1 square white background

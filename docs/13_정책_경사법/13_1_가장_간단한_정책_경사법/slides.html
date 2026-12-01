@@ -1,0 +1,1629 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>13.1 가장 간단한 정책 경사법: 정책을 직접 최적화하는 새로운 패러다임 | 밑바닥부터 시작하는 딥러닝 4</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="13.1 가장 간단한 정책 경사법: 정책을 직접 최적화하는 새로운 패러다임" />
+<meta name="author" content="Hojin" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="직접 구현하며 익히는 강화 학습 알고리즘 강의 노트" />
+<meta name="twitter:description" property="og:description" content="직접 구현하며 익히는 강화 학습 알고리즘 강의 노트" />
+<link rel="canonical" href="https://rl.ai.jiny.dev/13_%EC%A0%95%EC%B1%85_%EA%B2%BD%EC%82%AC%EB%B2%95/13_1_%EA%B0%80%EC%9E%A5_%EA%B0%84%EB%8B%A8%ED%95%9C_%EC%A0%95%EC%B1%85_%EA%B2%BD%EC%82%AC%EB%B2%95/slides.html" />
+<meta property="og:url" content="https://rl.ai.jiny.dev/13_%EC%A0%95%EC%B1%85_%EA%B2%BD%EC%82%AC%EB%B2%95/13_1_%EA%B0%80%EC%9E%A5_%EA%B0%84%EB%8B%A8%ED%95%9C_%EC%A0%95%EC%B1%85_%EA%B2%BD%EC%82%AC%EB%B2%95/slides.html" />
+<meta property="og:site_name" content="밑바닥부터 시작하는 딥러닝 4" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="13.1 가장 간단한 정책 경사법: 정책을 직접 최적화하는 새로운 패러다임" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Hojin"},"description":"직접 구현하며 익히는 강화 학습 알고리즘 강의 노트","headline":"13.1 가장 간단한 정책 경사법: 정책을 직접 최적화하는 새로운 패러다임","url":"https://rl.ai.jiny.dev/13_%EC%A0%95%EC%B1%85_%EA%B2%BD%EC%82%AC%EB%B2%95/13_1_%EA%B0%80%EC%9E%A5_%EA%B0%84%EB%8B%A8%ED%95%9C_%EC%A0%95%EC%B1%85_%EA%B2%BD%EC%82%AC%EB%B2%95/slides.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/assets/css/docs.css" rel="stylesheet" />
+  <link href="/assets/css/highlight.css" rel="stylesheet" />
+
+  <style>
+    blockquote {
+      border-left: solid 5px #dee2e6;
+      padding: 5px 10px;
+      background-color: #f8f9fa;
+    }
+  </style>
+
+  <style>
+    h1 a {
+      text-decoration: none;
+    }
+
+    h2 a {
+      text-decoration: none;
+    }
+
+    h3 a {
+      text-decoration: none;
+    }
+
+    h4 a {
+      text-decoration: none;
+    }
+
+    h5 a {
+      text-decoration: none;
+    }
+
+    h6 a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: top
+    }
+
+    strong a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 스크롤바 커스텀 */
+    /* 임의의 영역 생성 */
+    .scrollBar {}
+
+    /* 아래의 모든 코드는 영역::코드로 사용 */
+    .scrollBar::-webkit-scrollbar {
+      width: 7px;
+      /* 스크롤바의 너비 */
+    }
+
+    .scrollBar::-webkit-scrollbar-thumb {
+      height: 30%;
+      /* 스크롤바의 길이 */
+      background: #cccccc;
+      /* 스크롤바의 색상 */
+
+      border-radius: 5px;
+    }
+
+    .scrollBar::-webkit-scrollbar-track {
+      background: rgba(33, 122, 244, .1);
+      /*스크롤바 뒷 배경 색상*/
+    }
+  </style>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R4VBPCT3CR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-R4VBPCT3CR');
+  </script>
+
+  <!-- MathJax for LaTeX Rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+  </script>
+
+</head>
+
+<body>
+  <header class="navbar navbar-expand-lg bd-navbar sticky-top">
+    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="Main navigation">
+
+      <!-- Mobile: Left Toggle (Browse) -->
+      <div class="bd-navbar-toggle d-lg-none">
+        <button class="navbar-toggler p-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdSidebar"
+          aria-controls="bdSidebar" aria-label="Toggle docs navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor"
+            viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M2.5 11.5A.5.5 0 0 1 3 11h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z">
+            </path>
+          </svg>
+          <span class="d-none fs-6 pe-1">Browse</span>
+        </button>
+      </div>
+
+      <!-- Brand: Desktop (Static), Mobile (Absolute Center) -->
+      <a class="navbar-brand p-0 me-0 me-lg-2 ms-lg-0 d-none d-lg-inline-block" href="/" aria-label="jinydev">
+        <svg width="32" height="26" viewBox="0 0 32 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M24.2746 5.33377C25.8486 7.33981 25.1183 11.1792 24.3961 13.0177C24.4028 13.0199 24.4094 13.0221 24.4161 13.0243L24.4013 13.0248L22.649 12.9082C22.649 12.9053 22.6488 12.9013 22.649 12.8993C22.9902 8.93373 22.5975 7.34575 22.2147 7.07677C17.6316 10.3896 13.5379 9.33658 12.2725 9.01111C11.928 8.9225 11.7932 8.88781 11.9152 9.00988C12.2872 9.38185 13.1336 9.82821 13.7371 10.1465H13.7372L13.7376 10.1467C13.8743 10.2188 13.9985 10.2843 14.1019 10.3409C9.12673 10.3984 7.12659 8.00279 6.53855 7.29846C6.47859 7.22664 6.4333 7.1724 6.40105 7.14015C6.11408 6.85318 4.49961 5.87252 3.99256 7.74227C3.50142 9.55335 3.81246 11.6775 3.97665 12.7988C3.99089 12.896 3.99257 12.8981 3.99257 12.9298L2.37635 13.0248L2.37213 13.0247C0.223493 8.05534 1.83854 5.26971 3.29536 4.2246C3.29536 1.78444 6.27428 -0.592359 10.0455 0.263262C14.8768 1.64043 16.3468 1.18409 18.0759 0.647278C18.774 0.430562 19.5143 0.200726 20.5351 0.073124C25.2219 -0.512739 26.7993 2.56612 27 4.16122C26.2141 3.70487 24.8556 4.73165 24.2746 5.33377ZM12.3374 1.5872C11.1225 1.16466 7.99257 0.717209 6.3478 2.41116C5.98397 2.78587 5.55554 3.48864 5.55554 3.48864C5.55554 3.48864 4.82665 4.81961 4.25622 4.24919C3.68579 3.67878 5.0168 1.96749 6.06259 1.46044C7.10838 0.953388 9.70703 0.0660505 12.3374 1.5872Z"
+            fill="currentColor" />
+          <path
+            d="M10.078 13.5002H3.10601C2.2309 13.5002 1.52148 14.2097 1.52148 15.0848V18.3172C1.52148 19.1923 2.2309 19.9018 3.10601 19.9018H10.078C10.9531 19.9018 11.6625 19.1923 11.6625 18.3172V15.0848C11.6625 14.2097 10.9531 13.5002 10.078 13.5002Z"
+            stroke="currentColor" stroke-width="1.26763" />
+          <path
+            d="M0.823513 14.6094H0.379847C0.187322 14.6094 0.03125 14.7654 0.03125 14.958V15.9721C0.03125 16.1646 0.187322 16.3207 0.379847 16.3207H0.823513C1.01604 16.3207 1.17211 16.1646 1.17211 15.9721V14.958C1.17211 14.7654 1.01604 14.6094 0.823513 14.6094Z"
+            fill="currentColor" stroke="currentColor" stroke-width="0.0633813" />
+          <path
+            d="M16.7326 13.5002H23.7045C24.5796 13.5002 25.2891 14.2097 25.2891 15.0848V18.3172C25.2891 19.1923 24.5796 19.9018 23.7045 19.9018H16.7326C15.8575 19.9018 15.1481 19.1923 15.1481 18.3172V15.0848C15.1481 14.2097 15.8575 13.5002 16.7326 13.5002Z"
+            stroke="currentColor" stroke-width="1.26763" />
+          <path
+            d="M25.9861 14.6094H26.4297C26.6222 14.6094 26.7783 14.7654 26.7783 14.958V15.9721C26.7783 16.1646 26.6222 16.3207 26.4297 16.3207H25.9861C25.7935 16.3207 25.6375 16.1646 25.6375 15.9721V14.958C25.6375 14.7654 25.7935 14.6094 25.9861 14.6094Z"
+            fill="currentColor" stroke="currentColor" stroke-width="0.0633813" />
+          <path
+            d="M12.2954 15.5601H14.5137C14.7062 15.5601 14.8623 15.7161 14.8623 15.9087V16.9228C14.8623 17.1153 14.7062 17.2713 14.5137 17.2713H12.2954C12.1028 17.2713 11.9468 17.1153 11.9468 16.9228V15.9087C11.9468 15.7161 12.1028 15.5601 12.2954 15.5601Z"
+            fill="currentColor" stroke="currentColor" stroke-width="0.0633813" />
+          <path
+            d="M9.93343 16.3937C9.93343 16.7087 9.76317 16.9641 9.55314 16.9641C9.34311 16.9641 9.17285 16.7087 9.17285 16.3937C9.17285 16.0786 9.34311 15.8232 9.55314 15.8232C9.76317 15.8232 9.93343 16.0786 9.93343 16.3937Z"
+            fill="currentColor" />
+          <path
+            d="M16.9688 16.3937C16.9688 16.7087 17.139 16.9641 17.3491 16.9641C17.5591 16.9641 17.7293 16.7087 17.7293 16.3937C17.7293 16.0786 17.5591 15.8232 17.3491 15.8232C17.139 15.8232 16.9688 16.0786 16.9688 16.3937Z"
+            fill="currentColor" />
+          <path
+            d="M14.2758 20.1016C13.642 20.6086 12.7863 20.3551 12.5645 20.1016C12.6278 20.4185 12.8687 20.8622 13.4518 20.8622C14.0349 20.8622 14.2441 20.3551 14.2758 20.1016Z"
+            fill="currentColor" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M12.1312 22.411C12.1575 22.2914 12.2759 22.2157 12.3956 22.2421L14.6347 22.735C14.7544 22.7614 14.83 22.8797 14.8036 22.9994C14.7773 23.119 14.659 23.1947 14.5393 23.1683L12.3002 22.6753C12.1805 22.649 12.1049 22.5307 12.1312 22.411Z"
+            fill="currentColor" />
+          <path
+            d="M13.4203 27.6754C9.00897 27.7261 5.77228 23.6613 4.70536 21.6225C4.54691 21.3197 4.42016 21.2739 4.32509 21.3373C4.17297 21.4387 4.28282 21.6437 4.32507 21.7493C4.85747 22.9916 5.58213 24.0416 5.87791 24.4113C4.83846 26.1353 4.49409 27.855 4.45183 28.4994C6.1758 26.8008 7.91668 26.8832 8.57162 27.1367C13.7055 29.7987 16.5577 27.929 18.1739 27.1367C19.4669 26.5029 21.4803 27.7388 22.3254 28.436C22.224 26.8642 21.3747 25.1402 20.9627 24.4747C21.6282 23.5873 22.1669 22.5099 22.4522 21.9711C22.6803 21.5401 22.6106 21.369 22.5472 21.3373C22.3951 21.2613 22.2092 21.4958 22.1353 21.6225C21.6599 22.4148 18.9345 27.6121 13.4203 27.6754Z"
+            fill="currentColor" />
+        </svg>
+      </a>
+      <a class="navbar-brand p-0 me-0 position-absolute top-50 start-50 translate-middle d-lg-none" href="/"
+        aria-label="jinydev">
+        <svg width="100" height="26" viewBox="0 0 112 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M24.2746 5.33377C25.8486 7.33981 25.1183 11.1792 24.3961 13.0177C24.4028 13.0199 24.4094 13.0221 24.4161 13.0243L24.4013 13.0248L22.649 12.9082C22.649 12.9053 22.6488 12.9013 22.649 12.8993C22.9902 8.93373 22.5975 7.34575 22.2147 7.07677C17.6316 10.3896 13.5379 9.33658 12.2725 9.01111C11.928 8.9225 11.7932 8.88781 11.9152 9.00988C12.2872 9.38185 13.1336 9.82821 13.7371 10.1465H13.7372L13.7376 10.1467C13.8743 10.2188 13.9985 10.2843 14.1019 10.3409C9.12673 10.3984 7.12659 8.00279 6.53855 7.29846C6.47859 7.22664 6.4333 7.1724 6.40105 7.14015C6.11408 6.85318 4.49961 5.87252 3.99256 7.74227C3.50142 9.55335 3.81246 11.6775 3.97665 12.7988C3.99089 12.896 3.99257 12.8981 3.99257 12.9298L2.37635 13.0248L2.37213 13.0247C0.223493 8.05534 1.83854 5.26971 3.29536 4.2246C3.29536 1.78444 6.27428 -0.592359 10.0455 0.263262C14.8768 1.64043 16.3468 1.18409 18.0759 0.647278C18.774 0.430562 19.5143 0.200726 20.5351 0.073124C25.2219 -0.512739 26.7993 2.56612 27 4.16122C26.2141 3.70487 24.8556 4.73165 24.2746 5.33377ZM12.3374 1.5872C11.1225 1.16466 7.99257 0.717209 6.3478 2.41116C5.98397 2.78587 5.55554 3.48864 5.55554 3.48864C5.55554 3.48864 4.82665 4.81961 4.25622 4.24919C3.68579 3.67878 5.0168 1.96749 6.06259 1.46044C7.10838 0.953388 9.70703 0.0660505 12.3374 1.5872Z"
+            fill="currentColor" />
+          <path
+            d="M10.078 13.5002H3.10601C2.2309 13.5002 1.52148 14.2097 1.52148 15.0848V18.3172C1.52148 19.1923 2.2309 19.9018 3.10601 19.9018H10.078C10.9531 19.9018 11.6625 19.1923 11.6625 18.3172V15.0848C11.6625 14.2097 10.9531 13.5002 10.078 13.5002Z"
+            stroke="currentColor" stroke-width="1.26763" />
+          <path
+            d="M0.823513 14.6094H0.379847C0.187322 14.6094 0.03125 14.7654 0.03125 14.958V15.9721C0.03125 16.1646 0.187322 16.3207 0.379847 16.3207H0.823513C1.01604 16.3207 1.17211 16.1646 1.17211 15.9721V14.958C1.17211 14.7654 1.01604 14.6094 0.823513 14.6094Z"
+            fill="currentColor" stroke="currentColor" stroke-width="0.0633813" />
+          <path
+            d="M16.7326 13.5002H23.7045C24.5796 13.5002 25.2891 14.2097 25.2891 15.0848V18.3172C25.2891 19.1923 24.5796 19.9018 23.7045 19.9018H16.7326C15.8575 19.9018 15.1481 19.1923 15.1481 18.3172V15.0848C15.1481 14.2097 15.8575 13.5002 16.7326 13.5002Z"
+            stroke="currentColor" stroke-width="1.26763" />
+          <path
+            d="M25.9861 14.6094H26.4297C26.6222 14.6094 26.7783 14.7654 26.7783 14.958V15.9721C26.7783 16.1646 26.6222 16.3207 26.4297 16.3207H25.9861C25.7935 16.3207 25.6375 16.1646 25.6375 15.9721V14.958C25.6375 14.7654 25.7935 14.6094 25.9861 14.6094Z"
+            fill="currentColor" stroke="currentColor" stroke-width="0.0633813" />
+          <path
+            d="M12.2954 15.5601H14.5137C14.7062 15.5601 14.8623 15.7161 14.8623 15.9087V16.9228C14.8623 17.1153 14.7062 17.2713 14.5137 17.2713H12.2954C12.1028 17.2713 11.9468 17.1153 11.9468 16.9228V15.9087C11.9468 15.7161 12.1028 15.5601 12.2954 15.5601Z"
+            fill="currentColor" stroke="currentColor" stroke-width="0.0633813" />
+          <path
+            d="M9.93343 16.3937C9.93343 16.7087 9.76317 16.9641 9.55314 16.9641C9.34311 16.9641 9.17285 16.7087 9.17285 16.3937C9.17285 16.0786 9.34311 15.8232 9.55314 15.8232C9.76317 15.8232 9.93343 16.0786 9.93343 16.3937Z"
+            fill="currentColor" />
+          <path
+            d="M16.9688 16.3937C16.9688 16.7087 17.139 16.9641 17.3491 16.9641C17.5591 16.9641 17.7293 16.7087 17.7293 16.3937C17.7293 16.0786 17.5591 15.8232 17.3491 15.8232C17.139 15.8232 16.9688 16.0786 16.9688 16.3937Z"
+            fill="currentColor" />
+          <path
+            d="M14.2758 20.1016C13.642 20.6086 12.7863 20.3551 12.5645 20.1016C12.6278 20.4185 12.8687 20.8622 13.4518 20.8622C14.0349 20.8622 14.2441 20.3551 14.2758 20.1016Z"
+            fill="currentColor" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M12.1312 22.411C12.1575 22.2914 12.2759 22.2157 12.3956 22.2421L14.6347 22.735C14.7544 22.7614 14.83 22.8797 14.8036 22.9994C14.7773 23.119 14.659 23.1947 14.5393 23.1683L12.3002 22.6753C12.1805 22.649 12.1049 22.5307 12.1312 22.411Z"
+            fill="currentColor" />
+          <path
+            d="M13.4203 27.6754C9.00897 27.7261 5.77228 23.6613 4.70536 21.6225C4.54691 21.3197 4.42016 21.2739 4.32509 21.3373C4.17297 21.4387 4.28282 21.6437 4.32507 21.7493C4.85747 22.9916 5.58213 24.0416 5.87791 24.4113C4.83846 26.1353 4.49409 27.855 4.45183 28.4994C6.1758 26.8008 7.91668 26.8832 8.57162 27.1367C13.7055 29.7987 16.5577 27.929 18.1739 27.1367C19.4669 26.5029 21.4803 27.7388 22.3254 28.436C22.224 26.8642 21.3747 25.1402 20.9627 24.4747C21.6282 23.5873 22.1669 22.5099 22.4522 21.9711C22.6803 21.5401 22.6106 21.369 22.5472 21.3373C22.3951 21.2613 22.2092 21.4958 22.1353 21.6225C21.6599 22.4148 18.9345 27.6121 13.4203 27.6754Z"
+            fill="currentColor" />
+          <text x="32" y="21" font-family="Arial, sans-serif" font-weight="bold" font-size="22"
+            fill="currentColor">Jiny</text>
+        </svg>
+      </a>
+
+      <!-- Mobile: Right Toggle (Menu) -->
+      <div class="d-flex d-lg-none ms-auto">
+        <button class="navbar-toggler p-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar"
+          aria-controls="bdNavbar" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-grid"
+            viewBox="0 0 16 16">
+            <path
+              d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- OffCanvas -->
+      <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="bdNavbar"
+        aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true">
+        <!-- OffCanver Header -->
+        <div class="offcanvas-header px-4 pb-0">
+          <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">Jiny</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"
+            data-bs-target="#bdNavbar">
+          </button>
+        </div>
+
+        <!-- OffCanver Body -->
+        <div class="offcanvas-body p-4 pt-0 p-lg-0">
+          <hr class="d-lg-none text-white-50">
+
+          <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/01_강화학습이란/">소개하기</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/02_확률과_기초수학/">기초수학</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/part1/">이론적 배경</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/part2/">강화학습</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/part3/">고급강화학습</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/part4/">심화학습</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/A_오프-정책_몬테카를로법/">부록</a>
+            </li>
+            
+          </ul>
+
+          <hr class="d-lg-none text-white-50">
+
+          <ul class="navbar-nav flex-row flex-wrap ms-md-auto">
+            <li class="nav-item col-6 col-lg-auto">
+              <a class="nav-link py-2 px-0 px-lg-2" href="https://github.com/jinydev/rl_ai" target="_blank"
+                rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg"
+                  viewBox="0 0 512 499.36" role="img">
+                  <title>GitHub</title>
+                  <path fill="currentColor" fill-rule="evenodd"
+                    d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
+                  </path>
+                </svg>
+                <small class="d-lg-none ms-2">GitHub</small>
+              </a>
+            </li>
+
+            <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto">
+              <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-white"></div>
+              <hr class="d-lg-none my-2 text-white-50">
+            </li>
+
+            <li class="nav-item dropdown">
+              <button type="button" class="btn btn-link nav-link py-2 px-0 px-lg-2 dropdown-toggle text-white-50"
+                data-bs-toggle="dropdown" aria-expanded="false" data-bs-display="static">
+                패밀리 사이트
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="https://ai.jiny.dev" target="_blank">🤖 인공지능기초</a></li>
+                <li><a class="dropdown-item" href="https://deep.ai.jiny.dev" target="_blank">🧠 딥러닝</a></li>
+                <li><a class="dropdown-item" href="https://dezero.ai.jiny.dev" target="_blank">🌱 밑바닥 딥러닝 3</a></li>
+                <li><a class="dropdown-item active" href="https://rl.ai.jiny.dev">🎯 강화학습</a></li>
+                <li><a class="dropdown-item" href="https://pytoch.ai.jiny.dev" target="_blank">🔥 파이토치</a></li>
+                <li><a class="dropdown-item" href="https://python.jiny.dev" target="_blank">🐍 파이썬</a></li>
+              </ul>
+            </li>
+          </ul>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container bd-gutter mt-3 my-md-4 bd-layout">
+    <aside class="bd-sidebar scrollBar">
+        <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
+            aria-labelledby="bdSidebarOffcanvasLabel">
+            <div class="offcanvas-header border-bottom">
+                <h5 class="offcanvas-title" id="bdSidebarOffcanvasLabel">학습목차</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
+                    data-bs-target="#bdSidebar"></button>
+            </div>
+
+            <div class="offcanvas-body">
+                <!-- 네비게이션 -->
+                <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
+  <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
+    <li class="bd-links-group py-2">
+      <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold">
+        강의 목차
+      </strong>
+      <ul class="list-unstyled fw-normal pb-2 small">
+        
+        
+        
+
+        
+        
+        
+
+        
+        
+        
+
+        
+        <li>
+          
+          <a href="/part3/"
+            class="bd-links-link d-inline-block rounded ">
+            고급강화학습 개요
+          </a>
+          
+        </li>
+        
+        
+        
+        
+
+        
+        <li>
+          
+          
+          
+          <button
+            class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+            data-bs-toggle="collapse" data-bs-target="#collapse-2"
+            aria-expanded="false">
+            11강 신경망과 Q 러닝
+            <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd"
+                d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+            </svg>
+          </button>
+          <div class="collapse " id="collapse-2">
+            <ul class="list-unstyled fw-normal pb-1 small ms-3">
+              
+              <li>
+                <a href="/11_신경망과_Q_러닝/11_1_DeZero_기초/"
+                  class="bd-links-link d-inline-block rounded ">
+                  11.1 DeZero 기초
+                </a>
+              </li>
+              
+              <li>
+                <a href="/11_신경망과_Q_러닝/11_2_선형_회귀/"
+                  class="bd-links-link d-inline-block rounded ">
+                  11.2 선형 회귀
+                </a>
+              </li>
+              
+              <li>
+                <a href="/11_신경망과_Q_러닝/11_3_신경망/"
+                  class="bd-links-link d-inline-block rounded ">
+                  11.3 신경망
+                </a>
+              </li>
+              
+              <li>
+                <a href="/11_신경망과_Q_러닝/11_4_Q_러닝과_신경망/"
+                  class="bd-links-link d-inline-block rounded ">
+                  11.4 Q 러닝과 신경망
+                </a>
+              </li>
+              
+              <li>
+                <a href="/11_신경망과_Q_러닝/11_5_정리/"
+                  class="bd-links-link d-inline-block rounded ">
+                  11.5 정리
+                </a>
+              </li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        
+        
+        
+
+        
+        <li>
+          
+          
+          
+          <button
+            class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+            data-bs-toggle="collapse" data-bs-target="#collapse-3"
+            aria-expanded="false">
+            12강 DQN
+            <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd"
+                d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+            </svg>
+          </button>
+          <div class="collapse " id="collapse-3">
+            <ul class="list-unstyled fw-normal pb-1 small ms-3">
+              
+              <li>
+                <a href="/12_DQN/12_1_OpenAI_Gym/"
+                  class="bd-links-link d-inline-block rounded ">
+                  12.1 OpenAI Gym
+                </a>
+              </li>
+              
+              <li>
+                <a href="/12_DQN/12_2_DQN의_핵심_기술/"
+                  class="bd-links-link d-inline-block rounded ">
+                  12.2 DQN의 핵심 기술
+                </a>
+              </li>
+              
+              <li>
+                <a href="/12_DQN/12_3_DQN과_아타리/"
+                  class="bd-links-link d-inline-block rounded ">
+                  12.3 DQN과 아타리
+                </a>
+              </li>
+              
+              <li>
+                <a href="/12_DQN/12_4_DQN_확장/"
+                  class="bd-links-link d-inline-block rounded ">
+                  12.4 DQN 확장
+                </a>
+              </li>
+              
+              <li>
+                <a href="/12_DQN/12_5_정리/"
+                  class="bd-links-link d-inline-block rounded ">
+                  12.5 정리
+                </a>
+              </li>
+              
+              <li>
+                <a href="/12_DQN/12_6_MountainCar_실전_예제/"
+                  class="bd-links-link d-inline-block rounded ">
+                  12.6 실전 예제: 마운틴 카(MountainCar)
+                </a>
+              </li>
+              
+              <li>
+                <a href="/12_DQN/12_7_Atari_Breakout_실전_예제/"
+                  class="bd-links-link d-inline-block rounded ">
+                  12.7 실전 예제: 아타리 벽돌깨기(Atari Breakout)
+                </a>
+              </li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        
+        
+        
+
+        
+        <li>
+          
+          
+          
+          <button
+            class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+            data-bs-toggle="collapse" data-bs-target="#collapse-4"
+            aria-expanded="false">
+            13강 정책 경사법
+            <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd"
+                d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+            </svg>
+          </button>
+          <div class="collapse " id="collapse-4">
+            <ul class="list-unstyled fw-normal pb-1 small ms-3">
+              
+              <li>
+                <a href="/13_정책_경사법/13_1_가장_간단한_정책_경사법/"
+                  class="bd-links-link d-inline-block rounded ">
+                  13.1 가장 간단한 정책 경사법
+                </a>
+              </li>
+              
+              <li>
+                <a href="/13_정책_경사법/13_2_REINFORCE/"
+                  class="bd-links-link d-inline-block rounded ">
+                  13.2 REINFORCE
+                </a>
+              </li>
+              
+              <li>
+                <a href="/13_정책_경사법/13_3_베이스라인/"
+                  class="bd-links-link d-inline-block rounded ">
+                  13.3 베이스라인
+                </a>
+              </li>
+              
+              <li>
+                <a href="/13_정책_경사법/13_4_행위자-비평자/"
+                  class="bd-links-link d-inline-block rounded ">
+                  13.4 행위자-비평자
+                </a>
+              </li>
+              
+              <li>
+                <a href="/13_정책_경사법/13_5_정책_기반_기법의_장점/"
+                  class="bd-links-link d-inline-block rounded ">
+                  13.5 정책 기반 기법의 장점
+                </a>
+              </li>
+              
+              <li>
+                <a href="/13_정책_경사법/13_6_정리/"
+                  class="bd-links-link d-inline-block rounded ">
+                  13.6 정리
+                </a>
+              </li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        
+      </ul>
+    </li>
+  </ul>
+</nav>
+            </div>
+        </div>
+    </aside>
+
+    <main class="bd-main order-1">
+        <nav aria-label="breadcrumb" class="mt-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <li class="breadcrumb-item"><a href="/13_%EC%A0%95%EC%B1%85_%EA%B2%BD%EC%82%AC%EB%B2%95/">13 정책 경사법</a></li>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <li class="breadcrumb-item"><a href="/13_%EC%A0%95%EC%B1%85_%EA%B2%BD%EC%82%AC%EB%B2%95/13_1_%EA%B0%80%EC%9E%A5_%EA%B0%84%EB%8B%A8%ED%95%9C_%EC%A0%95%EC%B1%85_%EA%B2%BD%EC%82%AC%EB%B2%95/">13 1 가장 간단한 정책 경사법</a></li>
+        
+        
+        
+        
+        
+        
+        <li class="breadcrumb-item active" aria-current="page">13.1 가장 간단한 정책 경사법: 정책을 직접 최적화하는 새로운 패러다임</li>
+        
+        
+        
+    </ol>
+</nav>
+
+        <div class="bd-content ps-lg-4">
+            <h1 id="131-가장-간단한-정책-경사법-정책을-직접-최적화하는-새로운-패러다임">13.1 가장 간단한 정책 경사법: 정책을 직접 최적화하는 새로운 패러다임</h1>
+
+<p>지금까지는 각 행동의 가치(점수)를 먼저 계산한 뒤, 가장 좋은 행동을 간접적으로 골랐습니다.</p>
+
+<p><strong>정책 경사법(Policy Gradient)</strong>은 이 중간 과정을 건너뛰고, 신경망이 각 행동을 선택할 확률(정책)을 직접 출력합니다.</p>
+
+<p>이번 절에서는 높은 보상을 얻은 행동의 확률이 커지도록 신경망을 직접 학습시키는 기초 원리를 배웁니다.</p>
+
+<p><img src="./13_1_가장_간단한_정책_경사법.png" alt="13.1 가장 간단한 정책 경사법" /></p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+십삼점일 절에서는 가장 간단한 정책 경사법의 원리를 바닥부터 차근차근 세워봅니다. 지금까지 우리는 각 행동의 가치 점수를 먼저 계산한 뒤 가장 좋은 행동을 간접적으로 골랐습니다. 이제 정책 경사법을 통해 그 중간 과정을 과감히 건너뛰고, 신경망이 각 행동을 선택할 확률인 정책 자체를 직접 출력하며 높은 보상을 얻은 행동의 확률을 키워 가는 기초 원리를 배워보겠습니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="로그-미분-트릭과-정책-경사의-전체-흐름">로그 미분 트릭과 정책 경사의 전체 흐름</h3>
+
+<p>정책을 직접 학습하려면 에이전트가 받을 보상의 기울기(미분)를 구해야 합니다.</p>
+
+<p>하지만 실제 환경이 어떤 규칙으로 움직이는지(전이 확률)는 알 수 없습니다. 이를 해결하는 <strong>로그 미분 트릭(Log-Derivative Trick)</strong>을 살펴봅니다.</p>
+
+<p>이어서 가장 단순한 정책 경사 알고리즘을 수식으로 유도하고, 파이썬 코드로 직접 구현해 봅시다!</p>
+
+<p><img src="./img/02_simple_policy_gradient_flow.jpg" alt="정책 경사법 원리 인트로" />
+<strong>그림 13-1-1</strong> 높은 누적 수익 <em>G</em>(<em>τ</em>)이라는 황금 물뿌리개로 좋은 행동 확률 꽃 <em>π</em>(<em>a</em>|<em>s</em>)을 키워내는 도로시와, 로그 미분 트릭(<em>grad log π</em>) 및 목적 함수-손실 함수 변환을 유도하는 지니, 그리고 정책 성과 언덕을 오르는 경사 상승법(Gradient Ascent)을 설명하는 교수님</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+화면의 그림을 보시면 이번 절에서 다룰 핵심 여정이 한눈에 펼쳐져 있습니다. 정책을 신경망으로 직접 학습하려면 에이전트가 받을 누적 보상의 기울기를 미분으로 구해야 합니다. 하지만 현실 환경이 어떤 물리 규칙으로 움직이는지 전이 확률을 알 수 없지요. 이 장벽을 단번에 돌파하는 로그 미분 트릭을 먼저 익힌 뒤, 가장 단순한 정책 경사 알고리즘을 수식으로 유도하고 파이썬 코드로 직접 구현해 보겠습니다.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="1311-가치-기반에서-정책-기반으로의-패러다임-전환">13.1.1 가치 기반에서 정책 기반으로의 패러다임 전환</h2>
+
+<p>강화학습 에이전트가 최적의 행동을 찾아가는 방법은 크게 <strong>두 가지 갈래</strong>로 나뉩니다:</p>
+
+<ul>
+  <li><strong>가치 기반(Value-Based) 기법</strong>: 각 상태나 행동의 <strong>가치(점수)</strong>를 먼저 학습한 뒤, 가장 높은 점수를 주는 행동을 <strong>간접적</strong>으로 선택하는 방식입니다.</li>
+  <li><strong>정책 기반(Policy-Based) 기법</strong>: 가치를 계산하는 중간 과정을 거치지 않고, 상태에서 각 행동을 선택할 <strong>확률 분포(정책)</strong> 자체를 <strong>직접</strong> 학습하는 방식입니다.</li>
+</ul>
+
+<p><img src="./img/ch13_1_01_two_rl_paradigms_fork.png" alt="강화학습의 두 가지 핵심 접근법: 가치 기반과 정책 기반" />
+<strong>그림 13-1-1-A</strong> 교수님이 강화학습의 두 갈래 이정표인 가치 기반($Q(s, a)$)과 정책 기반($\pi(a \mid s)$)을 도로시와 토토에게 안내하는 장면</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+십삼점일점일 절로 들어가기에 앞서, 강화학습의 거대한 지도를 크게 두 갈래로 나누어 살펴봅시다. 화면의 이정표를 보십시오. 왼쪽의 가치 기반 기법은 각 상태나 행동의 가치 점수를 먼저 학습한 뒤 가장 높은 점수의 행동을 간접적으로 고르는 방식입니다. 반면 오른쪽의 정책 기반 기법은 점수를 계산하는 중간 과정을 건너뛰고, 현재 상태에서 어떤 행동을 취할지 확률 분포인 정책 자체를 직접 학습합니다. 이제 이 두 갈래의 차이를 차례대로 비교해 봅시다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="가치-기반-기법의-복습과-결정론적-탐욕-선택">가치 기반 기법의 복습과 결정론적 탐욕 선택</h3>
+
+<p>지금까지 우리가 배웠던 동적 계획법(DP), 몬테카를로(MC), TD, SARSA, DQN은 모두 <strong>가치 기반(Value-Based)</strong> 기법이었습니다:</p>
+
+<ul>
+  <li>상태 가치 $V(s)$ 나 행동 가치 $Q(s, a)$ 를 열심히 계산하고,</li>
+  <li>행동을 선택할 때는 $\arg\max_a Q(s, a)$ 라는 결정론적 탐욕 규칙을 사용했습니다.</li>
+</ul>
+
+<p><img src="./img/ch13_1_01_value_based_argmax_greedy.png" alt="가치 기반 기법의 결정론적 탐욕 선택" />
+<strong>그림 13-1-2</strong> 거대한 Q-테이블 장부($Q(s, a)$)를 뒤적이며 $\arg\max$ 계산기로 가장 높은 가치의 행동을 딱딱하게 선택하던 가치 기반(Value-Based) 방식</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+지금까지 우리가 배워온 동적 계획법, 몬테카를로, 시간차 학습, 사르사, 그리고 디큐엔은 모두 첫 번째 갈래인 가치 기반 기법에 속합니다. 화면의 그림처럼 거대한 큐 장부에 상태 가치 브이 에스나 행동 가치 큐 에스 에이를 정성스레 채워 넣은 뒤, 행동을 고를 때는 아그맥스 큐 에스 에이라는 결정론적 탐욕 규칙으로 최고점 행동 하나만을 선택해 왔습니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="정책-기반-기법의-직접-확률-출력과-경사-상승법">정책 기반 기법의 직접 확률 출력과 경사 상승법</h3>
+
+<p>하지만 <strong>정책 기반(Policy-Based)</strong> 기법은 완전히 다른 길을 걷습니다:</p>
+
+<ul>
+  <li><strong>정책 $\pi_\theta(a \mid s)$ 자체를 신경망으로 모델링</strong>합니다!</li>
+  <li>상태 $s$ 가 주어지면, 신경망은 각 행동을 취할 <strong>확률값(0.0 ~ 1.0, 합계 1.0)</strong>을 출력합니다.</li>
+  <li>그리고 <strong>“에이전트가 얻는 총 누적 보상의 기댓값이 가장 커지도록”</strong> 신경망의 가중치 $\theta$ 를 직접 <strong>경사 상승법(Gradient Ascent)</strong>으로 밀어 올립니다!</li>
+</ul>
+
+<p><img src="./img/ch13_1_01_policy_based_direct_optimization.png" alt="정책 기반 기법의 직접 확률 출력과 경사 상승법" />
+<strong>그림 13-1-3</strong> 이호진 교수님이 행동 확률 다이얼($\pi_\theta(a|s)$)과 경사 상승법(Gradient Ascent)으로 성과 언덕을 직접 오르는 정책 기반 패러다임의 혁신을 안내하는 장면</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+반면 정책 기반 기법은 전혀 다른 길을 걷습니다. 화면에 보이듯 정책 파이 세타 자체를 신경망으로 직접 모델링합니다. 상태 에스가 입력되면 신경망은 각 행동을 선택할 확률을 영점영에서 일점영 사이, 합계가 정확히 일이 되도록 직접 출력합니다. 그리고 에이전트가 얻는 총 누적 보상의 기댓값이 가장 커지는 정상을 향해 신경망 가중치 세타를 경사 상승법으로 곧장 밀어 올리는 것입니다.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="1312-정책-경사-정리와-로그-미분-트릭의-유도">13.1.2 정책 경사 정리와 로그 미분 트릭의 유도</h2>
+
+<h3 id="1-궤적trajectory">1) 궤적(Trajectory)</h3>
+
+<p>에이전트가 정책 $\pi_\theta$ 에 따라 환경과 상호작용하여 시작부터 끝까지 겪은 전체 시계열 경험을 <strong>궤적(Trajectory, $\tau$)</strong> 이라고 부릅니다:</p>
+
+\[\tau = (S_0, A_0, R_0, S_1, A_1, R_1, \dots, S_T, A_T, R_T, S_{T+1})\]
+
+<blockquote>
+  <p>[!NOTE]
+기호 $\tau$ 는 그리스 알파벳 <strong>타우(tau)</strong>라고 읽으며, 강화학습에서는 에피소드 시작부터 끝까지 수집된 전체 경험의 흐름(궤적)을 나타냅니다.</p>
+</blockquote>
+
+<p><img src="./img/ch13_1_02_trajectory_stepping_stones.png" alt="경험의 시간 시계열 디딤돌 궤적" />
+<strong>그림 13-1-4</strong> 상태($S_t$), 행동($A_t$), 보상($R_t$)의 디딤돌을 깡충깡충 건너며 에피소드 전체의 궤적($\tau$)을 수집해 나가는 도로시와 토토의 모험</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+이제 십삼점일점이 절에서 정책 경사 정리를 단계별로 유도해 봅시다. 첫 번째로 정의할 개념은 궤적입니다. 기호로는 그리스 알파벳 타우라고 읽습니다. 에이전트가 정책 파이 세타를 따라 초기 상태 에스 영에서 출발해 행동하고 보상을 받으며 에피소드 끝 시점 티까지 겪은 전체 경험의 시계열 흐름을 하나의 궤적 타우로 묶어 표현하는 것입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="2-누적-수익return">2) 누적 수익(Return)</h3>
+
+<p>이 궤적 $\tau$ 에서 얻은 할인 누적 수익의 총합은 다음과 같습니다:</p>
+
+\[G(\tau) = R_0 + \gamma R_1 + \gamma^2 R_2 + \dots + \gamma^T R_T\]
+
+<p>[식 13.1] 궤적 누적 수익</p>
+
+<p><img src="./img/ch13_1_02_discounted_return_basket.png" alt="할인 누적 수익 바구니" />
+<strong>그림 13-1-5</strong> 시간 할인 계수($\gamma$)로 미래의 가치를 조율하며 궤적 전체에서 모은 황금 별 보석들을 하나의 커다란 누적 수익 바구니($G(\tau)$)에 가득 담은 도로시와 지니</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+두 번째 개념은 누적 수익입니다. 식 십삼점일을 보십시오. 하나의 궤적 타우를 완주하면서 얻은 모든 보상 알 영, 알 일, 알 이 등에 할인율 감마의 거듭제곱을 곱해 끝까지 더한 총합을 궤적 누적 수익 지 타우라고 부릅니다. 화면의 바구니처럼 이번 에피소드 전체에서 거둔 성과를 하나의 점수로 합산한 것입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="3-정책의-목적-함수-기대-수익-jθ">3) 정책의 목적 함수: 기대 수익 <em>J</em>(<em>θ</em>)</h3>
+
+<p>우리의 목표는 정책 $\pi_\theta$ 를 따랐을 때 얻게 되는 <strong>누적 수익의 기댓값 $J(\theta)$ 를 극대화</strong>하는 최적의 가중치 $\theta^*$ 를 찾는 것입니다:</p>
+
+\[J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} [G(\tau)]\]
+
+<p>[식 13.2] 정책의 목적 함수</p>
+
+<blockquote>
+  <p>[!NOTE]
+$J(\theta)$ 는 <strong>제이 세타</strong>라고 읽으며, 현재 정책 신경망의 매개변수 $\theta$ 를 사용했을 때 에이전트가 평균적으로 얻는 총점(기대 수익)을 나타내는 성적표입니다. 일반 딥러닝의 손실 함수는 낮출수록 좋지만, 목적 함수 $J(\theta)$ 는 <strong>높을수록 좋은 점수</strong>이므로 이를 최대화하도록 $\theta$ 를 학습합니다.</p>
+</blockquote>
+
+<p><img src="./img/ch13_1_02_objective_function_summit.png" alt="목적 함수 기대 수익 극대화의 정상" />
+<strong>그림 13-1-6</strong> 교수님이 황금 망원경으로 푸른 언덕 정상의 목적 함수 깃발($\max J(\theta)$)을 가리키며 정책 최적화의 궁극적 목표를 제시하는 모습</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+세 번째는 정책의 성능을 재는 성적표인 목적 함수, 제이 세타입니다. 식 십삼점이처럼 현재 매개변수 세타를 가진 정책을 따라 수많은 궤적을 실행했을 때 얻는 누적 수익 지 타우의 평균 기댓값이 바로 제이 세타입니다. 일반 딥러닝의 손실 함수는 작을수록 좋지만, 이 제이 세타는 높을수록 좋은 점수이므로 우리는 이 값을 극대화하는 최적의 세타 스타를 찾아야 합니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="경사-상승법을-통한-파라미터-갱신">경사 상승법을 통한 파라미터 갱신</h3>
+
+<p>경사 상승법(Gradient Ascent)으로 $J(\theta)$ 를 최대화하려면 목적 함수의 기울기인 <strong>$\nabla_\theta J(\theta)$</strong> 를 계산해야 합니다:</p>
+
+\[\theta \leftarrow \theta + \alpha \nabla_\theta J(\theta)\]
+
+<blockquote>
+  <p>[!NOTE]
+역삼각형 기호 $\nabla$ 는 <strong>나블라(nabla)</strong>, <strong>델(del)</strong>, 또는 <strong>그래디언트(gradient)</strong>라고 읽습니다(정삼각형 모양의 변화량·TD 오차 기호인 <strong>델타($\Delta, \delta$)</strong>와는 다른 기호입니다). 따라서 $\nabla_\theta J(\theta)$ 는 <strong>나블라 세타 제이 세타</strong>(또는 세타에 대한 제이 세타의 기울기)라고 읽으며, 기대 수익 $J(\theta)$ 가 가장 빠르게 커지는 매개변수 $\theta$ 의 상승 방향을 가리킵니다.</p>
+</blockquote>
+
+<p><img src="./img/ch13_1_02_gradient_ascent_climbing.png" alt="경사 상승법을 통한 파라미터 등반" />
+<strong>그림 13-1-7</strong> 목적 함수의 기울기($\nabla_\theta J(\theta)$) 황금 화살표를 따라 기대 수익의 산봉우리를 씩씩하게 걸어 올라가는 경사 상승법(Gradient Ascent)</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+제이 세타를 최대화하려면 기울기 방향으로 매개변수를 올려주는 경사 상승법을 적용합니다. 여기서 역삼각형 기호는 델타가 아니라 나블라, 델, 또는 그래디언트라고 정확히 구분해 읽어야 합니다. 즉, 나블라 세타 제이 세타는 기대 수익이 가장 가파르게 높아지는 상승 방향 벡터이며, 현재 세타에 학습률 알파와 이 기울기를 곱해 더해 줌으로써 성과 산봉우리를 한 걸음씩 등반하게 됩니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="4-로그-미분-트릭-the-log-derivative-trick">4) 로그 미분 트릭 (The Log-Derivative Trick)</h3>
+
+<p>여기서 거대한 난관에 부딪힙니다:</p>
+
+<p>에이전트가 어떤 궤적 $\tau$ 를 겪게 될지는 <strong>에이전트의 정책 $\pi_\theta$</strong>만으로 정해지지 않습니다.<br />
+<strong>행동</strong> 뒤에 다음 상태가 어떻게 바뀔지 결정하는 <strong>환경의 규칙(전이 확률 $p(s’ \mid s, a)$)</strong>도 함께 작용합니다.</p>
+
+<p><img src="./img/ch13_1_02_trajectory_policy_and_env_gears.png" alt="에이전트 정책과 환경 전이 확률이 맞물려 만드는 궤적" />
+<strong>그림 13-1-8-A</strong> 에이전트의 정책($\pi_\theta$) 톱니바퀴와 환경의 전이 확률($p(s’ \mid s, a)$) 톱니바퀴가 맞물려 궤적($\tau$)의 길을 만들어 내는 원리를 살피는 도로시와 토토</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+이제 네 번째 핵심인 로그 미분 트릭으로 진입하기 전에, 우리가 맞닥뜨리는 거대한 수학적 난관부터 짚어봅시다. 화면의 두 톱니바퀴를 보십시오. 에이전트가 겪는 하나의 궤적 타우는 에이전트의 선택인 정책 파이 세타만으로 만들어지지 않습니다. 행동 직후 다음 상태가 어떻게 바뀔지 결정하는 환경의 전이 확률 피가 함께 맞물려 돌아가며 궤적을 만들어 내는 것입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="미지의-환경-블랙박스와-직접-미분-불가-난관">미지의 환경 블랙박스와 직접 미분 불가 난관</h3>
+
+<p>하지만 우리는 환경 내부의 전이 확률을 알 수 없기 때문에, 기댓값 $\mathbb{E}<em>\tau$ 를 직접 미분할 수 없습니다.<br />
+환경의 규칙을 모르는 상태에서 어떻게 기울기 $\nabla</em>\theta J(\theta)$ 를 구할 수 있을까요?</p>
+
+<p><img src="./img/ch13_1_02_cannot_differentiate_blackbox_env.png" alt="미지의 환경 블랙박스와 직접 미분 불가 난관" />
+<strong>그림 13-1-8-B</strong> 잠겨 있는 미지의 환경 블랙박스($p(s’ \mid s, a) = ?$) 앞에서 기울기 $\nabla_\theta J(\theta)$ 를 어떻게 구할지 고민하는 이호진 교수님과 지니 조교</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+문제는 현실의 모델 프리 강화학습에서 우리가 이 환경의 전이 확률을 전혀 알지 못한다는 점입니다. 화면처럼 자물쇠가 단단히 채워진 미지의 블랙박스 앞에서 기댓값 식을 직접 미분할 수는 없습니다. 환경의 규칙을 전혀 모르는 상태에서 도대체 어떻게 기대 수익의 기울기 나블라 세타 제이 세타를 구해낼 수 있을까요?</p>
+</blockquote>
+
+<hr />
+
+<h3 id="로그-미분-트릭의-직관적-원리-곱셈을-덧셈으로-분리">로그 미분 트릭의 직관적 원리: 곱셈을 덧셈으로 분리</h3>
+
+<p>이 난제를 해결하는 수학적 요령이 바로 <strong>로그 미분 트릭(Log-Derivative Trick)</strong>입니다.<br />
+이름 그대로, 확률 함수에 <strong>로그($\log$)를 씌워 미분</strong>하는 아이디어입니다.</p>
+
+<p>정책 $\pi$ 와 환경의 전이 확률 $p$ 가 곱셈($\pi \times p$)으로 얽혀 있을 때 로그를 취하면 <strong>덧셈($\log \pi + \log p$)으로 깔끔하게 분리</strong>됩니다.<br />
+덕분에 우리가 모르는 환경 항은 떼어내고, 에이전트의 정책만 따로 미분할 수 있게 됩니다.</p>
+
+<p><img src="./img/ch13_1_02_log_derivative_trick_prism.png" alt="로그 프리즘으로 곱셈을 덧셈으로 분리하는 로그 미분 트릭" />
+<strong>그림 13-1-8-C</strong> 지니 조교가 <code class="language-plaintext highlighter-rouge">log</code> 프리즘으로 복잡하게 얽힌 곱셈($\pi \times p$)을 두 갈래 덧셈($\log \pi + \log p$)으로 깔끔하게 분리해 보이자 감탄하는 도로시</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+이 막막한 문제를 단숨에 해결하는 수학적 요령이 바로 로그 미분 트릭입니다. 이름 그대로 확률 함수에 로그를 씌워 미분하는 발상이지요. 화면 속 지니 조교의 로그 프리즘을 보십시오. 정책 파이와 환경 전이 확률 피가 곱셈으로 꽁꽁 얽혀 있을 때 로그를 통과시키면, 로그 파이 더하기 로그 피라는 깔끔한 덧셈으로 갈라집니다. 덧셈으로 분리되면 세타와 무관한 미지의 환경 항은 미분 순간 영으로 깔끔히 떨어져 나가고 오직 우리가 아는 정책 항만 남게 되는 것입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="로그-미분-트릭-항등식의-유도-식-134">로그 미분 트릭 항등식의 유도 ([식 13.4])</h3>
+
+<p>실제 계산에서는 미적분학의 연쇄 법칙(Chain Rule)으로 얻어지는 다음 항등식을 활용합니다.<br />
+로그 함수를 미분하면 원래 함수가 분모로 내려가므로, 양변에 $f(\theta)$ 를 곱해 자리를 바꾸면 함수의 미분을 <strong>“원래 함수 × 로그의 미분”</strong> 형태로 바꿀 수 있습니다:</p>
+
+\[\nabla_\theta \log f(\theta) = \frac{\nabla_\theta f(\theta)}{f(\theta)} \implies \nabla_\theta f(\theta) = f(\theta) \cdot \nabla_\theta \log f(\theta)\]
+
+<p>[식 13.4] 로그 미분 트릭</p>
+
+<p><img src="./img/ch13_1_02_log_derivative_identity_flip.png" alt="로그 미분 트릭 항등식의 자리 바꿈 원리" />
+<strong>그림 13-1-8-D</strong> 이호진 교수님이 칠판에서 양변에 $f(\theta)$ 를 곱해 $\nabla_\theta f(\theta) = f(\theta) \cdot \nabla_\theta \log f(\theta)$ 로 바꾸는 로그 미분 트릭의 항등식을 도로시와 토토에게 설명하는 장면</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+실제 수식 전개에서는 칠판에 적힌 식 십삼점사의 항등식을 사용합니다. 미적분학의 연쇄 법칙에 따라 로그 에프 세타를 미분하면 에프 세타 분의 나블라 에프 세타가 됩니다. 여기서 양변에 분모의 에프 세타를 곱해 자리만 가볍게 바꾸어 보십시오. 그러면 원래 함수의 미분 나블라 에프 세타는 자기 자신 에프 세타 곱하기 로그 에프 세타의 미분으로 완벽히 변환됩니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="정책-경사-정리의-완성-식-133">정책 경사 정리의 완성 ([식 13.3])</h3>
+
+<p>이 항등식을 적용하면, 환경의 전이 확률 항들이 미분 과정에서 분모·분자로 기적처럼 상쇄되어 소거되며, 다음과 같은 <strong>정책 경사 정리(Policy Gradient Theorem)</strong>가 완성됩니다:</p>
+
+\[\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^T G(\tau) \cdot \nabla_\theta \log \pi_\theta(A_t \mid S_t) \right]\]
+
+<p>[식 13.3] 정책 경사 정리 (Policy Gradient Theorem)</p>
+
+<p><img src="./img/ch13_1_02_policy_gradient_theorem_miracle.png" alt="정책 경사 정리와 로그 미분 트릭의 기적" />
+<strong>그림 13-1-9</strong> 이호진 교수님이 분필로 칠판의 미지의 전이 확률을 상쇄시키고, 찬란한 황금빛 정책 경사 정리([식 13.3])를 완성해 보이는 기적 같은 순간</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+방금 얻은 항등식을 기대 수익 제이 세타의 미분에 그대로 적용하면, 미지의 환경 전이 확률 항들이 모두 상쇄되어 사라지고 드디어 식 십삼점삼의 위대한 정책 경사 정리가 완성됩니다. 환경을 전혀 몰라도 실제 궤적 샘플과 정책의 로그 기울기만으로 기대 수익의 참된 경사를 구할 수 있게 된 기적 같은 공식입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="식-133의-물리적-의미-칭찬은-고래도-춤추게-한다">식 13.3의 물리적 의미: “칭찬은 고래도 춤추게 한다”</h3>
+
+<p><img src="./img/fig_10_1.jpg" alt="그림 13-1" />
+<strong>그림 13-1-2</strong> 정책 경사법의 계산 흐름. 각 스텝에서 취한 행동의 로그 확률 기울기에 전체 에피소드 수익 $G(\tau)$ 를 가중치로 곱하여 합산합니다.</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+식 십삼점삼이 실제로 어떻게 계산되는지 화면의 구조도로 확인해 봅시다. 시작 시점 티 영부터 마지막 시점 티까지 매 스텝에서 취한 행동의 로그 정책 기울기에 에피소드 전체 수익 지 타우를 곱해 모두 합산합니다. 이렇게 얻은 기울기 방향으로 매개변수 세타를 갱신하는 구조가 어떤 직관적 의미를 품고 있는지 두 요소로 나누어 봅시다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="행동-확률-증가의-최대-경사-방향-θ-log-πθat--st">행동 확률 증가의 최대 경사 방향: <em>∇</em><sub><em>θ</em></sub> log <em>π</em><sub><em>θ</em></sub>(<em>A</em><sub><em>t</em></sub> | <em>S</em><sub><em>t</em></sub>)</h3>
+
+<h4 id="nabla_theta-log-pi_thetaa_t-mid-s_t"><strong>$\nabla_\theta \log \pi_\theta(A_t \mid S_t)$</strong>:</h4>
+
+<p>“현재 상태 $S_t$ 에서 에이전트가 선택했던 행동 $A_t$ 를 취할 <strong>확률을 가장 가파르게 증가시키는 파라미터 갱신 방향</strong>“을 가리킵니다.</p>
+
+<p><img src="./img/ch13_1_02_steepest_probability_direction.png" alt="행동 확률 증가의 최대 경사 나침반" />
+<strong>그림 13-1-10</strong> 도로시가 든 황금 나침반($\nabla \log \pi$)이 선택한 행동의 채택 확률을 하늘 높이 치솟게 만드는 최적의 파라미터 갱신 방향을 가리키는 시각화</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+첫 번째 항인 나블라 세타 로그 파이 세타는 화면 속 도로시의 황금 나침반과 같습니다. 현재 상태 에스 티에서 방금 선택했던 행동 에이 티의 채택 확률을 가장 가파르게 높여 주는 매개변수 갱신 방향을 정확히 가리킵니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="칭찬과-강화의-크기-가중치-gτ">칭찬과 강화의 크기: 가중치 <em>G</em>(<em>τ</em>)</h3>
+
+<h4 id="가중치-gtau"><strong>가중치 $G(\tau)$</strong>:</h4>
+
+<p>그 에피소드 전체의 결과인 누적 수익입니다!</p>
+
+<ul>
+  <li>만약 이번 에피소드에서 100점이라는 <strong>높은 수익($G &gt; 0$)</strong> 을 거두었다면?<br />
+방금 취했던 모든 행동들의 선택 확률을 대폭 끌어올리도록 파라미터를 강력하게 밀어붙입니다(칭찬과 강화!).</li>
+  <li>반대로 10점밖에 못 얻고 조기 침몰했다면?<br />
+작은 가중치만 주어 확률 증가를 억제하거나, 상대적인 약화를 유도합니다.</li>
+</ul>
+
+<p><img src="./img/ch13_1_02_praise_and_reinforce_whale.png" alt="칭찬은 고래도 춤추게 하는 보상 가중치" />
+<strong>그림 13-1-11</strong> 높은 누적 수익($G=+100$) 황금 별을 받아 신나게 물 위로 뛰어오르는 춤추는 고래: 행동 확률을 대폭 증폭시키는 칭찬과 강화의 메커니즘</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+두 번째 요소인 가중치 지 타우는 그 나침반 방향으로 얼마나 세게 밀어붙일지를 결정하는 성적표입니다. 백 점이라는 높은 수익을 올렸다면 방금 취한 행동들의 확률을 크게 끌어올리고, 십 점에 그쳤다면 아주 약하게만 밀어 상대적으로 도태되도록 만듭니다. 그야말로 칭찬은 고래도 춤추게 한다는 강화의 원리입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="단일-궤적-기반-정책-경사-근사-식-135">단일 궤적 기반 정책 경사 근사 ([식 13.5])</h3>
+
+<p>단 1개의 샘플 에피소드(궤적 $\tau$)로부터 경사를 근사하는 <strong>가장 간단한 정책 경사 갱신식</strong>은 다음과 같습니다:</p>
+
+\[\nabla_\theta J(\theta) \approx \sum_{t=0}^T G(\tau) \cdot \nabla_\theta \log \pi_\theta(A_t \mid S_t)\]
+
+<p>[식 13.5] 단일 궤적 기반 정책 경사 근사</p>
+
+<p><img src="./img/ch13_1_02_single_trajectory_update_formula.png" alt="단일 궤적 기반 정책 경사 근사식 갱신" />
+<strong>그림 13-1-12</strong> 에피소드 완주 후 메모리 카트리지($\tau$)를 슬롯에 꽂아 $\sum G \cdot \nabla \log \pi$ 공식으로 정책 신경망 다이얼을 즉각 튜닝하는 산뜻한 갱신 머신</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+실제 알고리즘에서는 무한한 기댓값을 계산하는 대신, 방금 끝마친 단 하나의 샘플 궤적 타우로 경사를 근사합니다. 식 십삼점오처럼 에피소드 하나가 끝나자마자 수집된 경험을 바탕으로 지 타우와 로그 확률 기울기의 곱을 합산해 정책 신경망을 즉시 튜닝하는 것입니다.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="1313-소프트맥스-정책-신경망과-대리-손실-함수">13.1.3 소프트맥스 정책 신경망과 대리 손실 함수</h2>
+
+<h3 id="1-정책-신경망-policy-클래스">1) 정책 신경망: <code class="language-plaintext highlighter-rouge">Policy</code> 클래스</h3>
+
+<p>이산 행동 공간(좌/우 2개)에서 확률을 출력하기 위해 마지막 계층에 <strong>소프트맥스(Softmax)</strong> 함수를 적용합니다:</p>
+
+\[y_i = \frac{e^{x_i}}{\sum_k e^{x_k}}\]
+
+<p>[식 13.6] 소프트맥스 확률</p>
+
+<p><img src="./img/ch13_1_03_softmax_probability_oven.png" alt="소프트맥스 확률 파이 오븐" />
+<strong>그림 13-1-13</strong> 지니 조교가 레트로 베이커리 오븐에서 원시 점수($x_1, x_2$)를 노릇노릇 구워 합이 1.0(70% / 30%)인 완벽한 소프트맥스 확률 파이를 완성하는 모습</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+이제 십삼점일점삼 절에서 수식을 딥러닝 신경망 코드로 옮겨 봅시다. 카트폴처럼 왼쪽과 오른쪽 두 행동을 고르는 이산 행동 공간에서는 마지막 출력층에 식 십삼점육의 소프트맥스 함수를 적용합니다. 화면 속 오븐처럼 원시 점수들을 합이 정확히 일이 되는 깔끔한 확률 파이로 구워내는 함수입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="소프트맥스softmax-함수의-특징">소프트맥스(Softmax) 함수의 특징</h3>
+
+<ul>
+  <li><strong>0과 1 사이의 양수 변환</strong>: 지수 함수 $e^{x_i}$ 를 사용하므로, 신경망의 출력값이 음수이더라도 항상 0보다 큰 양수로 바뀝니다.</li>
+  <li><strong>총합이 1인 확률 분포</strong>: 모든 지수 값의 합($\sum_k e^{x_k}$)으로 나누어 정규화하므로, 출력 벡터의 합이 정확히 1.0이 됩니다.</li>
+  <li><strong>매끄러운 연속·미분 가능성</strong>: 입력값의 대소 순서는 유지하면서 큰 값을 강조하되, 꺾이거나 끊어지지 않아 미분이 가능합니다.</li>
+</ul>
+
+<p><img src="./img/ch13_1_03_softmax_properties_graph.png" alt="소프트맥스 함수의 3가지 핵심 특징 그래프" />
+<strong>그림 13-1-13-A</strong> 소프트맥스의 3가지 핵심 특징: 음수가 포함된 원시 점수(Logit)를 총합 1.0의 양수 확률 분포로 변환하는 과정(상단)과, 불연속 계단인 <code class="language-plaintext highlighter-rouge">argmax</code> 대비 전체 구간에서 매끄럽게 미분 가능한 연속 곡선(하단)</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+소프트맥스 함수가 지닌 세 가지 핵심 특징을 화면의 그래프로 확인해 봅시다. 상단 그래프처럼 입력 원시 점수에 마이너스 일점영 같은 음수가 섞여 있더라도 지수 함수를 거치면 모두 영보다 큰 양수로 바뀌고, 전체 합으로 나누어 총합이 정확히 일점영인 확률 분포가 됩니다. 또한 하단 그래프에서 보듯 아그맥스는 계단처럼 뚝 끊어져 미분할 수 없지만, 소프트맥스는 전체 구간이 매끄러운 곡선이라 어느 지점에서나 접선의 기울기를 구해 역전파할 수 있습니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="정책-신경망에-소프트맥스를-적용하는-이유--원시-점수logit를-행동-확률로-변환">정책 신경망에 소프트맥스를 적용하는 이유 ①: 원시 점수(Logit)를 행동 확률로 변환</h3>
+
+<p>신경망의 마지막 선형 계층(<code class="language-plaintext highlighter-rouge">L.Linear</code>)은 크기나 부호의 제한이 없는 임의의 실수(예: <code class="language-plaintext highlighter-rouge">-1.0</code>, <code class="language-plaintext highlighter-rouge">+1.0</code>)를 그대로 내보냅니다.<br />
+이런 원시 점수 상태로는 합이 1이 되지 않고 음수도 섞여 있어, 행동을 확률적으로 선택할 수 없습니다.</p>
+
+<p>여기에 <strong>소프트맥스</strong>를 통과시키면 모든 값이 0과 1 사이의 양수로 정리되고 총합이 정확히 100%(1.0)가 되어, 비로소 각 행동의 선택 확률 $\pi_\theta(a \mid s)$ 로 바로 사용할 수 있습니다.</p>
+
+<p><img src="./img/ch13_1_03_softmax_reason1_logit_to_prob.png" alt="원시 점수(Logit)를 행동 확률로 변환하는 소프트맥스 깔때기" />
+<strong>그림 13-1-13-B</strong> 도로시가 원시 점수 블록(<code class="language-plaintext highlighter-rouge">-1.0</code>, <code class="language-plaintext highlighter-rouge">+1.0</code>)을 소프트맥스 변환기에 넣자 합이 100%인 깔끔한 행동 확률 토큰(<code class="language-plaintext highlighter-rouge">12%</code>, <code class="language-plaintext highlighter-rouge">88%</code>)으로 바뀌는 모습을 지켜보는 토토</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+그렇다면 정책 신경망에 소프트맥스를 적용하는 첫 번째 이유는 무엇일까요? 마지막 선형 계층은 마이너스 일점영이나 플러스 일점영처럼 범위 제한 없는 임의의 실수를 출력합니다. 이 상태로는 확률 분포가 아니므로 행동을 샘플링할 수 없습니다. 화면처럼 소프트맥스 변환기를 통과시켜야 합이 정확히 백 퍼센트인 십이 퍼센트와 팔십팔 퍼센트 같은 깨끗한 행동 확률로 쓸 수 있는 것입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="정책-신경망에-소프트맥스를-적용하는-이유--자연스러운-탐색exploration-유도">정책 신경망에 소프트맥스를 적용하는 이유 ②: 자연스러운 탐색(Exploration) 유도</h3>
+
+<p>가치 기반 기법의 <code class="language-plaintext highlighter-rouge">argmax</code>는 가장 점수가 높은 행동 하나만 100% 선택하기 때문에, 아직 덜 가본 더 좋은 길을 놓치기 쉽습니다.</p>
+
+<p>반면 소프트맥스는 점수가 낮은 행동에도 <strong>0보다 큰 확률</strong>을 남겨 두어, 에이전트가 확률적으로 다양한 행동을 섞어 시도할 수 있게 해줍니다.<br />
+별도의 $\varepsilon$-탐욕 규칙을 억지로 덧붙이지 않아도, 학습 초기에는 폭넓게 탐색하고 점차 좋은 행동의 확률을 높여 가는 자연스러운 탐색이 이루어집니다.</p>
+
+<p><img src="./img/ch13_1_03_softmax_reason2_exploration_wheel.png" alt="소프트맥스 확률 룰렛으로 다양한 경로를 탐색하는 틴맨과 도로시" />
+<strong>그림 13-1-13-C</strong> 틴맨 로봇이 모든 행동에 확률이 배정된 소프트맥스 원판(<code class="language-plaintext highlighter-rouge">75%</code>, <code class="language-plaintext highlighter-rouge">25%</code>)을 돌려 두 갈래 모험 경로를 자연스럽게 탐색하자 응원하는 도로시</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+두 번째 이유는 자연스러운 탐색 유도입니다. 아그맥스는 최고점 행동 하나만 백 퍼센트 고집하므로 더 좋은 미지의 경로를 놓치기 쉽습니다. 반면 소프트맥스는 화면 속 틴맨의 확률 원판처럼 점수가 덜 높은 행동에도 영보다 큰 확률을 남겨 두어, 입실론 탐욕 같은 별도 규칙 없이도 탐색과 활용의 균형을 스스로 조율해 나갑니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="정책-신경망에-소프트맥스를-적용하는-이유--정책-경사법의-매끄러운-역전파미분-가능">정책 신경망에 소프트맥스를 적용하는 이유 ③: 정책 경사법의 매끄러운 역전파(미분) 가능</h3>
+
+<p>정책 경사법은 로그 정책의 기울기 $\nabla_\theta \log \pi_\theta(a \mid s)$ 를 구해 신경망의 매개변수 $\theta$ 를 업데이트합니다.<br />
+만약 행동 선택 과정이 <code class="language-plaintext highlighter-rouge">argmax</code>처럼 계단 형태로 뚝 끊어져 있다면, 미분값이 0이 되거나 정의되지 않아 오차 역전파가 막혀 버립니다.</p>
+
+<p>소프트맥스는 전체 구간에서 <strong>연속적이고 매끄럽게 미분 가능</strong>한 함수이기 때문에, 역전파 기울기가 막힘없이 신경망 파라미터 $\theta$ 까지 안정적으로 전달되어 정책을 부드럽게 개선할 수 있습니다.</p>
+
+<p><img src="./img/ch13_1_03_softmax_reason3_smooth_backprop.png" alt="소프트맥스 곡선 다리를 타고 매끄럽게 흐르는 정책 경사 역전파" />
+<strong>그림 13-1-13-D</strong> 이호진 교수님과 지니 조교가 매끄러운 <code class="language-plaintext highlighter-rouge">Softmax</code> 크리스탈 다리를 타고 기울기 신호($\nabla \log \pi(a \mid s)$)가 매개변수 톱니바퀴($\theta$)로 막힘없이 역전파되는 원리를 설명하는 장면</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+세 번째이자 수학적으로 가장 결정적인 이유는 매끄러운 역전파 가능성입니다. 정책 경사법은 로그 정책을 미분해 가중치 세타를 갱신해야 하는데, 아그맥스처럼 불연속인 연산을 쓰면 기울기가 막혀 학습 자체가 불가능합니다. 화면처럼 소프트맥스라는 매끄러운 크리스탈 다리를 놓아야 기울기 신호가 매개변수 톱니바퀴까지 막힘없이 흘러 들어가 정책을 안정적으로 개선할 수 있습니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="policy-신경망-클래스-코드"><code class="language-plaintext highlighter-rouge">Policy</code> 신경망 클래스 코드</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">dezero</span> <span class="kn">import</span> <span class="n">Model</span>
+<span class="kn">import</span> <span class="n">dezero.functions</span> <span class="k">as</span> <span class="n">F</span>
+<span class="kn">import</span> <span class="n">dezero.layers</span> <span class="k">as</span> <span class="n">L</span>
+
+<span class="k">class</span> <span class="nc">Policy</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">action_size</span><span class="p">):</span>
+        <span class="nf">super</span><span class="p">().</span><span class="nf">__init__</span><span class="p">()</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">l1</span> <span class="o">=</span> <span class="n">L</span><span class="p">.</span><span class="nc">Linear</span><span class="p">(</span><span class="mi">128</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">l2</span> <span class="o">=</span> <span class="n">L</span><span class="p">.</span><span class="nc">Linear</span><span class="p">(</span><span class="n">action_size</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">forward</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">F</span><span class="p">.</span><span class="nf">relu</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">l1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">F</span><span class="p">.</span><span class="nf">softmax</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">l2</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="c1"># 2개 행동의 합이 1.0이 되는 확률 벡터 반환
+</span>        <span class="k">return</span> <span class="n">x</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+이제 디제로로 작성한 폴리시 클래스 코드를 확인해 보십시오. 백이십팔 개 은닉 뉴런의 첫 번째 선형 계층과 렐루 활성화 함수를 거친 뒤, 두 번째 선형 계층의 원시 점수 출력을 마지막 줄에서 소프트맥스 함수에 통과시켜 합이 일인 행동 확률 벡터를 반환하는 간결한 구조입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="2-경사-상승법을-딥러닝-손실-함수로-변환하는-비결">2) 경사 상승법을 딥러닝 손실 함수로 변환하는 비결</h3>
+
+<p>딥러닝 프레임워크(DeZero, PyTorch)의 옵티마이저는 손실을 최소화하는 <strong>경사 하강법</strong>만 지원합니다.</p>
+
+<p><img src="./img/ch13_1_03_optimizer_descent_only_puzzle.png" alt="경사 하강 전용 옵티마이저의 고민" />
+<strong>그림 13-1-14</strong> “딥러닝 옵티마이저는 내리막길(경사 하강)만 탈 수 있잖아?” 목적 함수 언덕을 오르고 싶은데 하강 트랙만 있어 당황한 도로시와 지니</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+이제 실제 구현에서 꼭 짚고 넘어가야 할 실전 비결을 살펴봅시다. 디제로나 파이토치 같은 딥러닝 프레임워크의 옵티마이저는 모두 손실 함수를 작게 만드는 경사 하강법 전용으로 설계되어 있습니다. 우리는 보상의 산봉우리를 올라가야 하는데, 내리막길 전용 옵티마이저를 어떻게 활용할 수 있을까요?</p>
+</blockquote>
+
+<hr />
+
+<h3 id="마이너스-부호와-대리-손실-함수surrogate-loss-변환">마이너스 부호와 대리 손실 함수(Surrogate Loss) 변환</h3>
+
+<p>해결 방법은 아주 간단합니다. <strong>최대화하고 싶은 식 앞에 마이너스(<code class="language-plaintext highlighter-rouge">-</code>) 부호만 붙이면 최소화 문제로 바뀝니다.</strong></p>
+
+<p>예를 들어 점수가 <code class="language-plaintext highlighter-rouge">+10</code>에서 <code class="language-plaintext highlighter-rouge">+100</code>으로 커지는 것은, 마이너스를 붙인 값이 <code class="language-plaintext highlighter-rouge">-10</code>에서 <code class="language-plaintext highlighter-rouge">-100</code>으로 작아지는 것과 같습니다.<br />
+산봉우리(최댓값)를 위아래로 뒤집어 깊은 골짜기(최솟값)로 만들어 두면, 내리막길만 걷는 경사 하강법 옵티마이저가 알아서 가장 높은 보상을 향해 학습하게 됩니다:</p>
+
+\[\text{Loss} = - \sum_t G(\tau) \cdot \log \pi_\theta(A_t \mid S_t)\]
+
+<blockquote>
+  <p>[!NOTE]
+<strong>대리 손실 함수(Surrogate Loss)란?</strong><br />
+지도학습처럼 ‘정답과의 오차’를 재는 진짜 손실 함수는 아니지만, <strong>딥러닝 프레임워크의 자동 미분(<code class="language-plaintext highlighter-rouge">backward()</code>)을 실행했을 때 우리가 원하는 정책 경사($\nabla_\theta J(\theta)$)가 정확히 계산되도록 대신(대리로) 만들어 둔 손실 식</strong>을 말합니다. 그래서 이 <code class="language-plaintext highlighter-rouge">Loss</code> 값 자체의 크기가 줄어드는지보다, 미분 방향이 맞도록 돕는 도구로 이해하면 됩니다.</p>
+</blockquote>
+
+<p><img src="./img/ch13_1_03_minus_sign_surrogate_loss_mirror.png" alt="마이너스 부호 거울의 대리 손실 변환" />
+<strong>그림 13-1-15</strong> 이호진 교수님이 마이너스(-) 마법 거울을 비추어 우뚝 솟은 산봉우리($J$)를 깊은 골짜기 대리 손실($\text{Loss}$)로 반전시키는 우아한 변환의 지혜</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+해법은 놀라울 만큼 단순합니다. 최대화하고 싶은 식 앞에 마이너스 부호 하나만 붙이는 것입니다. 점수가 플러스 십에서 플러스 백으로 커지는 것은 마이너스를 붙인 값이 마이너스 십에서 마이너스 백으로 작아지는 것과 완전히 같습니다. 이렇게 지도학습의 진짜 오차가 아니라 자동 미분했을 때 원하는 정책 경사가 정확히 나오도록 대신 만들어 둔 식을 대리 손실 함수라고 부릅니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="자동-미분-역전파를-통한-경사-상승-실현">자동 미분 역전파를 통한 경사 상승 실현</h3>
+
+<p>이 <code class="language-plaintext highlighter-rouge">Loss</code>에 대해 <code class="language-plaintext highlighter-rouge">loss.backward()</code>를 실행하면, 자동으로 목적 함수 $J(\theta)$ 를 최대화하는 올바른 방향으로 신경망 파라미터가 상승 갱신됩니다!</p>
+
+<p><img src="./img/ch13_1_03_loss_backward_automatic_ascent.png" alt="loss.backward 버튼으로 실현하는 자동 상승 갱신" />
+<strong>그림 13-1-16</strong> 초록색 <code class="language-plaintext highlighter-rouge">loss.backward()</code> 아케이드 버튼을 누르자 황금빛 신호가 신경망을 타고 흐르며 파라미터 톱니바퀴들을 자동으로 상승 최적화하는 쾌감</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+이렇게 정의한 대리 손실에 대해 백워드 메서드를 호출하고 옵티마이저를 업데이트하면, 자동 미분 엔진이 계산 그래프를 따라 역전파를 수행하면서 결과적으로 기대 수익 제이 세타가 극대화되는 상승 방향으로 신경망 가중치를 자동으로 갱신해 줍니다.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="1314-에이전트-구현-및-cartpole-실험--초기화부분">13.1.4 에이전트 구현 및 CartPole 실험 — 초기화부분</h2>
+
+<p>코드실습을 통하여 실험을 해보도록 합니다. <strong>ch09/simple_pg.py</strong> — 초기화부분</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+<span class="kn">import</span> <span class="n">gym</span>
+<span class="kn">from</span> <span class="n">dezero</span> <span class="kn">import</span> <span class="n">optimizers</span>
+<span class="kn">import</span> <span class="n">dezero.functions</span> <span class="k">as</span> <span class="n">F</span>
+
+<span class="k">class</span> <span class="nc">SimplePGAgent</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">gamma</span> <span class="o">=</span> <span class="mf">0.98</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">lr</span> <span class="o">=</span> <span class="mf">0.0002</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">action_size</span> <span class="o">=</span> <span class="mi">2</span>
+
+        <span class="n">self</span><span class="p">.</span><span class="n">memory</span> <span class="o">=</span> <span class="p">[]</span>                         <span class="c1"># 1 에피소드의 (보상, 행동 확률) 저장소
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">pi</span> <span class="o">=</span> <span class="nc">Policy</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">action_size</span><span class="p">)</span>       <span class="c1"># 정책 신경망
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">optimizer</span> <span class="o">=</span> <span class="n">optimizers</span><span class="p">.</span><span class="nc">Adam</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">lr</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">optimizer</span><span class="p">.</span><span class="nf">setup</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">pi</span><span class="p">)</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+십삼점일점사 절에서는 실제 코드 실습으로 에이전트를 구현하고 카트폴 실험을 진행해 봅시다. 먼저 초기화 부분입니다. 할인율 감마 영점구팔, 학습률 영점영영영이로 설정하고 정책 신경망 파이에 아담 옵티마이저를 연결합니다. 그리고 한 에피소드 동안 겪은 보상과 행동 확률을 담아둘 메모리 리스트를 준비합니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="에이전트-구현--행동부분">에이전트 구현 — 행동부분</h3>
+
+<p>행동부분</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="k">def</span> <span class="nf">get_action</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="n">np</span><span class="p">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="n">probs</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">pi</span><span class="p">(</span><span class="n">state</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>                <span class="c1"># 행동 확률 벡터 [p0, p1]
+</span>        <span class="n">action</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">choice</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">probs</span><span class="p">),</span> <span class="n">p</span><span class="o">=</span><span class="n">probs</span><span class="p">.</span><span class="n">data</span><span class="p">)</span> <span class="c1"># 확률적 샘플링!
+</span>        <span class="k">return</span> <span class="n">action</span><span class="p">,</span> <span class="n">probs</span><span class="p">[</span><span class="n">action</span><span class="p">]</span>             <span class="c1"># 선택한 행동과 그 행동의 Variable 확률 반환
+</span>
+    <span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">prob</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">memory</span><span class="p">.</span><span class="nf">append</span><span class="p">((</span><span class="n">reward</span><span class="p">,</span> <span class="n">prob</span><span class="p">))</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+다음은 행동 선택과 기록 부분입니다. 겟 액션에서는 소프트맥스 확률 분포에 따라 넘파이 랜덤 초이스로 행동을 확률적으로 뽑고, 선택한 행동과 함께 계산 그래프가 살아 있는 디제로 변수 형태의 확률 값을 반환해 메모리에 쌓아둡니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="에이전트-구현--갱신부분">에이전트 구현 — 갱신부분</h3>
+
+<p>갱신부분</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">pi</span><span class="p">.</span><span class="nf">cleargrads</span><span class="p">()</span>
+
+        <span class="c1"># ❶ 궤적 전체의 수익 G(tau)를 역방향으로 누적 계산
+</span>        <span class="n">G</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">reward</span><span class="p">,</span> <span class="n">prob</span> <span class="ow">in</span> <span class="nf">reversed</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">memory</span><span class="p">):</span>
+            <span class="n">G</span> <span class="o">=</span> <span class="n">reward</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="n">gamma</span> <span class="o">*</span> <span class="n">G</span>
+
+        <span class="c1"># ❷ 식 (13.5)에 따른 대리 손실 함수 계산: Loss = -G * sum(log pi)
+</span>        <span class="n">loss</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">reward</span><span class="p">,</span> <span class="n">prob</span> <span class="ow">in</span> <span class="n">self</span><span class="p">.</span><span class="n">memory</span><span class="p">:</span>
+            <span class="n">loss</span> <span class="o">+=</span> <span class="o">-</span><span class="n">F</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="n">prob</span><span class="p">)</span> <span class="o">*</span> <span class="n">G</span>
+
+        <span class="c1"># ❸ 역전파 및 정책 신경망 갱신
+</span>        <span class="n">loss</span><span class="p">.</span><span class="nf">backward</span><span class="p">()</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">optimizer</span><span class="p">.</span><span class="nf">update</span><span class="p">()</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">memory</span><span class="p">.</span><span class="nf">clear</span><span class="p">()</span> <span class="c1"># 에피소드 종료 후 메모리 비우기
+</span></code></pre></div></div>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+이제 갱신 부분을 보십시오. 첫 번째 반복문에서 에피소드 메모리를 거꾸로 돌며 궤적 전체의 누적 수익 지를 계산하고, 두 번째 반복문에서 모든 시점의 마이너스 로그 확률에 이 전체 수익 지를 일괄 곱해 대리 손실 로스에 더합니다. 마지막으로 백워드와 옵티마이저 업데이트를 실행한 뒤 온 정책 학습에 맞춰 메모리를 깨끗이 비웁니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="cartpole-환경-훈련-결과-12-훈련-루프-초기화">CartPole 환경 훈련 결과 (1/2): 훈련 루프 초기화</h3>
+
+<p>이를 이용하여 카트폴을 훈련해 보도록 합니다.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">env</span> <span class="o">=</span> <span class="n">gym</span><span class="p">.</span><span class="nf">make</span><span class="p">(</span><span class="sh">'</span><span class="s">CartPole-v0</span><span class="sh">'</span><span class="p">,</span> <span class="n">render_mode</span><span class="o">=</span><span class="sh">'</span><span class="s">rgb_array</span><span class="sh">'</span><span class="p">)</span>
+<span class="n">agent</span> <span class="o">=</span> <span class="nc">SimplePGAgent</span><span class="p">()</span>
+<span class="n">episodes</span> <span class="o">=</span> <span class="mi">3000</span>
+<span class="n">reward_history</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">episode</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">episodes</span><span class="p">):</span>
+    <span class="n">state</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="p">.</span><span class="nf">reset</span><span class="p">()</span>
+    <span class="n">done</span> <span class="o">=</span> <span class="bp">False</span>
+    <span class="n">total_reward</span> <span class="o">=</span> <span class="mi">0</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+이제 작성한 에이전트로 카트폴 환경을 삼천 에피소드 동안 훈련해 보겠습니다. 환경을 만들고 에이전트를 초기화한 뒤, 매 에피소드마다 상태를 리셋하고 누적 보상을 영으로 맞추는 훈련 루프의 시작 부분입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="cartpole-환경-훈련-결과-22-상호작용-및-일괄-갱신">CartPole 환경 훈련 결과 (2/2): 상호작용 및 일괄 갱신</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="k">while</span> <span class="ow">not</span> <span class="n">done</span><span class="p">:</span>
+        <span class="n">action</span><span class="p">,</span> <span class="n">prob</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="nf">get_action</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+        <span class="n">next_state</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">terminated</span><span class="p">,</span> <span class="n">truncated</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="p">.</span><span class="nf">step</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+        <span class="n">done</span> <span class="o">=</span> <span class="n">terminated</span> <span class="ow">or</span> <span class="n">truncated</span>
+
+        <span class="n">agent</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="n">reward</span><span class="p">,</span> <span class="n">prob</span><span class="p">)</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">next_state</span>
+        <span class="n">total_reward</span> <span class="o">+=</span> <span class="n">reward</span>
+
+    <span class="n">agent</span><span class="p">.</span><span class="nf">update</span><span class="p">()</span> <span class="c1"># 에피소드 종료 시 1회 일괄 갱신
+</span>    <span class="n">reward_history</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">total_reward</span><span class="p">)</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+내부 루프에서는 에피소드가 끝날 때까지 매 스텝 행동과 확률 변수를 뽑아 환경과 상호작용하며 메모리에 기록합니다. 그리고 에피소드가 완전히 종료되는 순간 업데이트 메서드를 한 번 호출해 정책 신경망을 갱신합니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="실험-결과-1회-실행">실험 결과 (1회 실행)</h3>
+
+<p><img src="./img/fig_10_2.jpg" alt="그림 13-2" />
+<strong>그림 13-1-3</strong> 1회 실험에서의 에피소드별 보상 합계 추이. 심한 노이즈 속에서도 점진적인 보상 상승을 보입니다.</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+삼천 에피소드 동안 일 회 실행한 학습 곡선을 확인해 봅시다. 거친 노이즈가 위아래로 크게 출렁이고 있지만, 전체 흐름을 보면 학습이 거듭될수록 보상이 서서히 올라가는 경향을 확인할 수 있습니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="실험-결과-100회-실행-평균">실험 결과 (100회 실행 평균)</h3>
+
+<p><img src="./img/fig_10_3.jpg" alt="그림 13-3" />
+<strong>그림 13-1-4</strong> 100회 실험을 평균한 결과. 완만한 학습 곡선을 그리지만 3000 에피소드가 지나도 만점(200)에 도달하지 못합니다.</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+백 회 실행을 평균 낸 결과를 보시면 한계가 더욱 뚜렷이 드러납니다. 완만하게 상승하기는 하지만 무려 삼천 에피소드가 지나도록 카트폴 만점인 이백 점에 끝내 도달하지 못하고 있습니다. 왜 이런 병목이 발생하는 것일까요?</p>
+</blockquote>
+
+<hr />
+
+<h3 id="가장-단순한-정책-경사법의-치명적-약점-인과율의-무시-12">가장 단순한 정책 경사법의 치명적 약점: “인과율의 무시” (1/2)</h3>
+
+<p>그림 13-1-4를 보면 학습이 너무 느리고 만점에 도달하지 못합니다.</p>
+
+\[\nabla_\theta J(\theta) \approx \sum_{t=0}^T G(\tau) \cdot \nabla_\theta \log \pi_\theta(A_t \mid S_t)\]
+
+<p>[식 13.5] 단일 궤적 기반 정책 경사 근사</p>
+
+<p>그 이유는 <strong>식 (13.5)에서 에피소드의 모든 스텝에 ‘전체 총수익 <em>G</em>(<em>τ</em>)’를 똑같이 곱해버렸기 때문</strong>입니다:</p>
+
+<p><img src="./img/ch13_1_04_uniform_total_return_stamp.png" alt="모든 타임스텝에 동일한 총수익 G(τ)를 일괄 적용하는 비효율" />
+<strong>그림 13-1-16-A</strong> 잘한 스텝(<code class="language-plaintext highlighter-rouge">t=0</code>, <code class="language-plaintext highlighter-rouge">t=1</code>)과 실수한 스텝(<code class="language-plaintext highlighter-rouge">t=50</code>, <code class="language-plaintext highlighter-rouge">t=T</code>)을 가리지 않고 모든 시점에 똑같은 <code class="language-plaintext highlighter-rouge">× G(τ)</code> 도장을 일괄 찍어 버리는 단순 정책 경사법의 결함을 지니 조교가 도로시에게 짚어 주는 장면</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+그 원인은 바로 식 십삼점오의 구조 안에 숨어 있습니다. 화면의 컨베이어 벨트를 보십시오. 식 십삼점오에서는 에피소드 안의 모든 시점에 똑같은 전체 총수익 지 타우를 일괄 도장 찍듯 곱해 버렸습니다. 초반에 훌륭하게 균형을 잡은 스텝이나 후반에 치명적 실수를 저지른 스텝이나 전혀 구별하지 않고 같은 가중치를 부여하는 바람에 거대한 분산 잡음이 발생한 것입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="가장-단순한-정책-경사법의-치명적-약점-인과율의-무시-22">가장 단순한 정책 경사법의 치명적 약점: “인과율의 무시” (2/2)</h3>
+
+<ul>
+  <li>에피소드 초반 0~10스텝에서는 완벽하게 균형을 잡았는데, 100번째 스텝에서 어이없이 실수를 저질러 게임이 끝났다고 해봅시다.</li>
+  <li>이때 초반의 훌륭했던 행동들에게도 후반부 실수 때문에 깎여버린 낮은 총수익 <em>G</em>가 일괄 적용되어 억울하게 확률이 깎여버립니다!</li>
+  <li>반대로 초반에 엉뚱한 짓을 저질렀는데 나중에 운 좋게 오래 버텼다면, 초반의 엉터리 행동까지 칭찬을 받는 부조리가 일어납니다.</li>
+</ul>
+
+<p><img src="./img/ch13_1_04_causality_ignored_unfair_blame.png" alt="인과율 무시의 부조리와 억울한 균형 요정" />
+<strong>그림 13-1-17</strong> 초반에 완벽한 균형을 잡았던 요정이 마지막 100번째 스텝의 실수 때문에 단체 기합으로 낮은 점수를 받아 눈물짓는 ‘인과율 무시’의 치명적 한계</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+구체적인 상황을 떠올려 보십시오. 초반 영에서 십 스텝까지 완벽하게 균형을 잡았는데 백 번째 스텝의 어이없는 실수로 게임이 끝났다면, 초반의 훌륭했던 행동들까지 단체 기합을 받듯 낮은 총수익을 적용받아 억울하게 확률이 깎입니다. 반대로 초반에 엉뚱한 행동을 했는데 운 좋게 오래 버텼다면 잘못된 행동까지 칭찬을 받는 부조리가 벌어지는 것입니다.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="다음-단계-인과율을-반영한-reinforce로">다음 단계: 인과율을 반영한 REINFORCE로</h3>
+
+<p>과거의 행동이 미래의 보상에만 영향을 미친다는 <strong>인과율(Causality)</strong>을 반영하여 이 모순을 해결하는 진짜 알고리즘, <strong>REINFORCE</strong>를 다음 13.2절에서 완성해 봅시다!</p>
+
+<p><img src="./img/ch13_1_04_reinforce_causality_gateway.png" alt="인과율을 반영한 진짜 REINFORCE 관문" />
+<strong>그림 13-1-18</strong> 이호진 교수님이 ‘13.2 REINFORCE와 인과율’ 황금 문을 열어젖히며, 과거 행동은 미래 보상으로만 평가받는 진정한 정책 경사법의 여정을 밝히는 피날레</p>
+
+<blockquote>
+  <p><strong>[강의 스크립트]</strong>
+어떤 행동은 그 행동 이후에 펼쳐지는 미래의 보상으로만 평가받아야 마땅합니다. 바로 이 인과율의 원칙을 수식에 깔끔하게 반영해 모순을 해결하는 정통 알고리즘, 레인포스를 다음 십삼점이 절에서 본격적으로 완성해 보겠습니다.</p>
+</blockquote>
+
+
+            <!-- 구글 애드센스 출력 -->
+            <div class="mt-5">
+                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3321560028329475"
+    crossorigin="anonymous"></script>
+<!-- jinydev-java -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3321560028329475" data-ad-slot="9323221865"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+            </div>
+        </div>
+
+        <div class="bd-toc mt-3 mb-5 my-lg-0 ps-xl-3 mb-lg-5 text-body-secondary">
+
+  <button class="btn btn-link p-md-0 mb-2 mb-md-0 text-decoration-none bd-toc-toggle d-md-none" type="button"
+    data-bs-toggle="collapse" data-bs-target="#tocContents" aria-expanded="false" aria-controls="tocContents">
+    서브목차
+    <svg class="bi d-md-none ms-2" aria-hidden="true">
+      <use xlink:href="#chevron-expand"></use>
+    </svg>
+  </button>
+
+  <strong class="d-none d-md-block h6 my-2">서브목차</strong>
+
+  <div class="collapse bd-toc-collapse" id="tocContents">
+    <nav id="TableOfContents">
+      <!--
+      <ul>
+        <li><a href="#quick-start">Quick start</a></li>
+        <li><a href="#cdn-links">CDN links</a></li>
+        <li><a href="#next-steps">Next steps</a></li>
+        <li><a href="#js-components">JS components</a></li>
+        <li><a href="#important-globals">Important globals</a>
+          <ul>
+            <li><a href="#html5-doctype">HTML5 doctype</a></li>
+            <li><a href="#responsive-meta-tag">Responsive meta tag</a></li>
+            <li><a href="#box-sizing">Box-sizing</a></li>
+            <li><a href="#reboot">Reboot</a></li>
+          </ul>
+        </li>
+        <li><a href="#community">Community</a></li>
+      </ul>
+      -->
+    </nav>
+  </div>
+</div>
+    </main>
+</div>
+
+<!-- 공용 대화 오디오 플레이어 컨트롤러 스크립트 -->
+<script src="/assets/js/audio.js" defer></script>
+
+  
+<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <!-- 브랜드 및 강의 소개 -->
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center mb-3">
+          <span class="fs-3 me-2">🎯</span>
+          <span class="fs-5 fw-bold text-dark">밑바닥부터 시작하는 딥러닝 4 (강화학습)</span>
+        </div>
+        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
+          파이썬으로 직접 구현하며 배우는 강화 학습 (Reinforcement Learning) 오픈 강의 노트입니다. 다중 암드 밴디트, 마르코프 결정 과정(MDP), 벨만 방정식, 몬테카를로법, TD법, Q-러닝, DQN, 정책 경사법까지 강화학습의 근본 알고리즘을 직관적인 그림과 코드로 완벽히 정복합니다.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#밑바닥부터_시작하는_딥러닝4</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#강화학습</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Q_Learning</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#DQN</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#PolicyGradient</span>
+          
+        </div>
+      </div>
+
+      <!-- 관련 패밀리 사이트 -->
+      <div class="col-6 col-lg-4">
+        <h6 class="fw-bold text-dark mb-3">🔗 관련 학습 패밀리 사이트</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            
+            <a href="https://ai.jiny.dev" target="_blank" rel="noopener" class="text-secondary text-decoration-none hover-primary d-flex align-items-center">
+              <span class="me-2">🤖</span>
+              <span><strong>인공지능기초</strong> <span class="text-muted ms-1">(ai.jiny.dev)</span></span>
+            </a>
+            
+          </li>
+          
+          <li class="mb-2">
+            
+            <a href="https://deep.ai.jiny.dev" target="_blank" rel="noopener" class="text-secondary text-decoration-none hover-primary d-flex align-items-center">
+              <span class="me-2">🧠</span>
+              <span><strong>딥러닝</strong> <span class="text-muted ms-1">(deep.ai.jiny.dev)</span></span>
+            </a>
+            
+          </li>
+          
+          <li class="mb-2">
+            
+            <a href="https://dezero.ai.jiny.dev" target="_blank" rel="noopener" class="text-secondary text-decoration-none hover-primary d-flex align-items-center">
+              <span class="me-2">🌱</span>
+              <span><strong>밑바닥 딥러닝 3</strong> <span class="text-muted ms-1">(dezero.ai.jiny.dev)</span></span>
+            </a>
+            
+          </li>
+          
+          <li class="mb-2">
+            
+            <span class="badge bg-success me-1">현재</span>
+            <span class="me-1">🎯</span>
+            <strong>강화학습</strong> <span class="text-muted ms-1">(rl.ai.jiny.dev)</span>
+            
+          </li>
+          
+          <li class="mb-2">
+            
+            <a href="https://pytoch.ai.jiny.dev" target="_blank" rel="noopener" class="text-secondary text-decoration-none hover-primary d-flex align-items-center">
+              <span class="me-2">🔥</span>
+              <span><strong>파이토치</strong> <span class="text-muted ms-1">(pytoch.ai.jiny.dev)</span></span>
+            </a>
+            
+          </li>
+          
+          <li class="mb-2">
+            
+            <a href="https://python.jiny.dev" target="_blank" rel="noopener" class="text-secondary text-decoration-none hover-primary d-flex align-items-center">
+              <span class="me-2">🐍</span>
+              <span><strong>파이썬</strong> <span class="text-muted ms-1">(python.jiny.dev)</span></span>
+            </a>
+            
+          </li>
+          
+        </ul>
+      </div>
+
+      <!-- 커리큘럼 및 안내 -->
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold text-dark mb-3">🧭 커리큘럼 및 안내</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/character/"
+               
+               class="text-secondary text-decoration-none hover-primary">
+              🧭 탐험대 캐릭터 소개
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/audio/"
+               
+               class="text-secondary text-decoration-none hover-primary">
+              🎧 오디오 가이드 (TTS)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/01_%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5%EC%9D%B4%EB%9E%80/"
+               
+               class="text-secondary text-decoration-none hover-primary">
+              01. 소개하기
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/02_%ED%99%95%EB%A5%A0%EA%B3%BC_%EA%B8%B0%EC%B4%88%EC%88%98%ED%95%99/"
+               
+               class="text-secondary text-decoration-none hover-primary">
+              02. 확률과 기초수학
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/part1/"
+               
+               class="text-secondary text-decoration-none hover-primary">
+              🧩 Part 1. 이론적 배경
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/part2/"
+               
+               class="text-secondary text-decoration-none hover-primary">
+              🎯 Part 2. 강화학습 기본
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/part3/"
+               
+               class="text-secondary text-decoration-none hover-primary">
+              🚀 Part 3. 고급 강화학습
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/part4/"
+               
+               class="text-secondary text-decoration-none hover-primary">
+              🌟 Part 4. 심화학습
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/#book-ref"
+               
+               class="text-secondary text-decoration-none hover-primary">
+              📚 참고 교재 (한빛미디어)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="https://github.com/jinydev/rl_ai"
+               target="_blank" rel="noopener"
+               class="text-secondary text-decoration-none hover-primary">
+              💻 GitHub 저장소
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="mailto:infohojin@naver.com"
+               target="_blank" rel="noopener"
+               class="text-secondary text-decoration-none hover-primary">
+              ✉️ 문의 및 피드백 (Contact)
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <!-- 하단 카피라이트 & 크레딧 -->
+    <hr class="my-3 text-muted">
+    <div class="row align-items-center small">
+      <div class="col-md-7 text-center text-md-start mb-2 mb-md-0">
+        <p class="mb-0 text-secondary">
+          Copyright &copy; 2017~2026 <strong>JinyDev</strong>. All Rights Reserved.
+          <span class="d-none d-sm-inline mx-1">|</span>
+          <span class="text-muted">Directed & Created with ❤️ by Prof. Hojin Lee.</span>
+        </p>
+      </div>
+      <div class="col-md-5 text-center text-md-end">
+        <a href="#" class="text-decoration-none text-secondary me-3" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          맨 위로 가기 ↑
+        </a>
+        <a href="https://github.com/jinydev/rl_ai" target="_blank" rel="noopener" class="text-decoration-none text-secondary me-3">GitHub</a>
+        <a href="mailto:infohojin@naver.com" class="text-decoration-none text-secondary">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+    crossorigin="anonymous"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+    window.addEventListener('load', async function () {
+      mermaid.initialize({ startOnLoad: false });
+
+      const mermaidCodes = document.querySelectorAll('pre code.language-mermaid');
+      const mermaidDivs = [];
+
+      mermaidCodes.forEach(codeBlock => {
+        const mermaidDefinition = codeBlock.textContent.trim();
+        const container = codeBlock.closest('div.highlighter-rouge');
+
+        const mermaidDiv = document.createElement('div');
+        mermaidDiv.className = 'mermaid';
+        mermaidDiv.textContent = mermaidDefinition;
+
+        if (container) {
+          container.replaceWith(mermaidDiv);
+        } else {
+          const pre = codeBlock.parentElement;
+          if (pre) pre.replaceWith(mermaidDiv);
+        }
+        mermaidDivs.push(mermaidDiv);
+      });
+
+      if (mermaidDivs.length > 0) {
+        await mermaid.run({ nodes: mermaidDivs });
+      }
+    });
+  </script>
+  <script src="/assets/js/toc.js"></script>
+
+</body>
+
+</html>

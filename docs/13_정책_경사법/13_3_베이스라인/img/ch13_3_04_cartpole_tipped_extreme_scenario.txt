@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece. Textbook Figure 13-8 extreme scenario: CartPole tilted at a severe doomed angle. The cart has its pole tilted heavily at 40 degrees, inevitable to collapse in exactly 3 steps regardless of what it does. Professor Hojin (early 40s Korean professor, navy polo, round glasses) and Dorothy inspect the crisis on an oscilloscope display. Pure solid clean white background (#FFFFFF), isolated analysis graphic, subtle contact shadow at feet, 1:1 square ratio, no SNU badge, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+CartPole severely tilted at doomed 40 degree angle, Professor Hojin early 40s navy polo and Dorothy inspecting, Ghibli cel shading, 1:1 square white background

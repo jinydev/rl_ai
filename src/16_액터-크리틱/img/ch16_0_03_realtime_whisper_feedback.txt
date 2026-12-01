@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp line art, rich warm flat cel shading, masterpiece. Magical real-time whisper feedback of TD Error. Dorothy takes an adventurous step forward. Floating gently beside her ear is Jiny the tuxedo cat with round scholar glasses and red bell collar, holding a glowing golden whisper-cone megaphone that releases a shimmering pastel musical energy ribbon labeled 'TD Error delta = +10!'. As the ribbon wraps around Dorothy's hands, sparkling confidence stars ignite around her red sneakers, showing instant real-time policy improvement without waiting for the episode to end. Toto the cream-white puppy playfully leaps catching sparkling star particles. Pure solid clean white background (#FFFFFF), isolated magical education asset, 1:1 square aspect ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, snu, snu badge, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Dorothy, Jiny cat with whisper megaphone, TD error ribbon, Toto puppy, Ghibli cel shading, 1:1 square white background

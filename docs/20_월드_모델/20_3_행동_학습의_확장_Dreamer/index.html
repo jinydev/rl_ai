@@ -1906,16 +1906,7 @@ Dreamer는 월드 모델 내부에서 <strong>액터-크리틱(Actor-Critic)</st
   </li>
   <li><strong>액터-크리틱과의 결합</strong>:
     <ul>
-      <li>
-        <table>
-          <tbody>
-            <tr>
-              <td>잠재 상태 $z$를 입력받는 액터 $\pi_\phi(a</td>
-              <td>z)$와 크리틱 $v_\psi(z)$를 상상된 잠재 궤적 속에서 동시에 훈련시킵니다.</td>
-            </tr>
-          </tbody>
-        </table>
-      </li>
+      <li>잠재 상태 $z$ 를 입력받는 액터 $\pi_\phi(a \mid z)$ 와 크리틱 $v_\psi(z)$ 를 상상된 잠재 궤적 속에서 동시에 훈련시킵니다.</li>
     </ul>
   </li>
 </ol>
@@ -1945,12 +1936,18 @@ Dreamer는 월드 모델 내부에서 <strong>액터-크리틱(Actor-Critic)</st
 \[s_t = (h_t, z_t)\]
 
 <ul>
-  <li><strong>결정론적 은닉 상태 ($h_t$)</strong>: GRU/LSTM과 같은 순환신경망으로 과거의 모든 시계열 이력을 압축 기억합니다:
-\(h_t = f_\theta(h_{t-1}, z_{t-1}, a_{t-1})\)</li>
-  <li><strong>확률적 잠재 상태 ($z_t$)</strong>: 불확실성을 표현하는 범주형(Categorical) 또는 가우시안 잠재 변수입니다:
-\(z_t \sim p_\theta(z_t \mid h_t) \quad (\text{사전 분포 / Prior})\)
-\(z_t \sim q_\phi(z_t \mid h_t, x_t) \quad (\text{사후 분포 / Posterior})\)</li>
+  <li><strong>결정론적 은닉 상태 ($h_t$)</strong>: GRU/LSTM과 같은 순환신경망으로 과거의 모든 시계열 이력을 압축 기억합니다:</li>
 </ul>
+
+\[h_t = f_\theta(h_{t-1}, z_{t-1}, a_{t-1})\]
+
+<ul>
+  <li><strong>확률적 잠재 상태 ($z_t$)</strong>: 불확실성을 표현하는 범주형(Categorical) 또는 가우시안 잠재 변수입니다:</li>
+</ul>
+
+\[z_t \sim p_\theta(z_t \mid h_t) \quad (\text{사전 분포 / Prior})\]
+
+\[z_t \sim q_\phi(z_t \mid h_t, x_t) \quad (\text{사후 분포 / Posterior})\]
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[RSSM의 내부 상태 전이 구조]
 

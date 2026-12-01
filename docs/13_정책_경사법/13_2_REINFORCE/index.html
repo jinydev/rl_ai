@@ -620,82 +620,268 @@
         <div class="bd-content ps-lg-4">
             <h1 id="132-reinforce">13.2 REINFORCE</h1>
 
-<p><strong>그림 13-2</strong> 몬테카를로 샘플 에피소드 전체의 반환값을 기반으로 정책 가중치를 직접 업데이트하는 도로시와 지니
-<img src="./13_2_REINFORCE.png" alt="13.2 REINFORCE" /></p>
+<p>에피소드 전체의 미래 수익 $G_t$ 를 정책 경사에 반영하여 실용적이고 안정적인 갱신을 가능하게 하는 <strong>REINFORCE(레인포스)</strong> 알고리즘을 공부합니다.</p>
 
-<blockquote>
-  <p>에피소드 전체의 미래 수익 $G_t$ 를 정책 경사에 반영하여 실용적이고 안정적인 갱신을 가능하게 하는 <strong>REINFORCE(레인포스)</strong> 알고리즘을 공부합니다. 과거의 무관한 보상 노이즈를 인과율(Causality)로 시원하게 걸러내고, 에이전트의 성공적인 경험 확률을 쑥쑥 키우는 최적 정책 계산법을 도로시, 지니 조교와 함께 구현해봅시다!</p>
-</blockquote>
+<p>과거의 무관한 보상 노이즈를 인과율(Causality)로 걸러내고, 에이전트의 성공적인 경험 확률을 개선할 수 있는 최적 정책 계산법을 알아 봅니다.</p>
+
+<p><strong>그림 13-2</strong> 몬테카를로 샘플 에피소드 전체의 반환값을 기반으로 정책 가중치를 직접 업데이트하는 도로시와 지니<br />
+<img src="./13_2_REINFORCE.png" alt="13.2 REINFORCE" /></p>
 
 <hr />
 
-<p><strong>REINFORCE</strong><sup>[16]</sup>는 13.1절에서 살펴본 가장 기초적인 정책 경사법을 실질적으로 개선한 몬테카를로 정책 경사 기법의 대표 주자입니다. 먼저 이론적 배경과 인과율(Causality)을 수식으로 도출한 다음, 앞 절의 코드를 일부 수정하는 형태로 간결하고 효율적인 역방향 누적 구현을 완성해 보겠습니다.</p>
+<p><strong>REINFORCE</strong>[16]는 13.1절에서 배운 기초 정책 경사법의 약점을 개선한 대표적인 알고리즘입니다.<br />
+에피소드 하나의 경험 전체를 바탕으로 학습하는 <strong>몬테카를로 정책 경사 기법</strong>의 핵심 주자이기도 합니다.</p>
 
-<blockquote>
-  <p>[!NOTE]
-REINFORCE라는 이름은 ‘<strong>RE</strong>ward <strong>I</strong>ncrement = <strong>N</strong>onnegative <strong>F</strong>actor × <strong>O</strong>ffset <strong>R</strong>einforcement × <strong>C</strong>haracteristic <strong>E</strong>ligibility’의 머리글자를 따서 지어졌습니다(Ronald J. Williams, 1992).</p>
-</blockquote>
+<p><img src="img/ch13_2_01_mc_episode_policy_upgrade.png" alt="그림 13-2-0-A: 에피소드 전체 경험으로 정책을 학습하는 몬테카를로 정책 경사 기법 REINFORCE" /></p>
+
+<p><em>그림 13-2-0-A: 에피소드 전체 경험(<code class="language-plaintext highlighter-rouge">S₀ → S₁ → ... → S_T</code>)으로 정책 다이얼을 개선하는 몬테카를로 정책 경사 기법 REINFORCE를 도로시와 토토에게 소개하는 이호진 교수님</em></p>
+
+<hr />
+
+<p>이번 절에서는 먼저 <strong>인과율(Causality)</strong>의 원리를 쉬운 수식으로 정리합니다.<br />
+그다음 앞 절의 코드에서 핵심 몇 줄만 고쳐, 에피소드를 뒤에서부터 거꾸로 계산하는 간결하고 빠른 파이썬 구현을 완성해 봅시다.</p>
+
+<p><img src="img/ch13_2_01_reinforce_intro_flagship.png" alt="그림 13-2-1: 몬테카를로 정책 경사법의 대표 주자 REINFORCE 알고리즘의 등장" /></p>
+
+<p><em>그림 13-2-1: 몬테카를로 정책 경사법의 대표 주자 REINFORCE 알고리즘의 등장</em></p>
+
+<hr />
+
+<h4 id="reinforce라는-이름은">REINFORCE라는 이름은</h4>
+
+<p>‘<strong>RE</strong>ward <strong>I</strong>ncrement = <strong>N</strong>onnegative <strong>F</strong>actor × <strong>O</strong>ffset <strong>R</strong>einforcement × <strong>C</strong>haracteristic <strong>E</strong>ligibility’의 머리글자를 따서 지어졌습니다(Ronald J. Williams, 1992).</p>
+
+<p><img src="img/ch13_2_01_williams_1992_acronym_origin.png" alt="그림 13-2-2: Williams(1992)가 명명한 REINFORCE의 어원과 역사적 배경" /></p>
+
+<p><em>그림 13-2-2: Williams(1992)가 명명한 REINFORCE의 어원과 역사적 배경</em></p>
 
 <hr />
 
 <h2 id="1321-reinforce-알고리즘의-원리와-인과율causality">13.2.1 REINFORCE 알고리즘의 원리와 인과율(Causality)</h2>
 
-<p>앞 절(13.1절)의 내용을 복습해보겠습니다. 가장 기본적인 정책 경사법은 에피소드 궤적 전체의 누적 할인 수익 <em>G</em>(<em>τ</em>)를 가중치로 삼아 정책 경사를 추정했습니다.</p>
+<p>앞 절(13.1절)의 내용을 복습해보겠습니다. </p>
+
+<p>가장 기본적인 정책 경사법은 에피소드 궤적 전체의 누적 할인 수익 <em>G</em>(<em>τ</em>)를 가중치로 삼아 정책 경사를 추정했습니다.</p>
 
 \[\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^T G(\tau) \nabla_\theta \log \pi_\theta(A_t \mid S_t) \right]\]
 
 <p>[식 13.7] 궤적 전체 반환값 기반 정책 경사</p>
 
+<p><img src="img/ch13_2_01_revisiting_simple_pg_formula.png" alt="그림 13-2-3: 13.1절 단순 정책 경사 공식의 반환값 항 G(τ) 재검토" /></p>
+
+<p><em>그림 13-2-3: 13.1절 단순 정책 경사 공식의 반환값 항 G(τ) 재검토</em></p>
+
+<hr />
+
 <p>[식 13.7]의 $G(\tau)$ 는 에피소드 시작 시점($t=0$)부터 끝 시점($t=T$)까지 얻은 모든 보상의 할인 총합입니다:</p>
 
 \[G(\tau) = R_0 + \gamma R_1 + \gamma^2 R_2 + \dots + \gamma^T R_T\]
 
-<p>여기서 $G(\tau) \nabla_\theta \log \pi_\theta(A_t \mid S_t)$ 항을 면밀히 살펴보면 한 가지 심각한 낭비와 비효율이 숨어 있음을 발견할 수 있습니다. 특정 시점 $t$ 에서 행동 $A_t$ 를 선택할 확률에 ‘항상 일정한 전체 수익’ $G(\tau)$ 를 통째로 곱하고 있다는 점입니다.</p>
+<p><img src="img/ch13_2_01_total_return_heavy_sack.png" alt="그림 13-2-4: 에피소드 전체 보상을 통째로 짊어지는 총반환값 G(τ)의 구조적 비효율" /></p>
+
+<p><em>그림 13-2-4: 에피소드 전체 보상을 통째로 짊어지는 총반환값 G(τ)의 구조적 비효율</em></p>
+
+<hr />
+
+<p>[식 13.7] 안의 핵심 항인 $G(\tau) \nabla_\theta \log \pi_\theta(A_t \mid S_t)$ 를 돋보기로 찬찬히 들여다봅시다.</p>
+
+<p>겉으로 보기에는 깔끔한 공식 같지만, 이 안에는 학습 속도를 크게 떨어뜨리는 <strong>숨은 낭비와 비효율</strong>이 숨어 있습니다.</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>![그림 13-2-5-A: 정책 경사 항 G(τ) · ∇ log π(A_t</td>
+      <td>S_t)에서 G(τ) 항의 숨은 비효율을 돋보기로 짚어내는 지니와 도로시](img/ch13_2_01_inspecting_pg_term_flaw.png)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>그림 13-2-5-A: 정책 경사 항 $G(\tau) \nabla_\theta \log \pi_\theta(A_t \mid S_t)$ 중 $G(\tau)$ 부분에 숨어 있는 비효율을 돋보기로 찾아내는 지니 조교와 도로시</em></p>
+
+<hr />
+
+<p>문제는 시점 $t$ 가 언제이든 상관없이 <strong>모든 행동에 똑같은 전체 수익 $G(\tau)$ 를 통째로 곱한다</strong>는 점입니다.</p>
+
+<p>1번째 스텝의 행동이든, 50번째 스텝의 행동이든, 마지막 스텝의 행동이든 전부 <strong>시작부터 끝까지의 총점 $G(\tau)$</strong> 하나로만 똑같이 평가받게 됩니다.</p>
+
+<p>이처럼 시점이 달라져도 가중치가 전혀 바뀌지 않고 고정되어 버리기 때문에, 불필요한 노이즈가 섞이는 통계적 낭비가 발생합니다.</p>
+
+<p><img src="img/ch13_2_01_fixed_weight_all_timesteps.png" alt="그림 13-2-5-B: 시점 t=1, t=50, t=T 모두에 똑같은 무거운 총수익 G(τ) 추를 올리는 비효율" /></p>
+
+<p><em>그림 13-2-5-B: 초반(<code class="language-plaintext highlighter-rouge">t = 1</code>), 중반(<code class="language-plaintext highlighter-rouge">t = 50</code>), 마지막(<code class="language-plaintext highlighter-rouge">t = T</code>) 시점을 구분하지 않고 모든 저울에 똑같은 총수익 $G(\tau)$ 추를 올려 평가하는 비효율을 설명하는 이호진 교수님과 토토</em></p>
+
+<hr />
 
 <h3 id="인과율causality-미래의-보상만이-현재의-행동을-평가할-수-있다">인과율(Causality): 미래의 보상만이 현재의 행동을 평가할 수 있다</h3>
 
-<p>어떤 행동이 좋은 행동인지 나쁜 행동인지는 오직 <strong>그 행동을 취한 직후부터 미래에 걸쳐 얻게 되는 보상의 총합</strong>으로만 평가되어야 합니다. 이것이 바로 강화학습과 물리 세계의 대원칙인 <strong>인과율(Causality)</strong>입니다.</p>
+<p>어떤 행동이 좋은 행동인지 나쁜 행동인지는 오직 <strong>그 행동을 취한 직후부터 미래에 걸쳐 얻게 되는 보상의 총합</strong>으로만 평가되어야 합니다. </p>
 
-<p>행동을 취하기 ‘이전에’ 이미 얻었던 과거의 보상($R_0, R_1, \dots, R_{t-1}$)은 시점 $t$ 에서 취한 행동 $A_t$ 의 좋고 나쁨과 아무런 인과적 관련이 없습니다. 예를 들어 바둑에서 50수째에 멋진 묘수를 두었는지 여부를 평가할 때, 10수째에 상대 돌을 잡았던 보상은 50수째 묘수의 가치와 아무 상관이 없습니다.</p>
+<p>이것이 바로 강화학습과 물리 세계의 대원칙인 <strong>인과율(Causality)</strong>입니다.</p>
+
+<p><img src="img/ch13_2_01_causality_golden_rule.png" alt="그림 13-2-6: 강화학습의 대원칙 인과율(Causality): 오직 미래의 보상만이 현재 행동을 평가한다" /></p>
+
+<p><em>그림 13-2-6: 강화학습의 대원칙 인과율(Causality): 오직 미래의 보상만이 현재 행동을 평가한다</em></p>
+
+<hr />
+
+<p>행동을 취하기 ‘이전에’ 이미 얻었던 과거의 보상($R_0, R_1, \dots, R_{t-1}$)은 시점 $t$ 에서 취한 행동 $A_t$ 의 좋고 나쁨과 아무런 인과적 관련이 없습니다.</p>
+
+<p><img src="img/ch13_2_01_past_rewards_cut_off_timeline.png" alt="그림 13-2-6-A: 현재 행동 At를 기준으로 과거 보상(R0~Rt-1)은 차단하고 미래 보상(Rt~RT)만 평가에 반영하는 인과율 타임라인" /></p>
+
+<p><em>그림 13-2-6-A: 현재 행동 $A_t$ 를 경계로 이전의 과거 보상($R_0, R_1, \dots, R_{t-1}$)은 인과 관계가 없음을 차단하고, 이후의 미래 보상($R_t, R_{t+1}, \dots, R_T$)만 앞을 향해 가리키는 도로시와 토토</em></p>
+
+<hr />
+
+<p>예를 들어 바둑에서 50수째에 멋진 묘수를 두었는지 여부를 평가할 때, 10수째에 상대 돌을 잡았던 보상은 50수째 묘수의 가치와 아무 상관이 없습니다.</p>
+
+<p><img src="img/ch13_2_01_go_board_move50_vs_move10.png" alt="그림 13-2-7: 바둑의 50수 묘수 평가 시 10수째의 과거 보상이 무관함을 보여주는 비유" /></p>
+
+<p><em>그림 13-2-7: 바둑의 50수 묘수 평가 시 10수째의 과거 보상이 무관함을 보여주는 비유</em></p>
+
+<hr />
 
 <p>그럼에도 불구하고 [식 13.7]처럼 전체 수익 $G(\tau)$ 를 곱해버리면, 시점 $t$ 이전의 무관한 보상들이 거대한 <strong>통계적 노이즈(분산, Variance)</strong> 로 끼어들게 됩니다.</p>
 
-<p><strong>그림 13-3</strong> 과거의 무관한 보상 노이즈를 제거하고 인과율에 기반해 미래 보상 $G_t$ 만을 정책 갱신에 반영하는 REINFORCE
-<img src="./img/02_reinforce_causality_flow.jpg" alt="그림 13-3 인과율을 적용한 REINFORCE의 보상 가중치 구조" /></p>
+<p><img src="img/ch13_2_01_past_rewards_variance_noise.png" alt="그림 13-2-7-A: 전체 수익 G(τ)를 곱할 때 과거 보상 노이즈가 섞여 분산(High Variance)이 폭증하는 현상" /></p>
 
-<p>수학적으로 시점 $t$ 이전의 보상과 현재 정책 경사의 내적 기댓값을 전개하면 놀랍게도 정확히 <strong>0</strong>이 됩니다:</p>
+<p><em>그림 13-2-7-A: 시점 $t$ 이전의 무관한 과거 보상 잡음(<code class="language-plaintext highlighter-rouge">Past Noise</code>)이 미래 신호(<code class="language-plaintext highlighter-rouge">Future Signal</code>)에 끼어들어 정책 경사 추정치의 분산(<code class="language-plaintext highlighter-rouge">High Variance</code>)을 거칠게 흔드는 모습을 관찰하는 지니 조교와 도로시</em></p>
 
-\[\mathbb{E} \left[ \sum_{k=0}^{t-1} \gamma^k R_k \nabla_\theta \log \pi_\theta(A_t \mid S_t) \right] = 0\]
+<hr />
 
-<p>이유는 단순합니다. 시점 $t$ 이전의 보상 합은 시점 $t$ 의 행동 $A_t$ 에 대해 상수처럼 취급될 수 있으며, 행동 확률의 총합이 1이므로 $\nabla_\theta \sum_a \pi_\theta(a \mid S_t) = \nabla_\theta (1) = 0$ 이 되기 때문입니다.</p>
+<p>전체 수익 $G(\tau)$ 를 시점 $t$ 기준으로 <strong>이미 지나간 과거 보상</strong>과 <strong>앞으로 받을 미래 보상</strong>으로 나누어 생각해 봅시다.</p>
 
-<p>따라서 기댓값에 전혀 기여하지 못하면서 분산만 극단적으로 키우는 과거 보상들을 과감히 제거하고, <strong>시점 $t$ 부터 에피소드 끝까지의 미래 누적 할인 보상 $G_t$</strong> 만을 가중치로 사용하는 REINFORCE 목적식을 도출할 수 있습니다!</p>
+<p>이 중 <strong>과거 보상 합($\sum_{k=0}^{t-1} \gamma^k R_k$)과 현재 행동의 로그 정책 기울기($\nabla_\theta \log \pi_\theta(A_t \mid S_t)$)를 곱한 값의 평균(기댓값)</strong>은 수학적으로 정확히 <strong>0</strong>이 됩니다:</p>
+
+\[\mathbb{E} \left[ \sum_{k=0}^{t-1} \gamma^k R_k \cdot \nabla_\theta \log \pi_\theta(A_t \mid S_t) \right] = 0\]
+
+<p>즉, 과거 보상은 평균적으로 올바른 학습 방향에 전혀 기여하지 못하면서(기여도 0), 매 에피소드의 흔들림(분산)만 키우는 성분입니다.</p>
+
+<p><img src="img/ch13_2_01_past_rewards_expectation_zero.png" alt="그림 13-2-8: 과거 보상이 정책 경사의 기댓값에 기여하는 바가 정확히 0임을 증명" /></p>
+
+<p><em>그림 13-2-8: 과거 보상이 정책 경사의 기댓값에 기여하는 바가 정확히 0임을 증명</em></p>
+
+<hr />
+
+<h4 id="왜-과거-보상-항의-평균기댓값은-0이-될까요-수식-유도">왜 과거 보상 항의 평균(기댓값)은 0이 될까요? (수식 유도)</h4>
+
+<p>시점 $t$ 에 이미 확정된 과거 보상 합을 고정된 숫자 $C$ 라고 하면, 지금 어떤 행동 $A_t$ 를 고르든 $C$ 는 바뀌지 않는 상수이므로 기댓값 밖으로 빼낼 수 있습니다.</p>
+
+<p><img src="img/ch13_2_01_factor_out_constant_c.png" alt="그림 13-2-8-A: 확정된 과거 보상 상수 C를 기댓값 괄호 E[ ∇ log π ] 바깥으로 꺼내는 과정" /></p>
+
+<p><em>그림 13-2-8-A: 이미 확정되어 변하지 않는 과거 보상 상수 <code class="language-plaintext highlighter-rouge">C</code> 큐브를 도로시가 기댓값 괄호 <code class="language-plaintext highlighter-rouge">E[ ∇ log π ]</code> 바깥으로 깔끔하게 꺼내어 <code class="language-plaintext highlighter-rouge">C · E[ ∇ log π ]</code> 형태로 정리하는 과정을 격려하는 이호진 교수님</em></p>
+
+<hr />
+
+<p>여기에 로그 미분 공식($\pi_\theta \cdot \nabla_\theta \log \pi_\theta = \nabla_\theta \pi_\theta$)을 적용하면, 모든 행동 확률의 합은 항상 1이므로 상수 1을 미분한 결과가 정확히 0이 됩니다:</p>
+
+\[C \sum_a \pi_\theta(a \mid S_t) \nabla_\theta \log \pi_\theta(a \mid S_t) = C \cdot \nabla_\theta \left( \sum_a \pi_\theta(a \mid S_t) \right) = C \cdot \nabla_\theta(1) = 0\]
+
+<p><img src="img/ch13_2_01_sum_of_probs_constant_derivative_zero.png" alt="그림 13-2-9: 전체 확률 합이 1(상수)이므로 상수의 미분값이 0이 되는 수학적 원리" /></p>
+
+<p><em>그림 13-2-9: 전체 확률 합이 1(상수)이므로 상수의 미분값이 0이 되는 수학적 원리</em></p>
+
+<hr />
+
+<h4 id="직관적-이해-확률-총합-100에서의-줄다리기-상쇄">직관적 이해: 확률 총합 100%에서의 줄다리기 상쇄</h4>
+
+<p>수식을 직관적으로 이해해 봅시다. 전체 행동 확률의 합은 언제나 <strong>100%</strong>로 고정되어 있습니다.<br />
+따라서 왼쪽 행동의 확률을 $+10\%$ 올리면, 반대쪽 행동의 확률은 반드시 $-10\%$ 내려가야 합니다.</p>
+
+<p><img src="img/ch13_2_01_prob_sum_100_seesaw.png" alt="그림 13-2-9-A: 전체 확률 합이 100%로 고정되어 왼쪽이 +10% 오르면 오른쪽이 -10% 내려가는 쌍둥이 실린더 게이지" /></p>
+
+<p><em>그림 13-2-9-A: 총합 <code class="language-plaintext highlighter-rouge">Sum = 100%</code>로 연결된 유리 실린더에서 도로시가 왼쪽 확률을 <code class="language-plaintext highlighter-rouge">+10%</code>(60%) 올리자 오른쪽 확률이 자동으로 <code class="language-plaintext highlighter-rouge">-10%</code>(40%) 내려가는 모습을 지켜보는 토토</em></p>
+
+<hr />
+
+<p>모든 행동에 똑같은 과거 점수 $C$ 를 곱해 평균을 내면, 올라가는 힘($+10\% \times C$)과 내려가는 힘($-10\% \times C$)이 정확히 맞서 상쇄되므로 <strong>최종 합계가 0</strong>이 됩니다!</p>
+
+<p><img src="img/ch13_2_01_tug_of_war_prob_cancellation.png" alt="그림 13-2-9-B: 확률 총합 100% 조건에서 +10% × C와 -10% × C가 정확히 상쇄되어 Net = 0이 되는 줄다리기 비유" /></p>
+
+<p><em>그림 13-2-9-B: 전체 확률 100%(<code class="language-plaintext highlighter-rouge">Total Prob = 100%</code>) 안에서 도로시(<code class="language-plaintext highlighter-rouge">+10% × C</code>)와 틴맨(<code class="language-plaintext highlighter-rouge">-10% × C</code>)이 같은 힘으로 줄다리기를 해 알짜 힘이 <code class="language-plaintext highlighter-rouge">Net = 0</code>으로 상쇄되는 모습을 지니 심판이 판정하는 장면</em></p>
+
+<hr />
+
+<h4 id="1단계-과거-보상-잡음-도려내기-gtau-to-g_t">1단계: 과거 보상 잡음 도려내기 ($G(\tau) \to G_t$)</h4>
+
+<p>앞서 증명했듯, 시점 $t$ 이전의 과거 보상은 <strong>평균 기여도가 0</strong>이면서 학습을 흔드는 잡음(분산)만 키웁니다.</p>
+
+<p>따라서 전체 수익 $G(\tau)$ 에서 쓸모없는 과거 보상을 과감히 잘라내고, <strong>행동 $A_t$ 이후에 얻은 미래 보상만의 합 $G_t$</strong>로 바꾸어도 올바른 학습 방향(기댓값)은 조금도 변하지 않습니다.</p>
+
+<p><img src="img/ch13_2_01_trim_past_g_tau_to_gt.png" alt="그림 13-2-10-A: 전체 수익 G(τ)에서 과거 보상 잡음을 잘라내고 미래 수익 Gt만 남기는 과정" /></p>
+
+<p><em>그림 13-2-10-A: 도로시가 황금 가위로 쓸모없는 과거 잡음(<code class="language-plaintext highlighter-rouge">Past Noise (0)</code>)을 잘라내고 깨끗한 미래 보상 막대(<code class="language-plaintext highlighter-rouge">Future Gt</code>)만 남기는 모습을 반기는 토토</em></p>
+
+<hr />
+
+<h4 id="2단계-정통-reinforce-공식의-완성-식-138">2단계: 정통 REINFORCE 공식의 완성 ([식 13.8])</h4>
+
+<p>이렇게 앞 절의 공식 [식 13.7]에서 가중치 자리만 $G(\tau) \to G_t$ 로 교체한 식이 바로 <strong>REINFORCE 알고리즘</strong>입니다:</p>
 
 \[\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^T G_t \nabla_\theta \log \pi_\theta(A_t \mid S_t) \right]\]
 
 <p>[식 13.8] REINFORCE 알고리즘 (인과율 기반 정책 경사 정리)</p>
 
+<p>기호 하나($G(\tau) \to G_t$)만 바뀐 것처럼 보이지만, 이제 매 시점 $t$ 의 행동은 <strong>오직 그 행동 이후에 벌어질 결과($G_t$)</strong>로만 공정하게 평가받게 됩니다!</p>
+
+<p><img src="img/ch13_2_01_reinforce_swap_gtau_to_gt_formula.png" alt="그림 13-2-10-B: 단순 정책 경사식의 G(τ)를 미래 수익 Gt로 교체해 완성하는 REINFORCE 공식" /></p>
+
+<p><em>그림 13-2-10-B: 이호진 교수님과 지니 조교가 칠판에서 기존 공식의 $G(\tau)$ 를 미래 수익 $G_t$ 로 교체해 인과율이 적용된 <code class="language-plaintext highlighter-rouge">REINFORCE</code> 공식([식 13.8])을 완성하는 장면</em></p>
+
+<hr />
+
 <p>여기서 미래 누적 할인 수익 $G_t$ 는 다음과 같이 정의됩니다:</p>
 
 \[G_t = \sum_{k=t}^T \gamma^{k-t} R_k = R_t + \gamma R_{t+1} + \gamma^2 R_{t+2} + \dots + \gamma^{T-t} R_T\]
 
+<p><img src="img/ch13_2_01_future_return_gt_timeline.png" alt="그림 13-2-11: 현재 시점 t 이후의 미래 보상들로만 구성되는 할인 반환값 G_t 타임라인" /></p>
+
+<p><em>그림 13-2-11: 현재 시점 t 이후의 미래 보상들로만 구성되는 할인 반환값 G_t 타임라인</em></p>
+
+<hr />
+
 <p>이처럼 가중치를 $G_t$ 로 변경하면, 시점 $t$ 이전의 노이즈가 완벽히 소거되어 추정량의 편향(Bias)은 0을 유지하면서 분산(Variance)을 획기적으로 낮출 수 있습니다.</p>
 
-<blockquote>
-  <p>[!NOTE]
-<strong>편향-분산 트레이드오프 관점:</strong>
-[식 13.7]의 단순 정책 경사와 [식 13.8]의 REINFORCE는 샘플 수가 무한대로 가면 모두 참된 정책 경사 $\nabla_\theta J(\theta)$ 에 동일하게 수렴합니다. 즉 두 식 모두 ‘불편 추정량(Unbiased Estimator)’입니다. 그러나 샘플이 유한한 실제 학습 환경에서 REINFORCE의 분산이 압도적으로 작기 때문에, 훨씬 적은 에피소드로도 빠르고 안정적인 최적 정책 수렴이 가능해집니다.</p>
-</blockquote>
+<p><img src="img/ch13_2_01_variance_reduction_noise_cleared.png" alt="그림 13-2-12: 과거 보상 노이즈가 제거되어 편향은 0을 유지하며 분산이 비약적으로 감소하는 효과" /></p>
+
+<p><em>그림 13-2-12: 과거 보상 노이즈가 제거되어 편향은 0을 유지하며 분산이 비약적으로 감소하는 효과</em></p>
+
+<hr />
+
+<h4 id="편향-분산-트레이드오프-관점">편향-분산 트레이드오프 관점:</h4>
+
+<p>식 13.7의 단순 정책 경사와 식 13.8의 REINFORCE는 샘플 수가 무한대로 가면 모두 참된 정책 경사 $\nabla_\theta J(\theta)$ 에 동일하게 수렴합니다.</p>
+
+<p>즉 두 식 모두 ‘불편 추정량(Unbiased Estimator)’입니다. </p>
+
+<p>그러나 샘플이 유한한 실제 학습 환경에서 REINFORCE의 분산이 압도적으로 작기 때문에, 훨씬 적은 에피소드로도 빠르고 안정적인 최적 정책 수렴이 가능해집니다.</p>
+
+<p><img src="img/ch13_2_01_bias_variance_tradeoff_scale.png" alt="그림 13-2-13: 편향-분산 트레이드오프 저울: 동일한 불편 추정량이면서 분산이 압도적으로 작은 REINFORCE" /></p>
+
+<p><em>그림 13-2-13: 편향-분산 트레이드오프 저울: 동일한 불편 추정량이면서 분산이 압도적으로 작은 REINFORCE</em></p>
 
 <hr />
 
 <h2 id="1322-reinforce-알고리즘-구현">13.2.2 REINFORCE 알고리즘 구현</h2>
 
-<p>REINFORCE의 파이썬 구현은 13.1절의 <code class="language-plaintext highlighter-rouge">simple_pg.py</code>와 구조적으로 거의 동일합니다. 단 하나의 결정적인 차이는 에피소드가 끝난 후 호출되는 <code class="language-plaintext highlighter-rouge">Agent</code> 클래스의 <code class="language-plaintext highlighter-rouge">update()</code> 메서드에서 수익 $G_t$ 를 계산하는 방식입니다.</p>
+<p>REINFORCE의 파이썬 구현은 13.1절의 <code class="language-plaintext highlighter-rouge">simple_pg.py</code>와 구조적으로 거의 동일합니다.</p>
+
+<p>단 하나의 결정적인 차이는 에피소드가 끝난 후 호출되는 <code class="language-plaintext highlighter-rouge">Agent</code> 클래스의 <code class="language-plaintext highlighter-rouge">update()</code> 메서드에서 수익 $G_t$ 를 계산하는 방식입니다.</p>
+
+<p><img src="img/ch13_2_02_python_code_upgrade_prep.png" alt="그림 13-2-14: Agent 클래스의 update() 메서드 내 반환값 계산 로직 업그레이드 준비" /></p>
+
+<p><em>그림 13-2-14: Agent 클래스의 update() 메서드 내 반환값 계산 로직 업그레이드 준비</em></p>
+
+<hr />
 
 <h3 id="에피소드-역방향-순회backward-traversal-기법">에피소드 역방향 순회(Backward Traversal) 기법</h3>
 
 <p>시점 $t=0$ 부터 $T$ 까지 정방향으로 매 시점마다 $G_t = \sum_{k=t}^T \gamma^{k-t} R_k$ 를 일일이 계산하면 $\mathcal{O}(T^2)$ 의 시간 복잡도가 소요됩니다.</p>
+
+<p><img src="img/ch13_2_02_forward_quadratic_slowness.png" alt="그림 13-2-15: 매 시점 정방향 계산 시 발생하는 O(T^2) 시간 복잡도의 비효율" /></p>
+
+<p><em>그림 13-2-15: 매 시점 정방향 계산 시 발생하는 O(T^2) 시간 복잡도의 비효율</em></p>
+
+<hr />
 
 <p>하지만 에피소드의 마지막 시점 $T$ 부터 시작점 0까지 <strong>역방향(reversed)</strong> 으로 거꾸로 거슬러 올라가면 다음의 벨만 점화 관계식을 활용하여 단 $\mathcal{O}(T)$ 만에 모든 시점의 $G_t$ 를 완벽하게 계산할 수 있습니다:</p>
 
@@ -704,7 +890,17 @@ G_T &amp;= R_T \\
 G_t &amp;= R_t + \gamma G_{t+1}
 \end{aligned}\]
 
-<div align="right"><b>ch09/reinforce.py</b></div>
+<p><img src="img/ch13_2_02_backward_bellman_recurrence_fast.png" alt="그림 13-2-16: 벨만 점화식 G_t = R_t + γ G_{t+1} 을 활용한 역방향 O(T) 초고속 누적" /></p>
+
+<p><em>그림 13-2-16: 벨만 점화식 G_t = R_t + γ G_{t+1} 을 활용한 역방향 O(T) 초고속 누적</em></p>
+
+<hr />
+
+<p>코드를 살펴 봅니다.</p>
+
+<p><strong>ch09/reinforce.py</strong></p>
+
+<p>정책 네트워크</p>
 
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
 <span class="kn">import</span> <span class="n">gym</span>
@@ -723,16 +919,25 @@ G_t &amp;= R_t + \gamma G_{t+1}
         <span class="n">x</span> <span class="o">=</span> <span class="n">F</span><span class="p">.</span><span class="nf">relu</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">l1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">F</span><span class="p">.</span><span class="nf">softmax</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">l2</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">x</span>
+</code></pre></div></div>
 
-<span class="k">class</span> <span class="nc">Agent</span><span class="p">:</span>
+<hr />
+
+<p>에이젼트 클래스</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Agent</span><span class="p">:</span>
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
         <span class="n">self</span><span class="p">.</span><span class="n">gamma</span> <span class="o">=</span> <span class="mf">0.98</span>
         <span class="n">self</span><span class="p">.</span><span class="n">lr</span> <span class="o">=</span> <span class="mf">0.0002</span>
         <span class="n">self</span><span class="p">.</span><span class="n">pi</span> <span class="o">=</span> <span class="nc">PolicyNet</span><span class="p">()</span>
         <span class="n">self</span><span class="p">.</span><span class="n">optimizer</span> <span class="o">=</span> <span class="n">optimizers</span><span class="p">.</span><span class="nc">Adam</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">lr</span><span class="p">).</span><span class="nf">setup</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">pi</span><span class="p">)</span>
         <span class="n">self</span><span class="p">.</span><span class="n">memory</span> <span class="o">=</span> <span class="p">[]</span>
+</code></pre></div></div>
 
-    <span class="k">def</span> <span class="nf">get_action</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+<hr />
+<p>행동 파트</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="k">def</span> <span class="nf">get_action</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
         <span class="n">state</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="n">np</span><span class="p">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span>
         <span class="n">probs</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">pi</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
         <span class="n">probs</span> <span class="o">=</span> <span class="n">probs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -742,8 +947,12 @@ G_t &amp;= R_t + \gamma G_{t+1}
     <span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">prob</span><span class="p">):</span>
         <span class="n">data</span> <span class="o">=</span> <span class="p">(</span><span class="n">reward</span><span class="p">,</span> <span class="n">prob</span><span class="p">)</span>
         <span class="n">self</span><span class="p">.</span><span class="n">memory</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</code></pre></div></div>
 
-    <span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+<hr />
+<p>갱신 파트</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
         <span class="n">self</span><span class="p">.</span><span class="n">pi</span><span class="p">.</span><span class="nf">cleargrads</span><span class="p">()</span>
 
         <span class="n">G</span><span class="p">,</span> <span class="n">loss</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
@@ -757,32 +966,61 @@ G_t &amp;= R_t + \gamma G_{t+1}
 </span>        <span class="n">self</span><span class="p">.</span><span class="n">memory</span> <span class="o">=</span> <span class="p">[]</span>                             <span class="c1"># 다음 에피소드를 위해 메모리 초기화
 </span></code></pre></div></div>
 
+<hr />
+
 <h3 id="코드-핵심-라인-분석">코드 핵심 라인 분석</h3>
 
-<ol>
-  <li><strong><code class="language-plaintext highlighter-rouge">for reward, prob in reversed(self.memory):</code></strong>:
-    <ul>
-      <li><code class="language-plaintext highlighter-rouge">self.memory</code>에는 각 타임스텝마다 받은 보상(<code class="language-plaintext highlighter-rouge">reward</code>)과 그 당시 행동을 선택했던 DeZero 변수 형태의 확률(<code class="language-plaintext highlighter-rouge">prob</code>)이 순서대로 저장되어 있습니다.</li>
-      <li><code class="language-plaintext highlighter-rouge">reversed()</code>를 통해 마지막 스텝부터 역순으로 탐색합니다.</li>
-    </ul>
-  </li>
-  <li><strong><code class="language-plaintext highlighter-rouge">G = reward + self.gamma * G</code></strong>:
-    <ul>
-      <li>점화식 $G_t = R_t + \gamma G_{t+1}$ 을 단 한 줄의 코드로 구현했습니다. 이전 스텝의 수익에 할인율 <code class="language-plaintext highlighter-rouge">self.gamma</code>를 곱하고 현재 스텝의 보상을 더해 즉시 $G_t$ 를 완성합니다.</li>
-    </ul>
-  </li>
-  <li><strong><code class="language-plaintext highlighter-rouge">loss += -F.log(prob) * G</code></strong>:
-    <ul>
-      <li>DeZero의 함수 <code class="language-plaintext highlighter-rouge">F.log(prob)</code>를 통해 $\log \pi_\theta(A_t \mid S_t)$ 를 계산하고 여기에 미래 수익 <code class="language-plaintext highlighter-rouge">G</code>를 곱한 후 부호를 뒤집어 손실 함수에 더합니다.</li>
-      <li>이 대리 손실(Surrogate Loss)을 최소화(경사 하강)하는 것은 목적 함수 $J(\theta)$ 를 최대화(경사 상승)하는 것과 완벽히 동치입니다.</li>
-    </ul>
-  </li>
-  <li><strong><code class="language-plaintext highlighter-rouge">loss.backward()</code> 및 <code class="language-plaintext highlighter-rouge">self.optimizer.update()</code></strong>:
-    <ul>
-      <li>DeZero 계산 그래프를 따라 누적된 모든 시점의 그래디언트를 한 번에 역전파하고, 정책 신경망 파라미터 $\theta$ 를 한 번에 갱신합니다.</li>
-    </ul>
-  </li>
-</ol>
+<p>코드를 한 줄씩 나누어 내용과 의미를 상세히 살펴보겠습니다.</p>
+
+<h4 id="1-에피소드-역방향-순회-for-reward-prob-in-reversedselfmemory">1) 에피소드 역방향 순회: <code class="language-plaintext highlighter-rouge">for reward, prob in reversed(self.memory):</code></h4>
+
+<ul>
+  <li><strong>코드 내용</strong>: <code class="language-plaintext highlighter-rouge">self.memory</code>에는 에피소드 동안 각 타임스텝에서 받은 보상(<code class="language-plaintext highlighter-rouge">reward</code>)과 그 행동을 선택했던 DeZero 변수 형태의 확률(<code class="language-plaintext highlighter-rouge">prob</code>)이 순서대로 저장되어 있습니다.</li>
+  <li><strong>강화학습 의미</strong>: <code class="language-plaintext highlighter-rouge">reversed()</code>로 마지막 시점부터 거꾸로 순회해야 이후의 미래 보상을 한 번의 루프($\mathcal{O}(T)$)만으로 효율적으로 누적할 수 있습니다.</li>
+</ul>
+
+<p><img src="img/ch13_2_02_reversed_memory_backward_loop.png" alt="그림 13-2-17: 파이썬 reversed(self.memory)를 통한 에피소드 역방향 순회 실행 과정" /></p>
+
+<p><em>그림 13-2-17: 파이썬 reversed(self.memory)를 통한 에피소드 역방향 순회 실행 과정</em></p>
+
+<hr />
+
+<h4 id="2-한-줄-점화식으로-미래-수익-계산-g--reward--selfgamma--g">2) 한 줄 점화식으로 미래 수익 계산: <code class="language-plaintext highlighter-rouge">G = reward + self.gamma * G</code></h4>
+
+<ul>
+  <li><strong>코드 내용</strong>: 직전(시간상 바로 다음) 스텝의 수익 <code class="language-plaintext highlighter-rouge">G</code>에 할인율 <code class="language-plaintext highlighter-rouge">self.gamma</code>를 곱하고, 현재 스텝의 보상 <code class="language-plaintext highlighter-rouge">reward</code>를 더해 <code class="language-plaintext highlighter-rouge">G</code>를 덮어씁니다.</li>
+  <li><strong>강화학습 의미</strong>: 벨만 점화식 $G_t = R_t + \gamma G_{t+1}$ 을 단 한 줄로 구현한 것으로, 과거 보상은 배제하고 오직 현재 시점 이후의 미래 누적 할인 수익 $G_t$ 만을 정확히 계산합니다.</li>
+</ul>
+
+<p><img src="img/ch13_2_02_one_line_recurrence_magic.png" alt="그림 13-2-18: 단 한 줄의 코드로 우아하게 구현된 점화식 G = reward + self.gamma * G" /></p>
+
+<p><em>그림 13-2-18: 단 한 줄의 코드로 우아하게 구현된 점화식 G = reward + self.gamma * G</em></p>
+
+<hr />
+
+<h4 id="3-대리-손실-함수-누적-loss---flogprob--g">3) 대리 손실 함수 누적: <code class="language-plaintext highlighter-rouge">loss += -F.log(prob) * G</code></h4>
+
+<ul>
+  <li><strong>코드 내용</strong>: DeZero 함수 <code class="language-plaintext highlighter-rouge">F.log(prob)</code>로 $\log \pi_\theta(A_t \mid S_t)$ 를 구하고, 방금 계산한 미래 수익 <code class="language-plaintext highlighter-rouge">G</code>를 곱한 뒤 마이너스(<code class="language-plaintext highlighter-rouge">-</code>) 부호를 붙여 <code class="language-plaintext highlighter-rouge">loss</code>에 더합니다.</li>
+  <li><strong>강화학습 의미</strong>: 이 대리 손실(Surrogate Loss)을 경사 하강법으로 최소화하는 것은 REINFORCE 목적 함수 $J(\theta)$ 를 경사 상승법으로 최대화하는 것과 완벽히 같습니다.</li>
+</ul>
+
+<p><img src="img/ch13_2_02_surrogate_loss_accumulator.png" alt="그림 13-2-19: 미래 수익 G를 가중치로 곱하여 누적하는 대리 손실(Surrogate Loss) 메커니즘" /></p>
+
+<p><em>그림 13-2-19: 미래 수익 G를 가중치로 곱하여 누적하는 대리 손실(Surrogate Loss) 메커니즘</em></p>
+
+<hr />
+
+<h4 id="4-일괄-역전파와-정책-가중치-갱신-lossbackward--selfoptimizerupdate">4) 일괄 역전파와 정책 가중치 갱신: <code class="language-plaintext highlighter-rouge">loss.backward()</code> &amp; <code class="language-plaintext highlighter-rouge">self.optimizer.update()</code></h4>
+
+<ul>
+  <li><strong>코드 내용</strong>: 에피소드 전체 시점이 합산된 <code class="language-plaintext highlighter-rouge">loss</code>에 <code class="language-plaintext highlighter-rouge">backward()</code>를 실행하고, Adam 옵티마이저의 <code class="language-plaintext highlighter-rouge">update()</code>를 호출한 뒤 메모리를 초기화합니다.</li>
+  <li><strong>강화학습 의미</strong>: DeZero 계산 그래프를 따라 모든 시점의 정책 경사($\nabla_\theta J(\theta)$)가 한 번에 역전파되어, 정책 신경망 파라미터 $\theta$ 가 높은 미래 수익을 낸 행동 쪽으로 일괄 갱신됩니다.</li>
+</ul>
+
+<p><img src="img/ch13_2_02_batch_backprop_weight_update.png" alt="그림 13-2-20: 에피소드 단위 그래디언트 일괄 역전파(loss.backward()) 및 신경망 가중치 갱신" /></p>
+
+<p><em>그림 13-2-20: 에피소드 단위 그래디언트 일괄 역전파(loss.backward()) 및 신경망 가중치 갱신</em></p>
 
 <hr />
 
@@ -790,25 +1028,51 @@ G_t &amp;= R_t + \gamma G_{t+1}
 
 <p>REINFORCE 알고리즘을 CartPole 환경에서 1,000 에피소드 동안 학습시킨 결과입니다.</p>
 
-<p><strong>그림 13-4</strong> 에피소드별 보상 합계 추이(왼쪽은 1회 실행 시, 오른쪽은 100회 실행 평균)
+<p><strong>그림 13-4</strong> 에피소드별 보상 합계 추이(왼쪽은 1회 실행 시, 오른쪽은 100회 실행 평균)<br />
 <img src="./img/fig_10_4.jpg" alt="그림 13-4" /></p>
+
+<hr />
 
 <h3 id="실험-결과-분석">실험 결과 분석</h3>
 
-<ol>
-  <li><strong>학습 속도와 수렴성의 비약적 향상:</strong>
-    <ul>
-      <li>13.1절의 단순 정책 경사법이 1,000 에피소드가 지나도록 목표치 200점에 불안정하게 도달했던 반면, REINFORCE는 약 300~400 에피소드 부근에서 이미 목표 상한치인 <strong>200점(최장 시간 균형 유지)</strong>에 견고하게 도달합니다.</li>
-    </ul>
-  </li>
-  <li><strong>분산 감소의 시각적 증명:</strong>
-    <ul>
-      <li>100회 실행 평균 곡선(오른쪽 그래프)을 보면, 과거 보상 노이즈가 제거됨에 따라 학습 곡선이 훨씬 매끄럽고 안정적인 우상향 궤적을 그리는 것을 확인할 수 있습니다.</li>
-    </ul>
-  </li>
-</ol>
+<h4 id="학습-속도와-수렴성의-비약적-향상">학습 속도와 수렴성의 비약적 향상:</h4>
+<ul>
+  <li>13.1절의 단순 정책 경사법이 1,000 에피소드가 지나도록 목표치 200점에 불안정하게 도달했던 반면, REINFORCE는 약 300~400 에피소드 부근에서 이미 목표 상한치인 <strong>200점(최장 시간 균형 유지)</strong>에 견고하게 도달합니다.</li>
+</ul>
 
-<p>하지만 REINFORCE도 여전히 몬테카를로 방식 특유의 한계(에피소드가 끝날 때까지 기다려야 하는 지연 갱신, 긴 에피소드에서의 누적 분산)를 가지고 있습니다. 다음 절에서는 이 분산을 한 번 더 극적으로 깎아내는 <strong>베이스라인(Baseline)</strong> 기법을 도입해 보겠습니다!</p>
+<p><img src="img/ch13_2_03_cartpole_200_rapid_convergence.png" alt="그림 13-2-21: CartPole 환경에서 350 에피소드 만에 최고 상한 점수 200점에 도달하는 빠른 수렴성" /></p>
+
+<p><em>그림 13-2-21: CartPole 환경에서 350 에피소드 만에 최고 상한 점수 200점에 도달하는 빠른 수렴성</em></p>
+
+<hr />
+
+<h4 id="분산-감소의-시각적-증명">분산 감소의 시각적 증명:</h4>
+
+<ul>
+  <li>100회 실행 평균 곡선(오른쪽 그래프)을 보면, 과거 보상 노이즈가 제거됨에 따라 학습 곡선이 훨씬 매끄럽고 안정적인 우상향 궤적을 그리는 것을 확인할 수 있습니다.</li>
+</ul>
+
+<p><img src="img/ch13_2_03_smooth_learning_curve_variance_drop.png" alt="그림 13-2-22: 과거 보상 노이즈 제거로 인한 안정적이고 매끄러운 100회 평균 학습 곡선 비교" /></p>
+
+<p><em>그림 13-2-22: 과거 보상 노이즈 제거로 인한 안정적이고 매끄러운 100회 평균 학습 곡선 비교</em></p>
+
+<hr />
+
+<h3 id="한계점">한계점</h3>
+
+<p>하지만 REINFORCE도 여전히 몬테카를로 방식 특유의 한계(에피소드가 끝날 때까지 기다려야 하는 지연 갱신, 긴 에피소드에서의 누적 분산)를 가지고 있습니다.</p>
+
+<p><img src="img/ch13_2_03_reinforce_mc_two_limits.png" alt="그림 13-2-22-A: REINFORCE의 두 가지 몬테카를로 한계인 지연 갱신(Delayed Update)과 긴 에피소드 누적 분산(High Variance)" /></p>
+
+<p><em>그림 13-2-22-A: 에피소드 종료를 모래시계 앞에서 기다리는 지연 갱신(<code class="language-plaintext highlighter-rouge">Delayed Update</code>, 틴맨)과 길게 쌓여 위태롭게 흔들리는 누적 분산(<code class="language-plaintext highlighter-rouge">High Variance</code>, 도로시)이라는 REINFORCE의 두 가지 한계를 기록하는 지니 조교</em></p>
+
+<hr />
+<h4 id="다음-절에서는">다음 절에서는</h4>
+<p>이 분산을 한 번 더 극적으로 깎아내는 <strong>베이스라인(Baseline)</strong> 기법을 도입해 보겠습니다!</p>
+
+<p><img src="img/ch13_2_03_next_step_baseline_springboard.png" alt="그림 13-2-23: 분산을 한 단계 더 극적으로 줄이기 위한 다음 단계: 13.3절 베이스라인(Baseline) 도약" /></p>
+
+<p><em>그림 13-2-23: 분산을 한 단계 더 극적으로 줄이기 위한 다음 단계: 13.3절 베이스라인(Baseline) 도약</em></p>
 
 
             <!-- 구글 애드센스 출력 -->

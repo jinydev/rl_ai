@@ -1873,7 +1873,7 @@
         <div class="bd-content ps-lg-4">
             <h1 id="151-정책-기반-에이전트와-패러다임-전환">15.1 정책 기반 에이전트와 패러다임 전환</h1>
 
-<p><strong>그림 15-1</strong> 무수한 상자들로 가득 찬 이산적 Q값 선반과 매끄러운 가우시안 확률 곡선 다이얼을 비교하며 감탄하는 도로시와 지니
+<p><strong>그림 15-1</strong> 무수한 상자들로 가득 찬 이산적 $Q$ 값 선반과 매끄러운 가우시안 확률 곡선 다이얼을 비교하며 감탄하는 도로시와 지니
 <img src="./15_1_정책_기반_에이전트와_패러다임_전환.png" alt="정책 기반 에이전트와 패러다임 전환" /></p>
 
 <hr />
@@ -1890,18 +1890,9 @@
 <p>강화학습 에이전트는 마르코프 결정 과정(MDP)이라는 환경과 상호작용하며 장기 누적 보상을 최대화하는 의사결정을 내립니다. 에이전트가 내부적으로 환경의 어떤 요소를 모델링하느냐에 따라 크게 3가지 축으로 분류할 수 있습니다:</p>
 
 <ol>
-  <li><strong>정책(Policy, $\pi$)</strong>: 상태 $s$에서 어떤 행동 $a$를 취할 것인가를 결정하는 규칙 혹은 확률 분포.</li>
+  <li><strong>정책(Policy, $\pi$)</strong>: 상태 $s$ 에서 어떤 행동 $a$ 를 취할 것인가를 결정하는 규칙 혹은 확률 분포.</li>
   <li><strong>가치 함수(Value Function, $V$ 또는 $Q$)</strong>: 특정 상태나 상태-행동 쌍의 장기적인 기대 누적 보상 평가치.</li>
-  <li>
-    <table>
-      <tbody>
-        <tr>
-          <td><strong>모델(Model)</strong>: 환경의 전이 확률 $P(s’</td>
-          <td>s, a)$ 및 보상 함수 $R(s, a)$에 대한 내적 시뮬레이터.</td>
-        </tr>
-      </tbody>
-    </table>
-  </li>
+  <li><strong>모델(Model)</strong>: 환경의 전이 확률 $P(s’ \mid s, a)$ 및 보상 함수 $R(s, a)$ 에 대한 내적 시뮬레이터.</li>
 </ol>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>                  ┌───────────────────────────────┐
@@ -1920,18 +1911,18 @@
 <h3 id="2-가치-기반에서-정책-기반으로의-패러다임-전환">2. 가치 기반에서 정책 기반으로의 패러다임 전환</h3>
 
 <h4 id="1-가치-기반value-based-에이전트의-의사결정-경로">1) 가치 기반(Value-based) 에이전트의 의사결정 경로</h4>
-<p>가치 기반 방법은 상태-행동 가치 함수 $Q(s, a)$를 정확히 학습하는 데 집중합니다. 정책은 가치 함수가 완성된 뒤에 탐욕적($\epsilon$-greedy) 방식으로 ‘간접 도출’됩니다:</p>
+<p>가치 기반 방법은 상태-행동 가치 함수 $Q(s, a)$ 를 정확히 학습하는 데 집중합니다. 정책은 가치 함수가 완성된 뒤에 탐욕적($\epsilon$-greedy) 방식으로 ‘간접 도출’됩니다:</p>
 
 \[\text{상태 } s \xrightarrow{\quad} \left[ \text{가치 신경망 } Q_\theta(s, a) \right] \xrightarrow{\quad} Q \text{값 산출} \xrightarrow{\quad} \left[ \arg\max_a / \epsilon\text{-greedy} \right] \xrightarrow{\quad} \text{행동 } a\]
 
 <p>이 방식은 가치 함수가 조금만 바뀌어도 최선의 행동이 급격하게 요동칠 수 있는 <strong>암묵적 정책(Implicit Policy)</strong> 구조를 가집니다.</p>
 
 <h4 id="2-정책-기반policy-based-에이전트의-의사결정-경로">2) 정책 기반(Policy-based) 에이전트의 의사결정 경로</h4>
-<p>정책 기반 방법은 가치 함수를 일절 경유하지 않고, 상태 $s$를 입력받아 각 행동 $a$의 선택 확률 $\pi_\theta(a|s)$를 직접 출력하는 파라미터 $\theta$를 최적화합니다:</p>
+<p>정책 기반 방법은 가치 함수를 일절 경유하지 않고, 상태 $s$ 를 입력받아 각 행동 $a$ 의 선택 확률 $\pi_\theta(a \mid s)$ 를 직접 출력하는 파라미터 $\theta$ 를 최적화합니다:</p>
 
 \[\text{상태 } s \xrightarrow{\quad} \left[ \text{정책 신경망 } \pi_\theta(a \mid s) \right] \xrightarrow{\quad} \text{행동 확률 분포 } \pi_\theta \xrightarrow{\quad} \text{샘플링 } a \sim \pi_\theta(\cdot \mid s)\]
 
-<p>이를 <strong>명시적 정책(Explicit Policy)</strong>이라 부르며, 신경망의 가중치 $\theta$를 조금씩 변경함에 따라 행동 확률도 연속적이고 매끄럽게 변화합니다.</p>
+<p>이를 <strong>명시적 정책(Explicit Policy)</strong>이라 부르며, 신경망의 가중치 $\theta$ 를 조금씩 변경함에 따라 행동 확률도 연속적이고 매끄럽게 변화합니다.</p>
 
 <hr />
 
@@ -1983,14 +1974,14 @@
 
 <h3 id="4-정책-함수의-매개변수화-방식">4. 정책 함수의 매개변수화 방식</h3>
 
-<p>정책 신경망 $\pi_\theta$는 행동 공간의 형태에 따라 출력층의 구조와 활성화 함수를 다르게 구성합니다.</p>
+<p>정책 신경망 $\pi_\theta$ 는 행동 공간의 형태에 따라 출력층의 구조와 활성화 함수를 다르게 구성합니다.</p>
 
 <h4 id="1-이산-행동-공간-softmax-policy">1) 이산 행동 공간 (Softmax Policy)</h4>
 <p>카트폴(좌/우 2가지)이나 바둑/체스처럼 선택지가 유한한 이산 행동 공간에서는 신경망이 각 행동에 대한 선호도 로짓(Logit, $z_a$)을 출력하고, <strong>소프트맥스(Softmax)</strong> 함수를 거쳐 합이 1인 확률 분포를 만듭니다:</p>
 
 \[\pi_\theta(a \mid s) = \frac{e^{z_\theta(s, a)}}{\sum_{b \in \mathcal{A}} e^{z_\theta(s, b)}}\]
 
-<p>이때 에이전트는 도출된 확률 분포 $\pi_\theta$에 따라 확률적으로 행동을 샘플링하므로, 별도의 $\epsilon$-탐욕 기법을 인위적으로 섞지 않아도 <strong>탐색(Exploration)과 활용(Exploitation)이 하나의 프레임워크로 자연스럽게 통합</strong>됩니다.</p>
+<p>이때 에이전트는 도출된 확률 분포 $\pi_\theta$ 에 따라 확률적으로 행동을 샘플링하므로, 별도의 $\epsilon$-탐욕 기법을 인위적으로 섞지 않아도 <strong>탐색(Exploration)과 활용(Exploitation)이 하나의 프레임워크로 자연스럽게 통합</strong>됩니다.</p>
 
 <h4 id="2-연속-행동-공간-gaussian-policy">2) 연속 행동 공간 (Gaussian Policy)</h4>
 <p>로봇 팔 제어, 드론 비행, 자율주행 차량의 스티어링 휠 각도처럼 행동이 실수(Continuous Real Value)인 경우, 신경망은 단일 확률 대신 <strong>가우시안 정규분포의 평균($\mu(s)$)과 표준편차($\sigma(s)$)</strong>를 출력합니다:</p>
@@ -2008,12 +1999,12 @@
 <ol>
   <li><strong>불완전 정보 환경 (POMDP)</strong>:
     <ul>
-      <li>센서의 가림 현상이나 관측 노이즈로 인해 서로 다른 실제 상태 $s_1$과 $s_2$가 동일한 관찰값 $o$로 에이전트에게 전달될 때, 결정론적 에이전트는 무한 루프에 갇혀 영원히 탈출하지 못할 수 있습니다. 이때 확률적 정책은 무작위 탐색을 통해 루프를 깨고 탈출구를 찾아냅니다.</li>
+      <li>센서의 가림 현상이나 관측 노이즈로 인해 서로 다른 실제 상태 $s_1$ 과 $s_2$ 가 동일한 관찰값 $o$ 로 에이전트에게 전달될 때, 결정론적 에이전트는 무한 루프에 갇혀 영원히 탈출하지 못할 수 있습니다. 이때 확률적 정책은 무작위 탐색을 통해 루프를 깨고 탈출구를 찾아냅니다.</li>
     </ul>
   </li>
   <li><strong>적대적 환경 및 게임 (가위바위보, 포커)</strong>:
     <ul>
-      <li>가위바위보 게임에서 에이전트가 “나는 가위만 낸다”는 결정론적 정책을 취하면 상대방에게 즉시 파훼당합니다. 최적 내시 균형(Nash Equilibrium)은 세 행동을 각각 $\frac{1}{3}$의 확률로 균등하게 취하는 <strong>혼합 전략(Mixed Strategy)</strong>뿐입니다.</li>
+      <li>가위바위보 게임에서 에이전트가 “나는 가위만 낸다”는 결정론적 정책을 취하면 상대방에게 즉시 파훼당합니다. 최적 내시 균형(Nash Equilibrium)은 세 행동을 각각 $\frac{1}{3}$ 의 확률로 균등하게 취하는 <strong>혼합 전략(Mixed Strategy)</strong>뿐입니다.</li>
       <li>정책 기반 에이전트는 환경에 따라 필요한 최적의 확률 비율을 스스로 학습해 낼 수 있습니다.</li>
     </ul>
   </li>

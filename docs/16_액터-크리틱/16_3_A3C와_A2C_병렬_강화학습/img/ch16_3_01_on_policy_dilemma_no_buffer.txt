@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp line art, warm vibrant flat cel shading, masterpiece. Dorothy, an adorable 9-year-old anime girl in her blue denim overalls and red sneakers, looks perplexed beside an open wooden treasure chest labeled 'Replay Buffer'. Floating above the chest is a red warning sign 'Off-Policy Prohibited!' with a crossed-out memory tape. Jiny the lab assistant cat with scholar glasses sits beside her holding a textbook, thoughtfully scratching his chin, while Toto the solid cream-white puppy with his sky-blue bandana tilts his head comically, illustrating the dilemma of On-Policy RL without a replay buffer. Pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, snu, snu badge, snu logo, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Dorothy 4.5 heads, Jiny cat with glasses, Toto cream-white puppy, replay buffer treasure chest, Ghibli cel shading, 1:1 square white background

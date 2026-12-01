@@ -1,0 +1,13 @@
+[TAG LAYER]
+studio ghibli style, clean anime line art, 2D cel shading, masterpiece, best quality, pure solid white background, isolated cutout, soft contact shadow
+
+[PROMPT]
+Studio Ghibli 2D anime style, clean crisp dark espresso line art (#26211E), warm flat cel shading, storybook educational illustration, masterpiece. Policy updating in action: a successful action marker 'a' has a golden star (+Advantage). Dorothy and cat Jiny cheer as an invisible gentle golden tether pulls the mean marker 'mu' toward the successful action 'a', shifting the Gaussian distribution favorably. Pure solid clean white background (#FFFFFF), isolated character and prop cutout, subtle soft contact shadow at feet, centered, 1:1 square ratio, zero slide frames, no Japanese text.
+
+[NEGATIVE PROMPT]
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, dark background, blurry, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, extra fingers, garbled text, kanji, hiragana, katakana, japanese text
+
+[LORA INFO]
+Model: Dorothy Universe Master v1.0
+Aspect Ratio: 1:1 (1024x1024)
+Target: ch16_4_07_pulling_mean_towards_good_action

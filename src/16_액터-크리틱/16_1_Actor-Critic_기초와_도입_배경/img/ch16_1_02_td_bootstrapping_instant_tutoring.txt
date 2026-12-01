@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art, warm vibrant flat cel shading, storybook educational illustration, masterpiece. Heartwarming real-time tutoring scene. Dorothy, an adorable 9-year-old anime girl in her blue denim overalls with 'STEM HERO' patch and red sneakers, smiles brightly as she solves a glowing math puzzle cube on a small wooden table. Standing beside the cube is Jiny the lab assistant cat, an adorable slightly chubby black-and-white bicolor tuxedo cat with intelligent olive-green eyes, tiny round scholar glasses perched on his nose, and a red collar with a tiny gold bell. Jiny holds a miniature golden magnifying glass and points his white paw encouragingly at the puzzle, conjuring a soft glowing green speech bubble showing a sparkling '+10' instant score badge, illustrating 1-step TD bootstrapping real-time guidance. Pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle soft contact shadow, 1:1 square ratio, no slide UI, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, snu, snu badge, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Dorothy 4.5 heads tall, Jiny tuxedo cat with glasses and bell collar, Ghibli cel shading, 1:1 square white background

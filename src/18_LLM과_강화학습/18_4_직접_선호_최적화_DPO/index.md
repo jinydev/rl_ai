@@ -1,12 +1,12 @@
 ---
 layout: docs
-title: "17.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길"
+title: "18.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길"
 ---
 
-# 17.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길
+# 18.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸 수학적 지름길
 
-![17.4 직접 선호 최적화 DPO](./18_4_직접_선호_최적화_DPO.png)
-**그림 17-4** 복잡한 보상 모델과 PPO 크리틱 장치를 완전히 건너뛰고, 우아한 닫힌 해 수식 하나로 선호도 쌍에서 정책으로 직행하는 지름길 다리를 건너는 도로시와 지니
+![18.4 직접 선호 최적화 DPO](./18_4_직접_선호_최적화_DPO.png)
+**그림 18-4** 복잡한 보상 모델과 PPO 크리틱 장치를 완전히 건너뛰고, 우아한 닫힌 해 수식 하나로 선호도 쌍에서 정책으로 직행하는 지름길 다리를 건너는 도로시와 지니
 
 ---
 
@@ -18,7 +18,7 @@ title: "17.4 직접 선호 최적화 (DPO): 보상 모델과 Critic을 걷어낸
 
 ---
 
-## 17.4.1 DPO의 이론적 도출: 최적 보상 함수의 역치환
+## 18.4.1 DPO의 이론적 도출: 최적 보상 함수의 역치환
 
 스탠퍼드 연구팀(Rafailov et al., NeurIPS 2023)은 KL 제약이 걸린 RLHF의 목적 함수를 깊이 파고들었습니다:
 
@@ -26,28 +26,28 @@ $$
 \max_\pi \mathbb{E}_{x \sim \mathcal{D}, y \sim \pi} \left[ r(x, y) \right] - \beta D_{\text{KL}}\left( \pi(y \mid x) \parallel \pi_{\text{ref}}(y \mid x) \right)
 $$
 
-놀랍게도 이 볼록 최적화 문제의 **최적 정책 $\pi^*(y \mid x)$는 해석적인 닫힌 형태(Closed-form Solution)**로 정확히 구해집니다:
+놀랍게도 이 볼록 최적화 문제의 **최적 정책 $\pi^*(y \mid x)$ 는 해석적인 닫힌 형태(Closed-form Solution)**로 정확히 구해집니다:
 
 $$
 \pi^*(y \mid x) = \frac{1}{Z(x)} \pi_{\text{ref}}(y \mid x) \exp\left( \frac{1}{\beta} r(x, y) \right)
 $$
 
-[식 17.5] 최적 정책의 깁스-볼츠만 분포 표현식 (단, $Z(x) = \sum_y \pi_{\text{ref}}(y \mid x) \exp\left(\frac{1}{\beta} r(x, y)\right)$)
+[식 18.5] 최적 정책의 깁스-볼츠만 분포 표현식 (단, $Z(x) = \sum_y \pi_{\text{ref}}(y \mid x) \exp\left(\frac{1}{\beta} r(x, y)\right)$)
 
-이제 이 수식의 양변에 로그를 취하고 정리하면, **보상 함수 $r(x, y)$를 정책 확률 $\pi$와 참조 정책 $\pi_{\text{ref}}$의 비율로 역추출**할 수 있습니다!
+이제 이 수식의 양변에 로그를 취하고 정리하면, **보상 함수 $r(x, y)$ 를 정책 확률 $\pi$ 와 참조 정책 $\pi_{\text{ref}}$ 의 비율로 역추출**할 수 있습니다!
 
 $$
 r(x, y) = \beta \log \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta \log Z(x)
 $$
 
-[식 17.6] 정책으로 표현된 암묵적 보상 함수 (Implicit Reward)
+[식 18.6] 정책으로 표현된 암묵적 보상 함수 (Implicit Reward)
 
 ---
 
-## 17.4.2 DPO 손실 함수 (The DPO Objective)
+## 18.4.2 DPO 손실 함수 (The DPO Objective)
 
-이제 식 [17.6]의 암묵적 보상 표현을 17.2절에서 배웠던 브래들리-테리 선호 손실 함수에 그대로 대입합니다. 
-그러면 계산하기 까다로웠던 정규화 분모 상수 $\beta \log Z(x)$가 뺄셈에 의해 **마법처럼 소거(Cancel Out)**됩니다!
+이제 식 [18.6]의 암묵적 보상 표현을 18.2절에서 배웠던 브래들리-테리 선호 손실 함수에 그대로 대입합니다. 
+그러면 계산하기 까다로웠던 정규화 분모 상수 $\beta \log Z(x)$ 가 뺄셈에 의해 **마법처럼 소거(Cancel Out)**됩니다!
 
 $$
 r(x, y_w) - r(x, y_l) = \beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \log \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}
@@ -59,11 +59,11 @@ $$
 \mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}} \left[ \log \sigma \left( \beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \log \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)} \right) \right]
 $$
 
-[식 17.7] DPO의 핵심 손실 함수
+[식 18.7] DPO의 핵심 손실 함수
 
 ---
 
-## 17.4.3 PPO-RLHF vs DPO 비교 요약
+## 18.4.3 PPO-RLHF vs DPO 비교 요약
 
 | 비교 항목 | PPO-RLHF (오픈AI 방식) | DPO (스탠퍼드 직접 최적화) |
 | :--- | :--- | :--- |

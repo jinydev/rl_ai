@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece. A funny race track scene showing the speed disparity between workers. Worker B and Worker C (fast energetic mini Dorothys with wind streaks) zoom past the central blackboard, rapidly erasing and rewriting the version numbers from 'v1' to 'v5'. Meanwhile, slow Worker A is far behind, sweating and panting while carrying a heavy rock labeled 'v1 experience', unaware that the master weights have already leaped ahead. Pure solid clean white background (#FFFFFF), isolated presentation graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Fast worker clones speeding past blackboard v1 to v5, slow worker clone lagging behind with heavy rock, Ghibli cel shading, 1:1 square white background

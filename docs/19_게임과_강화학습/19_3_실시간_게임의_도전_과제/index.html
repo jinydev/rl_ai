@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>18.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간 | 밑바닥부터 시작하는 딥러닝 4</title>
+<title>19.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간 | 밑바닥부터 시작하는 딥러닝 4</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="18.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간" />
+<meta property="og:title" content="19.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간" />
 <meta name="author" content="Hojin" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="직접 구현하며 익히는 강화 학습 알고리즘 강의 노트" />
@@ -18,9 +18,9 @@
 <meta property="og:site_name" content="밑바닥부터 시작하는 딥러닝 4" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="18.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간" />
+<meta name="twitter:title" content="19.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Hojin"},"description":"직접 구현하며 익히는 강화 학습 알고리즘 강의 노트","headline":"18.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간","url":"https://rl.ai.jiny.dev/19_%EA%B2%8C%EC%9E%84%EA%B3%BC_%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5/19_3_%EC%8B%A4%EC%8B%9C%EA%B0%84_%EA%B2%8C%EC%9E%84%EC%9D%98_%EB%8F%84%EC%A0%84_%EA%B3%BC%EC%A0%9C/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Hojin"},"description":"직접 구현하며 익히는 강화 학습 알고리즘 강의 노트","headline":"19.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간","url":"https://rl.ai.jiny.dev/19_%EA%B2%8C%EC%9E%84%EA%B3%BC_%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5/19_3_%EC%8B%A4%EC%8B%9C%EA%B0%84_%EA%B2%8C%EC%9E%84%EC%9D%98_%EB%8F%84%EC%A0%84_%EA%B3%BC%EC%A0%9C/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -1863,7 +1863,7 @@
         
         
         
-        <li class="breadcrumb-item active" aria-current="page">18.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간</li>
+        <li class="breadcrumb-item active" aria-current="page">19.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간</li>
         
         
         
@@ -1871,10 +1871,10 @@
 </nav>
 
         <div class="bd-content ps-lg-4">
-            <h1 id="183-실시간-게임의-도전-과제-부분-관측pomdp과-초거대-조합-행동-공간">18.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간</h1>
+            <h1 id="193-실시간-게임의-도전-과제-부분-관측pomdp과-초거대-조합-행동-공간">19.3 실시간 게임의 도전 과제: 부분 관측(POMDP)과 초거대 조합 행동 공간</h1>
 
-<p><img src="./19_3_실시간_게임의_도전_과제.png" alt="18.3 실시간 게임의 도전 과제" />
-<strong>그림 18-3</strong> 전장의 안개(Fog of War)로 뒤덮인 전장 속에서 등불을 비추며 보이지 않는 적의 전략을 추론하고 실시간 결단을 내리는 도로시와 경계하는 토토</p>
+<p><img src="./19_3_실시간_게임의_도전_과제.png" alt="19.3 실시간 게임의 도전 과제" />
+<strong>그림 19-3</strong> 전장의 안개(Fog of War)로 뒤덮인 전장 속에서 등불을 비추며 보이지 않는 적의 전략을 추론하고 실시간 결단을 내리는 도로시와 경계하는 토토</p>
 
 <hr />
 
@@ -1882,12 +1882,12 @@
   <p><strong>도로시와 토토의 비유로 이해하기</strong>:
 바둑은 아무리 복잡해도 바둑판의 모든 돌이 내 눈앞에 훤히 다 보이고(완전 정보), 내가 둘 때는 상대방이 얌전히 기다려주는(턴제) 신사적인 게임이었습니다.
 하지만 스타크래프트나 도타 2 같은 실시간 게임(RTS/MOBA)은 정반대입니다!
-맵의 90%는 짙은 안개(전장의 안개)에 가려져 있어 적군이 기지에서 뭘 만드는지 보이지 않고(부분 관측, POMDP), 내가 생각하는 1초 동안에도 상대방은 수십 기의 군대를 몰고 쳐들어옵니다(실시간 제어). 게다가 “어떤 유닛을 골라, 어떤 스킬을, 맵의 어느 좌표에, 언제 쓸 것인가?”라는 선택지는 바둑과는 비교도 되지 않는 $10^{26}$가지 조합으로 폭발합니다!</p>
+맵의 90%는 짙은 안개(전장의 안개)에 가려져 있어 적군이 기지에서 뭘 만드는지 보이지 않고(부분 관측, POMDP), 내가 생각하는 1초 동안에도 상대방은 수십 기의 군대를 몰고 쳐들어옵니다(실시간 제어). 게다가 “어떤 유닛을 골라, 어떤 스킬을, 맵의 어느 좌표에, 언제 쓸 것인가?”라는 선택지는 바둑과는 비교도 되지 않는 $10^{26}$ 가지 조합으로 폭발합니다!</p>
 </blockquote>
 
 <hr />
 
-<h2 id="1831-바둑-vs-실시간-전략-게임rtsmoba-비교">18.3.1 바둑 vs 실시간 전략 게임(RTS/MOBA) 비교</h2>
+<h2 id="1931-바둑-vs-실시간-전략-게임rtsmoba-비교">19.3.1 바둑 vs 실시간 전략 게임(RTS/MOBA) 비교</h2>
 
 <table>
   <thead>
@@ -1910,8 +1910,8 @@
     </tr>
     <tr>
       <td style="text-align: left"><strong>행동 공간 크기</strong></td>
-      <td style="text-align: left">약 <strong>$361$가지</strong> (단일 착수점 선택)</td>
-      <td style="text-align: left"><strong>약 $10^{26}$가지 (조합적 다중 행동 폭발)</strong><br />(행동 유형 $\times$ 대상 유닛 $\times$ 화면 2D 좌표 $\times$ 딜레이)</td>
+      <td style="text-align: left">약 <strong>$361$ 가지</strong> (단일 착수점 선택)</td>
+      <td style="text-align: left"><strong>약 $10^{26}$ 가지 (조합적 다중 행동 폭발)</strong><br />(행동 유형 $\times$ 대상 유닛 $\times$ 화면 2D 좌표 $\times$ 딜레이)</td>
     </tr>
     <tr>
       <td style="text-align: left"><strong>시간 지평 (Horizons)</strong></td>
@@ -1928,9 +1928,9 @@
 
 <hr />
 
-<h2 id="1832-핵심-난제-1-부분-관측-마르코프-결정-과정-pomdp">18.3.2 핵심 난제 1: 부분 관측 마르코프 결정 과정 (POMDP)</h2>
+<h2 id="1932-핵심-난제-1-부분-관측-마르코프-결정-과정-pomdp">19.3.2 핵심 난제 1: 부분 관측 마르코프 결정 과정 (POMDP)</h2>
 
-<p>실시간 게임에서는 현재 눈앞에 보이는 화면 프레임 $O_t$만으로는 환경의 참 상태 $S_t$를 알 수 없습니다:</p>
+<p>실시간 게임에서는 현재 눈앞에 보이는 화면 프레임 $O_t$ 만으로는 환경의 참 상태 $S_t$ 를 알 수 없습니다:</p>
 
 \[S_t \ne O_t\]
 
@@ -1942,7 +1942,7 @@
 
 <hr />
 
-<h2 id="1833-핵심-난제-2-초거대-조합적-행동-공간-combinatorial-action-space">18.3.3 핵심 난제 2: 초거대 조합적 행동 공간 (Combinatorial Action Space)</h2>
+<h2 id="1933-핵심-난제-2-초거대-조합적-행동-공간-combinatorial-action-space">19.3.3 핵심 난제 2: 초거대 조합적 행동 공간 (Combinatorial Action Space)</h2>
 
 <p>스타크래프트 II에서 한 번의 명령을 내리기 위해서는 다음과 같은 복합 파라미터들이 동시에 결정되어야 합니다:</p>
 
@@ -1955,8 +1955,8 @@
   <li><strong>목표 유닛 / 타깃 좌표 ($a^{\text{target_location}}$)</strong>: 맵 전체 $256 \times 256$ 격자 중 어느 위치인가?</li>
 </ol>
 
-<p>이 모든 조합을 곱하면 단 한 스텝에 선택 가능한 행동의 가짓수가 무려 <strong>$10^{26}$가지</strong>를 넘어섭니다!
-이는 12장에서 배웠던 단순 Softmax나 $\arg\max_a Q(s, a)$로는 절대 풀어낼 수 없으며, <strong>포인터 네트워크(Pointer Network)를 활용한 자기회귀 정책(Autoregressive Policy)</strong>이라는 혁신적 아키텍처를 요구하게 됩니다.</p>
+<p>이 모든 조합을 곱하면 단 한 스텝에 선택 가능한 행동의 가짓수가 무려 <strong>$10^{26}$ 가지</strong>를 넘어섭니다!
+이는 12장에서 배웠던 단순 Softmax나 $\arg\max_a Q(s, a)$ 로는 절대 풀어낼 수 없으며, <strong>포인터 네트워크(Pointer Network)를 활용한 자기회귀 정책(Autoregressive Policy)</strong>이라는 혁신적 아키텍처를 요구하게 됩니다.</p>
 
 
             <!-- 구글 애드센스 출력 -->

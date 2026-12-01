@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece. Preserving the true Signal while filtering out the Noise. A vintage brass acoustic filter machine: on the left, an erratic noisy wave labeled 'Raw Sample' enters. In the center, a golden filter labeled 'Subtract Baseline' strips away cloudy gray noise dust. On the right, a pure, luminous golden sinusoidal wave labeled 'True Signal Preserved' emerges smoothly. Jiny the cat inspects the clean signal with satisfaction. Pure solid clean white background (#FFFFFF), isolated conceptual machine cutout, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Brass filter machine subtracting baseline, noise dust filtered, pure signal wave, Jiny cat, Ghibli cel shading, 1:1 square white background

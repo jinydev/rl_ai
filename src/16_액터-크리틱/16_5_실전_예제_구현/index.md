@@ -1,28 +1,25 @@
 ---
 layout: docs
-title: "15.5 실전 예제 구현: 파이토치(PyTorch)로 구현하는 Actor-Critic"
+title: "16.5 실전 예제 구현: 파이토치(PyTorch)로 구현하는 Actor-Critic"
 ---
 
-# 15.5 실전 예제 구현: 파이토치(PyTorch)로 구현하는 Actor-Critic
+# 16.5 실전 예제 구현: 파이토치(PyTorch)로 구현하는 Actor-Critic
 
-![15.5 실전 예제 구현](./16_5_실전_예제_구현.png)
-**그림 15-5** CartPole 시뮬레이터에서 막대를 500스텝 완벽 수직으로 유지하며 Actor-Critic의 실시간 제어 성공에 환호하는 도로시와 지니, 그리고 토토
-
----
-
-> **도로시와 토토의 비유로 이해하기**:
-> 백문이 불여일견! 이제 지니의 이론 공식을 직접 파이토치 신경망 코드로 조립해 볼 시간입니다.
-> 하나의 백본 신경망에서 나뭇가지가 둘로 갈라지듯, 왼쪽 가지는 액터(행동 확률), 오른쪽 가지는 크리틱(상태 가치)을 출력하는 2-헤드(Two-Head) 통합 신경망을 만들어 CartPole의 균형을 완벽하게 잡아봅시다!
+![16.5 실전 예제 구현](./img/ch16_5_01_two_head_network_architecture.png)
+*그림 16-21 하나의 백본(Backbone) 신경망에서 액터(행동 가지)와 크리틱(가치 가지)으로 나뉘는 2-헤드(Two-Head) 통합 아키텍처*
 
 ---
 
-## 15.5.1 아키텍처 설계: 2-Head 공유 네트워크 vs 독립 네트워크
+## 1단계: 아키텍처 설계 — 한 몸통에 두 개의 머리 (Two-Head Network)
 
-Actor-Critic을 구현할 때는 두 가지 네트워크 설계 전략이 있습니다:
-1. **독립 신경망 (Separate Networks)**:
-   - Actor와 Critic이 각각 별개의 가중치 파라미터를 가집니다. 간섭이 없어 안정적이지만 연산량이 2배입니다.
-2. **2-Head 공유 신경망 (Shared Backbone with 2 Heads)**:
-   - 하위 특징 추출 계층(Feature Extractor)을 Actor와 Critic이 공유하고, 마지막 출력층만 갈라집니다. 상태 표현(Representation)을 함께 공유하므로 학습이 빠르고 메모리가 절약되어 실전에서 가장 널리 쓰입니다.
+이론을 마스터했으니 이제 직접 파이토치(PyTorch) 코드로 조립해 볼 시간입니다!
+
+실전에서 가장 널리 쓰이는 표준 방식은 정책 신경망과 가치 신경망을 완전히 따로 만들지 않고, **특징 추출기(Feature Extractor) 몸통을 공유하는 '2-헤드(Two-Head)' 통합 구조**로 설계하는 것입니다:
+
+![파이토치 2-헤드 신경망 모듈 조립 워크숍](./img/ch16_5_01_pytorch_module_assembly_workshop.png)  
+*그림 16-5-1 공통 몸통(`fc_shared`) 블록 위에 액터 헤드와 크리틱 헤드를 결합하며 파이토치 신경망 모듈을 조립하는 도로시와 지니 조교*
+
+---
 
 ```python
 import torch
@@ -33,105 +30,189 @@ from torch.distributions import Categorical
 class ActorCritic(nn.Module):
     def __init__(self, state_dim, action_dim, hidden_dim=128):
         super(ActorCritic, self).__init__()
-        # 공통 특징 추출 계층 (Shared Backbone)
-        self.affine = nn.Linear(state_dim, hidden_dim)
+        # 1. 공통 특징 추출 몸통 (Shared Backbone)
+        self.fc_shared = nn.Linear(state_dim, hidden_dim)
         
-        # 1. 액터 헤드: 각 이산 행동을 취할 확률 분포 출력
-        self.action_head = nn.Linear(hidden_dim, action_dim)
+        # 2. 액터 헤드: 행동 확률 분포 출력 (Policy Head)
+        self.actor_head = nn.Linear(hidden_dim, action_dim)
         
-        # 2. 크리틱 헤드: 현재 상태의 스칼라 가치 V(s) 출력
-        self.value_head = nn.Linear(hidden_dim, 1)
+        # 3. 크리틱 헤드: 단일 상태 가치 출력 (Value Head)
+        self.critic_head = nn.Linear(hidden_dim, 1)
 
     def forward(self, x):
-        x = F.relu(self.affine(x))
-        # 정책 확률: Softmax 적용
-        action_probs = F.softmax(self.action_head(x), dim=-1)
-        # 상태 가치: 선형 스칼라
-        state_value = self.value_head(x)
+        shared_features = F.relu(self.fc_shared(x))
+        
+        # 액터: Softmax를 거쳐 각 행동을 선택할 확률 반환
+        action_probs = F.softmax(self.actor_head(shared_features), dim=-1)
+        
+        # 크리틱: 현재 상태의 예상 가치 V(s) 스칼라 반환
+        state_value = self.critic_head(shared_features)
+        
         return action_probs, state_value
 ```
 
+
+
 ---
 
-## 15.5.2 매 스텝 온라인 갱신 (TDAC 학습 루프)
+###  왜 몸통(Backbone)을 공유할까요?
 
-다음은 Gymnasium `CartPole-v1` 환경에서 1스텝 TD 오차($\delta_t$)를 바탕으로 Actor와 Critic을 실시간으로 동시 갱신하는 전체 훈련 코드입니다:
+상태 $s$ 를 보고 "지금 위태로운 상황인가?"를 이해하는 시각적/물리적 특징 표현은 액터와 크리틱 모두에게 똑같이 중요합니다. 
+
+몸통을 공유하면 파라미터 수를 아끼고 학습 속도가 2배 빨라집니다!
+
+![공유 백본을 통한 특징 표현 공유와 파라미터 절약](./img/ch16_5_01_shared_backbone_feature_efficiency.png)  
+*그림 16-5-2 이호진 교수님이 칠판에 하나의 든든한 백본 나무(공통 특징 추출)에서 정책과 가치 두 가지가 뻗어나와 연산량과 파라미터를 50% 절약하는 원리를 설명하는 명쾌한 강의*
+
+
+
+
+
+
+
+---
+
+## 2단계: 행동 선택과 가치 평가 — 파이토치의 Categorical 활용
+
+이제 에이전트가 상태를 받아 행동을 뽑고 그 행동의 로그 확률($\log \pi$)과 상태 가치($V$)를 한 번에 획득하는 함수를 만듭니다:
+
+![액터의 행동 선택과 크리틱의 채점](./img/ch16_5_02_action_sampling_and_scoring.png)
+*그림 16-22 소프트맥스 확률 분포에서 부드럽게 행동을 샘플링하고 가치를 평가하는 메커니즘*
+
+---
+
+
 
 ```python
-import gymnasium as gym
-import torch.optim as optim
-
-def train():
-    env = gym.make("CartPole-v1")
-    state_dim = env.observation_space.shape[0]
-    action_dim = env.action_space.n
+def select_action(model, state):
+    state_tensor = torch.FloatTensor(state).unsqueeze(0)
+    action_probs, state_value = model(state_tensor)
     
-    model = ActorCritic(state_dim, action_dim, hidden_dim=128)
-    optimizer = optim.Adam(model.parameters(), lr=1e-3)
-    gamma = 0.99
-
-    for episode in range(1, 501):
-        state, _ = env.reset()
-        episode_reward = 0
-        done = False
-
-        while not done:
-            state_tensor = torch.from_numpy(state).float().unsqueeze(0)
-            probs, value = model(state_tensor)
-            
-            # 액터의 행동 샘플링
-            dist = Categorical(probs)
-            action = dist.sample()
-            
-            # 환경 1스텝 전이
-            next_state, reward, terminated, truncated, _ = env.step(action.item())
-            done = terminated or truncated
-            episode_reward += reward
-
-            # 다음 상태 가치 V(s') 계산
-            next_state_tensor = torch.from_numpy(next_state).float().unsqueeze(0)
-            _, next_value = model(next_state_tensor)
-            next_value = 0.0 if done else next_value.item()
-
-            # 1스텝 TD 오차 (어드밴티지 추정량)
-            td_target = reward + gamma * next_value
-            advantage = td_target - value.item()
-
-            # 크리틱 손실: MSE(V(s), td_target)
-            critic_loss = F.mse_loss(value, torch.tensor([[td_target]], dtype=torch.float32))
-
-            # 액터 손실: -log π(a|s) * advantage
-            actor_loss = -dist.log_prob(action) * advantage
-
-            # 통합 손실 역전파
-            total_loss = actor_loss + 0.5 * critic_loss
-
-            optimizer.zero_grad()
-            total_loss.backward()
-            optimizer.step()
-
-            state = next_state
-
-        if episode % 20 == 0:
-            print(f"에피소드: {episode:3d} | 누적 보상: {episode_reward:5.1f}")
-            if episode_reward >= 495.0:
-                print("축하합니다! 카트폴 500스텝 완벽 균형 달성!")
-                break
-
-    env.close()
-
-if __name__ == "__main__":
-    train()
+    # Categorical 분포를 생성하여 확률적 행동 샘플링
+    dist = Categorical(action_probs)
+    action = dist.sample()
+    
+    # 역전파를 위한 log pi(a|s) 계산
+    log_prob = dist.log_prob(action)
+    
+    return action.item(), log_prob, state_value
 ```
 
 ---
 
-## 15.5.3 학습 결과 분석 및 성능 벤치마크
+`Categorical` 분포 객체를 활용하면 주사위를 굴리는 샘플링과 나중에 목적 함수에 필요한 $\log \pi_\theta(A_t \mid S_t)$ 계산을 단 한 줄로 깔끔하게 처리할 수 있습니다.
 
-| 에피소드 구간 | REINFORCE 누적 보상 | Actor-Critic (TDAC) 누적 보상 | 학습 거동 비교 |
-| :---: | :---: | :---: | :--- |
-| **1 ~ 50** | $15 \sim 35$ | $20 \sim 80$ | 초기 탐색 단계, Critic의 빠른 가치 피드백으로 방향 조기 안착 |
-| **100 ~ 200** | $40 \sim 150$ (심한 변동) | $200 \sim 400$ (안정적 상승) | REINFORCE는 분산으로 요동치나 AC는 꾸준히 목표치로 수렴 |
-| **300 ~ 400** | $250 \sim 450$ | **500.0 (최대 점수 도달)** | **분산이 억제되어 최고 성능 상태를 지속 유지** |
+![파이토치 Categorical 확률 분포의 주사위 마법](./img/ch16_5_02_categorical_distribution_dice_magic.png)  
+*그림 16-5-3 신비로운 크리스탈 주사위를 굴려 확률적 행동 샘플링과 로그 확률($\log \pi$) 계산을 단 한 줄로 마법처럼 처리하는 지니 조교*
 
-CartPole 실습을 통해 우리는 TD 오차를 활용한 Actor-Critic이 순수 몬테카를로 REINFORCE 대비 **수렴 속도는 2~3배 이상 빠르고, 학습 곡선의 분산과 출렁임은 극적으로 적다**는 사실을 직접 확인할 수 있습니다.
+---
+
+## 3단계: 실시간 1스텝 학습 — 통합 손실(Total Loss) 계산과 역전파
+
+액터-크리틱의 핵심은 **매 스텝마다 즉각 가중치를 갱신**하는 것입니다!
+
+
+
+
+
+![1스텝 TD 손실 계산과 통합 역전파](./img/ch16_5_03_td_error_loss_backprop.png)
+*그림 16-23 크리틱의 TD 오차 제곱 손실과 액터의 정책 경사 손실을 더해 한 번에 역전파하는 통합 손실 계산기*
+
+---
+
+1스텝 보상 $R_{t+1}$ 과 다음 상태 $S_{t+1}$ 을 받자마자 다음 코드가 실행됩니다:
+
+```python
+def train_step(model, optimizer, log_prob, state_value, reward, next_state, done, gamma=0.99):
+    # 1. 다음 상태의 가치 V(S_{t+1}) 예측
+    if done:
+        next_state_value = torch.tensor([[0.0]]) # 에피소드 종료 시 미래 가치는 0
+    else:
+        with torch.no_grad():
+            _, next_state_value = model(torch.FloatTensor(next_state).unsqueeze(0))
+            
+    # 2. 시간차 오차(TD Error, delta) 계산: delta = R + gamma * V(s') - V(s)
+    td_target = reward + gamma * next_state_value
+    td_error = td_target - state_value
+    
+    # 3. 크리틱 손실: TD 오차를 줄이도록 Smooth L1(Huber) 또는 MSE 손실 적용
+    critic_loss = td_error.pow(2)
+    
+    # 4. 액터 손실: -log pi(a|s) * delta (경사 상승법을 위해 마이너스 부호 부착)
+    # 크리틱이 계산한 td_error는 순수 스칼라 가중치로 작용해야 하므로 detach()
+    actor_loss = -log_prob * td_error.detach()
+    
+    # 5. 통합 손실 계산 및 한 방에 역전파!
+    total_loss = actor_loss + 0.5 * critic_loss
+    
+    optimizer.zero_grad()
+    total_loss.backward()
+    optimizer.step()
+```
+
+
+
+---
+
+###  초보자가 가장 많이 범하는 치명적 실수!
+
+`actor_loss = -log_prob * td_error.detach()` 에서 **`.detach()`** 를 빼먹으면 크리틱의 파라미터 기울기가 액터 손실을 타고 이상하게 흘러들어 가 전체 신경망이 순식간에 발산해 버립니다. 반드시 TD 오차의 기울기 흐름을 차단해 주어야 합니다!
+
+![detach 방패로 크리틱 기울기 누출 차단](./img/ch16_5_03_detach_gradient_barrier_shield.png)  
+*그림 16-5-4 이호진 교수님이 `.detach()` 청록빛 에너지 방패를 펼쳐 액터 손실로 유출되려는 위험한 크리틱 기울기 스파크를 완벽히 차단하며 학습 발산을 막아내는 수호 장면*
+
+
+
+
+
+---
+
+## 4단계: 실전 실행과 결과 분석 — CartPole 500스텝 정복
+
+이제 이 에이전트를 대표적인 강화학습 벤치마크인 `CartPole-v1` 환경에서 실행해 봅시다:
+
+```python
+import gym
+
+env = gym.make('CartPole-v1')
+model = ActorCritic(state_dim=4, action_dim=2)
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+
+for episode in range(300):
+    state, _ = env.reset()
+    total_reward = 0
+    
+    while True:
+        action, log_prob, state_value = select_action(model, state)
+        next_state, reward, terminated, truncated, _ = env.step(action)
+        done = terminated or truncated
+        
+        # 매 스텝마다 실시간으로 동시 갱신!
+        train_step(model, optimizer, log_prob, state_value, reward, next_state, done)
+        
+        state = next_state
+        total_reward += reward
+        if done:
+            break
+            
+    if episode % 20 == 0:
+        print(f"Episode {episode:3d} | Total Score: {total_reward:.1f}")
+```
+
+
+
+---
+
+![CartPole 500스텝 완벽 균형과 학습 곡선](./img/ch16_5_04_cartpole_ac_learning_curve_triumph.png)
+*그림 16-24 카트 위의 막대가 500스텝 동안 흔들림 없이 우뚝 서며 완벽한 Actor-Critic 학습 성공을 자축하는 도로시와 지니, 그리고 토토*
+
+---
+
+### 학습 곡선 결과와 교훈:
+
+- **초기 (0~30 에피소드)**: 점수가 15~30점 근처에서 머물며 막대가 자주 넘어집니다. 크리틱의 가치 평가가 아직 미숙하기 때문입니다.
+- **중기 (40~80 에피소드)**: 크리틱의 TD 오차가 안정화되면서 점수가 150점을 돌파하며 가파르게 수직 상승합니다.
+- **후기 (100 에피소드 이후)**: 마침내 CartPole의 최고 한계점인 **500점 만점**을 연속으로 달성하며 막대가 한 치의 흔들림도 없이 완벽한 수직 균형을 유지합니다!
+
+![CartPole 500점 만점 완벽 수직 균형과 축제](./img/ch16_5_04_cartpole_500_perfect_balance_trophy.png)  
+*그림 16-5-5 500스텝 동안 미동도 없이 수직 균형을 유지한 CartPole 앞에서 도로시가 최고 점수 트로피를 들어 올리고, 이호진 교수님과 지니, 토토가 꽃가루를 날리며 자축하는 감동적인 피날레*

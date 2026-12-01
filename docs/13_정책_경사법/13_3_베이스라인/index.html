@@ -620,18 +620,32 @@
         <div class="bd-content ps-lg-4">
             <h1 id="133-베이스라인">13.3 베이스라인</h1>
 
-<p><strong>그림 13-5</strong> 평균적인 보상 기준선(Baseline)을 칠판에 긋고 이보다 잘한 모험 행동의 강도를 선별적으로 높이는 도로시와 지니
-<img src="./13_3_베이스라인.png" alt="13.3 베이스라인" /></p>
+<p>정책 경사법의 치명적 한계인 극심한 분산(Variance) 문제를 극복하기 위한 핵심 열쇠, <strong>베이스라인(Baseline)</strong> 도입 원리를 배웁니다.</p>
 
-<blockquote>
-  <p>정책 경사법의 치명적 한계인 극심한 분산(Variance) 문제를 극복하기 위한 핵심 열쇠, <strong>베이스라인(Baseline)</strong> 도입 원리를 배웁니다. 매 에피소드마다 획득한 보상에서 평균적인 가치 기준선 <em>b</em>(<em>s</em>)를 차감해 줌으로써 양수 보상 쏠림을 해결하고 학습을 고도로 안정화하는 분산 저감 원리를 도로시, 지니 조교와 함께 파헤쳐봅시다!</p>
-</blockquote>
+<p>매 에피소드마다 획득한 보상에서 평균적인 가치 기준선 <em>b</em>(<em>s</em>)를 차감해 줌으로써 양수 보상 쏠림을 해결하고 학습을 고도로 안정화하는 분산 저감 원리를 파헤쳐봅시다!</p>
+
+<p><img src="./13_3_%EB%B2%A0%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%9D%B8.png" alt="13.3 베이스라인" /><br />
+<strong>그림 13-5</strong> 평균적인 보상 기준선(Baseline)을 칠판에 긋고 이보다 잘한 모험 행동의 강도를 선별적으로 높이는 도로시와 지니</p>
 
 <hr />
 
-<p>앞서 13.2절에서 우리는 인과율(Causality)을 적용해 시점 <em>t</em> 이전의 무관한 과거 보상 노이즈를 제거한 REINFORCE를 완성했습니다. 하지만 REINFORCE는 여전히 몬테카를로 방식을 취하고 있어, 에피소드 길이가 길어지거나 환경의 확률적 변동성이 클 때 여전히 <strong>높은 분산(Variance)</strong>에 시달립니다.</p>
+<p>앞서 13.2절에서 우리는 인과율(Causality)을 적용해 시점 <em>t</em> 이전의 무관한 과거 보상 노이즈를 제거한 REINFORCE를 완성했습니다.</p>
+
+<hr />
+
+<p>하지만 REINFORCE는 여전히 몬테카를로 방식을 취하고 있어, 에피소드 길이가 길어지거나 환경의 확률적 변동성이 클 때 여전히 <strong>높은 분산(Variance)</strong>에 시달립니다.</p>
+
+<p><img src="img/ch13_3_01_reinforce_mc_variance_burden.png" alt="그림 13-3-1: 몬테카를로 궤적 수익의 극심한 분산과 에피소드 길이의 부담" /></p>
+
+<p><em>그림 13-3-1: 몬테카를로 궤적 수익의 극심한 분산과 에피소드 길이의 부담</em></p>
+
+<hr />
 
 <p>이번 절에서는 정책 경사의 참된 기댓값(Bias = 0)은 100% 온전히 보존하면서도, 샘플의 분산만을 드라마틱하게 깎아내는 마법 같은 기술인 <strong>베이스라인(Baseline)</strong>을 소개합니다.</p>
+
+<p><img src="img/ch13_3_01_baseline_intro_magic.png" alt="그림 13-3-2: 편향은 0으로 보존하면서 분산만을 극적으로 낮추는 베이스라인 프리즘" /></p>
+
+<p><em>그림 13-3-2: 편향은 0으로 보존하면서 분산만을 극적으로 낮추는 베이스라인 프리즘</em></p>
 
 <hr />
 
@@ -642,25 +656,31 @@
 <table>
   <thead>
     <tr>
-      <th style="text-align: center">학생</th>
-      <th style="text-align: center">시험 점수</th>
+      <th>학생</th>
+      <th>시험 점수</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: center"><strong>A</strong></td>
-      <td style="text-align: center">90점</td>
+      <td>A</td>
+      <td>90점</td>
     </tr>
     <tr>
-      <td style="text-align: center"><strong>B</strong></td>
-      <td style="text-align: center">40점</td>
+      <td>B</td>
+      <td>40점</td>
     </tr>
     <tr>
-      <td style="text-align: center"><strong>C</strong></td>
-      <td style="text-align: center">50점</td>
+      <td>C</td>
+      <td>50점</td>
     </tr>
   </tbody>
 </table>
+
+<p><img src="img/ch13_3_01_student_exam_scores_table.png" alt="그림 13-3-3: 세 학생 A, B, C의 시험 원점수 비교 칠판" /></p>
+
+<p><em>그림 13-3-3: 세 학생 A, B, C의 시험 원점수 비교 칠판</em></p>
+
+<hr />
 
 <p>세 점수의 분산(데이터가 평균 주위에 흩어진 정도)을 넘파이로 계산해 보겠습니다.</p>
 
@@ -668,19 +688,36 @@
 
 <span class="n">scores</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">90</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
 <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">원 점수의 분산:</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">var</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+
+
 </code></pre></div></div>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>원 점수의 분산: 466.6666666666667
+
+
 </code></pre></div></div>
 
 <p>원 점수의 분산은 약 466.67로 매우 큽니다. 데이터 편차가 심하기 때문입니다.</p>
 
+<p><img src="img/ch13_3_01_raw_score_variance_explosion.png" alt="그림 13-3-4: 원점수의 극심한 데이터 산포와 거대한 분산(466.67) 경고" /></p>
+
+<p><em>그림 13-3-4: 원점수의 극심한 데이터 산포와 거대한 분산(466.67) 경고</em></p>
+
+<hr />
+
 <p>그런데 만약 세 학생의 <strong>과거 평균 실력(예측 기준선)</strong>을 이미 알고 있다고 해보겠습니다.</p>
+
 <ul>
   <li>A의 평소 평균: 82점</li>
   <li>B의 평소 평균: 46점</li>
   <li>C의 평소 평균: 49점</li>
 </ul>
+
+<p><img src="img/ch13_3_01_individual_student_baselines.png" alt="그림 13-3-5: 학생별 평소 실력을 반영한 개인별 기준선(베이스라인) 도입" /></p>
+
+<p><em>그림 13-3-5: 학생별 평소 실력을 반영한 개인별 기준선(베이스라인) 도입</em></p>
+
+<hr />
 
 <p>이 평소 평균을 <strong>예측값(Baseline)</strong>으로 삼아, ‘실제 점수’에서 ‘예측값’을 뺀 <strong>편차(차이)</strong>를 구해봅시다.</p>
 
@@ -692,21 +729,38 @@
   <li><strong>C의 편차:</strong> 50 − 49 = <strong>+1</strong> (평소와 거의 비슷함)</li>
 </ul>
 
+<hr />
+
 <p>이제 이 편차 데이터 <code class="language-plaintext highlighter-rouge">[8, -6, 1]</code>의 분산을 계산해 보겠습니다.</p>
 
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">diff</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">8</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
 <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">편차 데이터의 분산:</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">var</span><span class="p">(</span><span class="n">diff</span><span class="p">))</span>
+
+
 </code></pre></div></div>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>편차 데이터의 분산: 32.666666666666664
+
+
 </code></pre></div></div>
 
 <p>놀랍게도 분산이 466.67에서 <strong>32.67</strong>로 무려 14배 이상 격감했습니다!</p>
 
+<p><img src="img/ch13_3_01_variance_drop_to_32.png" alt="그림 13-3-6: 기준선 차감 후 분산이 466.67에서 32.67로 14배 이상 격감한 기적" /></p>
+
+<p><em>그림 13-3-6: 기준선 차감 후 분산이 466.67에서 32.67로 14배 이상 격감한 기적</em></p>
+
+<hr />
+
 <p>이 예시가 시사하는 핵심은 매우 명확합니다:</p>
+
 <blockquote>
   <p><strong>“어떤 결과값에서 적절한 기준선(예측값)을 빼주면 본래의 신호(Signal)는 보존되면서 데이터의 극심한 분산(Noise)을 대폭 줄일 수 있다.”</strong></p>
 </blockquote>
+
+<p><img src="img/ch13_3_01_signal_preserved_noise_filtered.png" alt="그림 13-3-7: 본래 신호(Signal)는 보존하고 통계적 노이즈(Noise)만을 걸러내는 필터 원리" /></p>
+
+<p><em>그림 13-3-7: 본래 신호(Signal)는 보존하고 통계적 노이즈(Noise)만을 걸러내는 필터 원리</em></p>
 
 <hr />
 
@@ -716,17 +770,37 @@
 
 \[\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^T G_t \nabla_\theta \log \pi_\theta(A_t \mid S_t) \right]\]
 
+<p><img src="img/ch13_3_02_standard_pg_expectation_formula.png" alt="그림 13-3-8: 표준 정책 경사 기댓값 공식의 구조 복습" /></p>
+
+<p><em>그림 13-3-8: 표준 정책 경사 기댓값 공식의 구조 복습</em></p>
+
+<hr />
+
 <p>여기에 상태 $S_t$ 에만 의존하는 임의의 기준 함수 $b(S_t)$ 를 빼주는 형태로 수식을 확장합니다.</p>
 
 \[\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^T (G_t - b(S_t)) \nabla_\theta \log \pi_\theta(A_t \mid S_t) \right]\]
 
 <p>[식 13.9] 베이스라인을 적용한 정책 경사 수식</p>
 
+<p><img src="img/ch13_3_02_baseline_subtracted_formula.png" alt="그림 13-3-9: [식 13.9] 베이스라인 항 (G_t - b(S_t))가 적용된 정책 경사 공식 현판" /></p>
+
+<p><em>그림 13-3-9: [식 13.9] 베이스라인 항 (G_t - b(S_t))가 적용된 정책 경사 공식 현판</em></p>
+
+<hr />
+
 <p>여기서 빼주는 항 $b(S_t)$ 를 <strong>베이스라인(Baseline)</strong> 이라고 부릅니다. 놀랍게도 $b(S_t)$ 가 행동 $A_t$ 에 의존하지 않고 오직 상태 $S_t$ 에만 의존하는 함수라면, <strong>어떤 함수를 가져다 써도 정책 경사의 기댓값은 전혀 변하지 않습니다!</strong></p>
+
+<p><img src="img/ch13_3_02_any_state_baseline_valid.png" alt="그림 13-3-10: 상태 의존 함수라면 어떤 기준선을 사용해도 기댓값이 보존되는 원리" /></p>
+
+<p><em>그림 13-3-10: 상태 의존 함수라면 어떤 기준선을 사용해도 기댓값이 보존되는 원리</em></p>
+
+<hr />
 
 <h3 id="수학적-증명-베이스라인-항의-기댓값은-왜-0인가">수학적 증명: 베이스라인 항의 기댓값은 왜 0인가?</h3>
 
-<p>베이스라인을 뺀 항의 기댓값을 직접 전개해 증명해 보겠습니다. 상태 $S_t$ 가 주어진 상황에서 행동 $A_t$ 에 대한 기댓값 부분만 떼어내어 계산합니다:</p>
+<p>베이스라인을 뺀 항의 기댓값을 직접 전개해 증명해 보겠습니다.</p>
+
+<p>상태 $S_t$ 가 주어진 상황에서 행동 $A_t$ 에 대한 기댓값 부분만 떼어내어 계산합니다:</p>
 
 \[\begin{aligned}
 \mathbb{E}_{A_t \sim \pi_\theta} [ b(S_t) \nabla_\theta \log \pi_\theta(A_t \mid S_t) ] &amp;= \sum_a \pi_\theta(a \mid S_t) \cdot b(S_t) \cdot \nabla_\theta \log \pi_\theta(a \mid S_t) \\
@@ -736,21 +810,46 @@
 &amp;= b(S_t) \cdot 0 = 0
 \end{aligned}\]
 
+<hr />
+
 <p>여기서 로그 미분법 공식 ($\nabla \log f = \nabla f / f$)에 의해 $\pi_\theta(a \mid S_t) \cdot \nabla_\theta \log \pi_\theta(a \mid S_t) = \nabla_\theta \pi_\theta(a \mid S_t)$ 가 됩니다. 또한 $b(S_t)$ 는 행동 $a$ 와 무관하므로 시그마 밖으로 묶어낼 수 있습니다. 모든 가능한 행동 확률의 합은 정의상 항상 1입니다 ($\sum_a \pi_\theta(a \mid S_t) = 1$). 상수 1의 기울기는 0입니다.</p>
+
+<p><img src="img/ch13_3_02_baseline_expectation_zero_proof.png" alt="그림 13-3-11: 행동 확률 총합이 1이므로 상수의 미분이 0이 되는 수학적 유도 과정" /></p>
+
+<p><em>그림 13-3-11: 행동 확률 총합이 1이므로 상수의 미분이 0이 되는 수학적 유도 과정</em></p>
+
+<hr />
 
 <p><strong>증명 종료!</strong><br />
 베이스라인 항의 기댓값은 완전히 0이 되므로, 목적 함수의 기울기 $\nabla_\theta J(\theta)$ 에 단 1%의 편향(Bias)도 주지 않습니다. 그러면서도 $(G_t - b(S_t))$ 의 분산은 획기적으로 낮아지게 됩니다.</p>
+
+<p><img src="img/ch13_3_02_proof_complete_zero_bias_trophy.png" alt="그림 13-3-12: 증명 완료(Q.E.D.)! 단 1%의 편향도 없이 분산만을 줄인 승리" /></p>
+
+<p><em>그림 13-3-12: 증명 완료(Q.E.D.)! 단 1%의 편향도 없이 분산만을 줄인 승리</em></p>
 
 <hr />
 
 <h2 id="1333-최적의-베이스라인-상태-가치-함수-vs와-상대적-이점">13.3.3 최적의 베이스라인: 상태 가치 함수 V(s)와 상대적 이점</h2>
 
-<p>그렇다면 베이스라인 $b(S_t)$ 로 어떤 함수를 선택하는 것이 가장 이상적일까요?<br />
-수학적으로 분산을 최소화하는 최적의 베이스라인은 바로 <strong>현재 상태의 기대 수익을 나타내는 상태 가치 함수 $V^{\pi_\theta}(S_t)$</strong> 입니다!</p>
+<p>그렇다면 베이스라인 $b(S_t)$ 로 어떤 함수를 선택하는 것이 가장 이상적일까요?</p>
+
+<p><img src="img/ch13_3_03_optimal_baseline_state_value_quest.png" alt="그림 13-3-13: 최적의 베이스라인 탐색: 상태 가치 함수 V(s)의 발견" /></p>
+
+<p><em>그림 13-3-13: 최적의 베이스라인 탐색: 상태 가치 함수 V(s)의 발견</em></p>
+
+<hr />
+
+<p>수학적으로 분산을 최소화하는 최적의 베이스라인은 바로 <strong>현재 상태의 기대 수익을 나타내는 상태 가치 함수 $V^{\pi_\theta}(S_t)$</strong> 입니다!</p>
 
 \[\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^T (G_t - V(S_t)) \nabla_\theta \log \pi_\theta(A_t \mid S_t) \right]\]
 
 <p>[식 13.10] 가치 함수를 베이스라인으로 사용하는 정책 경사</p>
+
+<p><img src="img/fig_13_7.png" alt="그림 13-7: 가치 함수를 베이스라인으로 사용하는 정책 경사" /></p>
+
+<p><em>그림 13-7: 가치 함수를 베이스라인으로 사용하는 정책 경사</em></p>
+
+<hr />
 
 <p>여기서 가중치 항인 $(G_t - V(S_t))$ 를 주목해 주십시오. 이 항은 강화학습에서 대단히 중요한 개념인 <strong>이점(Advantage, $A(s, a)$)</strong> 의 몬테카를로 추정량입니다:</p>
 
@@ -758,15 +857,35 @@
 
 <p>[식 13.11] 이점(Advantage)의 개념 (실제 얻은 결과 - 그 상태에서 평균적으로 기대했던 결과)</p>
 
-<p><strong>그림 13-6</strong> 가치 함수 기준선 $V(S)$ 를 빼줌으로써 평균보다 뛰어난 행동만 선별 강화하고 양수 보상 쏠림을 방지하는 베이스라인의 원리
+<hr />
+
+<p><strong>그림 13-6</strong> 가치 함수 기준선 $V(S)$ 를 빼줌으로써 평균보다 뛰어난 행동만 선별 강화하고 양수 보상 쏠림을 방지하는 베이스라인의 원리<br />
 <img src="./img/02_baseline_variance_reduction.jpg" alt="그림 13-6 베이스라인을 통한 분산 저감과 상대적 이점 구조" /></p>
+
+<hr />
 
 <h3 id="양수-보상-쏠림-현상positive-reward-problem의-해결">양수 보상 쏠림 현상(Positive Reward Problem)의 해결</h3>
 
 <p>CartPole 환경처럼 매 타임스텝마다 항상 +1의 보상을 주는 환경을 생각해 보십시오.</p>
+
+<p><img src="img/ch13_3_03_positive_reward_all_actions_boosted.png" alt="그림 13-3-15: 매 스텝 +1 보상으로 인해 모든 행동이 무차별 강화되는 양수 보상 문제" /></p>
+
+<p><em>그림 13-3-15: 매 스텝 +1 보상으로 인해 모든 행동이 무차별 강화되는 양수 보상 문제</em></p>
+
+<hr />
+
 <ul>
   <li><strong>베이스라인이 없을 때:</strong><br />
 모든 시점의 보상이 양수이므로 $G_t &gt; 0$ 입니다. 따라서 에이전트가 어떤 멍청한 실수를 저질렀더라도, 에피소드가 우연히 조금 길게 이어졌다면 그 실수 행동의 확률조차 강제로 상승합니다! 모든 행동의 확률이 함께 올라가기 때문에 최적 행동을 가려내는 데 엄청난 양의 시행착오가 낭비됩니다.</li>
+</ul>
+
+<p><img src="img/ch13_3_03_without_baseline_mistakes_reinforced.png" alt="그림 13-3-16: 베이스라인 부재 시 오래 버텼다는 이유로 엉뚱한 실수가 강화되는 오류" /></p>
+
+<p><em>그림 13-3-16: 베이스라인 부재 시 오래 버텼다는 이유로 엉뚱한 실수가 강화되는 오류</em></p>
+
+<hr />
+
+<ul>
   <li><strong>베이스라인 $V(S_t)$ 을 적용했을 때:</strong><br />
 현재 상태에서 평균적으로 50스텝을 버틸 수 있었다면 $V(S_t) \approx 50$ 입니다.
     <ul>
@@ -776,7 +895,17 @@
   </li>
 </ul>
 
+<p><img src="img/ch13_3_03_relative_advantage_plus20_minus30.png" alt="그림 13-3-17: 기대치 V(s)=50 대비 상대적 성과 판정: +20(칭찬)과 -30(벌점)" /></p>
+
+<p><em>그림 13-3-17: 기대치 V(s)=50 대비 상대적 성과 판정: +20(칭찬)과 -30(벌점)</em></p>
+
+<hr />
+
 <p>이처럼 베이스라인은 단순히 분산을 줄이는 것을 넘어, <strong>절대적인 보상 크기에 휘둘리지 않고 ‘평균 대비 상대적으로 잘했는가 못했는가’를 기준으로 정책을 똑똑하게 갱신</strong>하도록 만듭니다.</p>
+
+<p><img src="img/ch13_3_03_relative_advantage_baseline_chart.png" alt="그림 13-3-18: 베이스라인을 통한 상대적 이점 평가 및 분산 감소 효과" /></p>
+
+<p><em>그림 13-3-18: 베이스라인을 통한 상대적 이점 평가 및 분산 감소 효과</em></p>
 
 <hr />
 
@@ -784,22 +913,59 @@
 
 <p>교재 본문의 [그림 13-8] 예시를 통해 베이스라인의 위력을 한 번 더 확인해 보겠습니다.</p>
 
-<p><img src="./img/fig_10_8.jpg" alt="그림 13-8" /></p>
+<p><img src="img/fig_13_8.png" alt="그림 13-8: 막대가 균형을 잃은 카트 폴 극한 상황 분석" /></p>
+
+<p><em>그림 13-8: 막대가 균형을 잃은 카트 폴 극한 상황 분석</em></p>
+
+<hr />
 
 <p>카트 폴의 막대가 심하게 기울어져서 어떤 조작을 하더라도 앞으로 정확히 3단계 뒤에 쓰러질 수밖에 없는 절망적인 상태 $s$ 가 되었다고 가정해 봅시다.</p>
+
+<p><img src="./img/fig_10_8.jpg" alt="그림 13-8" /></p>
+
+<hr />
 
 <ol>
   <li><strong>기본 REINFORCE:</strong><br />
 3단계 뒤에 끝나므로 이 상태의 수익은 $G = 3$ 입니다. 순진한 REINFORCE는 이 상태에서 에이전트가 취한 행동 $a$ 에 대해 가중치 +3을 부여하여 행동 확률을 강화합니다. 어차피 3스텝 뒤에 죽을 운명인데, 무의미한 행동의 확률을 올리는 심각한 자원 낭비가 발생합니다.</li>
+</ol>
+
+<p><img src="img/ch13_3_04_vanilla_reinforce_doomed_action_waste.png" alt="그림 13-3-20: 불가피하게 쓰러지는 카트폴에 무의미한 +3 보상을 주는 기본 REINFORCE의 낭비" /></p>
+
+<p><em>그림 13-3-20: 불가피하게 쓰러지는 카트폴에 무의미한 +3 보상을 주는 기본 REINFORCE의 낭비</em></p>
+
+<hr />
+
+<ol>
   <li><strong>베이스라인 적용:</strong><br />
 가치 함수가 이 상태를 학습했다면 이미 $V(s) = 3$ 임을 알고 있습니다.<br />
 따라서 실제 가중치는 $G - V(s) = 3 - 3 = 0$ 이 됩니다!<br />
 가중치가 0이므로 정책 네트워크는 쓸데없이 행동 확률을 건드리지 않고 파라미터를 그대로 보존합니다.</li>
 </ol>
 
+<p><img src="img/ch13_3_04_baseline_zero_weight_for_inevitable.png" alt="그림 13-3-21: G - V(s) = 3 - 3 = 0: 가중치 0으로 쓸데없는 정책 흔들림을 원천 차단" /></p>
+
+<p><em>그림 13-3-21: G - V(s) = 3 - 3 = 0: 가중치 0으로 쓸데없는 정책 흔들림을 원천 차단</em></p>
+
+<hr />
+
 <p>이처럼 베이스라인은 불가피한 상태에서의 학습 낭비를 차단하고, 의미 있는 차이를 만드는 결정적 순간의 행동에만 집중적으로 학습 역량을 투입하게 해줍니다.</p>
 
-<p>그렇다면 베이스라인으로 쓰이는 상태 가치 함수 $V(s)$ 는 어떻게 알아낼 수 있을까요? 바로 또 다른 신경망을 두어 가치 함수를 함께 학습시키면 됩니다. 이것이 다음 절에서 배울 현대 강화학습의 최고봉, <strong>행위자-비평자(Actor-Critic)</strong>의 탄생 배경입니다!</p>
+<p><img src="img/ch13_3_04_selective_learning_decisive_moments.png" alt="그림 13-3-22: 승패를 가르는 결정적 순간에만 선택적으로 학습 역량을 집중하는 효율성" /></p>
+
+<p><em>그림 13-3-22: 승패를 가르는 결정적 순간에만 선택적으로 학습 역량을 집중하는 효율성</em></p>
+
+<hr />
+
+<p>그렇다면 베이스라인으로 쓰이는 상태 가치 함수 $V(s)$ 는 어떻게 알아낼 수 있을까요?</p>
+
+<p>바로 또 다른 신경망을 두어 가치 함수를 함께 학습시키면 됩니다.</p>
+
+<p>이것이 다음 절에서 배울 현대 강화학습의 최고봉, <strong>행위자-비평자(Actor-Critic)</strong>의 탄생 배경입니다!</p>
+
+<p><img src="img/ch13_3_04_springboard_to_actor_critic.png" alt="그림 13-3-23: 두 신경망의 협업: 13.4절 행위자-비평자(Actor-Critic)로의 도약 발판" /></p>
+
+<p><em>그림 13-3-23: 두 신경망의 협업: 13.4절 행위자-비평자(Actor-Critic)로의 도약 발판</em></p>
 
 
             <!-- 구글 애드센스 출력 -->

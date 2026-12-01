@@ -1,12 +1,12 @@
 ---
 layout: docs
-title: "17.1 LLM 사후 학습과 정렬의 필요성: 야생의 사전학습 모델에서 예의 바른 어시스턴트로"
+title: "18.1 LLM 사후 학습과 정렬의 필요성: 야생의 사전학습 모델에서 예의 바른 어시스턴트로"
 ---
 
-# 17.1 LLM 사후 학습과 정렬의 필요성: 야생의 사전학습 모델에서 예의 바른 어시스턴트로
+# 18.1 LLM 사후 학습과 정렬의 필요성: 야생의 사전학습 모델에서 예의 바른 어시스턴트로
 
-![17.1 LLM 사후 학습과 정렬의 필요성](./18_1_LLM_사후_학습과_정렬의_필요성.png)
-**그림 17-1** 야생의 방대한 지식을 품고 제멋대로 날뛰는 사전학습 언어모델을 3H(Helpful, Honest, Harmless) 정렬의 빛으로 온순하고 똑똑한 조력자로 길들이는 도로시와 이호진 교수님
+![18.1 LLM 사후 학습과 정렬의 필요성](./18_1_LLM_사후_학습과_정렬의_필요성.png)
+**그림 18-1** 야생의 방대한 지식을 품고 제멋대로 날뛰는 사전학습 언어모델을 3H(Helpful, Honest, Harmless) 정렬의 빛으로 온순하고 똑똑한 조력자로 길들이는 도로시와 이호진 교수님
 
 ---
 
@@ -17,7 +17,7 @@ title: "17.1 LLM 사후 학습과 정렬의 필요성: 야생의 사전학습 �
 
 ---
 
-## 17.1.1 사전 학습(Pre-training) 모델의 한계
+## 18.1.1 사전 학습(Pre-training) 모델의 한계
 
 현대 대형언어모델(LLM)의 생애 주기는 크게 두 단계로 나뉩니다:
 
@@ -31,8 +31,8 @@ title: "17.1 LLM 사후 학습과 정렬의 필요성: 야생의 사전학습 �
 ### 1) 기본 모델(Base LLM)의 학습 목표
 - 기본 모델은 오직 하나의 목적 함수로 훈련됩니다:
   $$
-  \mathcal{L}_{\text{pretrain}}(\theta) = -\sum_{t=1}^T \log P_\theta(x_t \mid x_1, x_2, \dots, x_{t-1})
-  $$
+\mathcal{L}_{\text{pretrain}}(\theta) = -\sum_{t=1}^T \log P_\theta(x_t \mid x_1, x_2, \dots, x_{t-1})
+$$
 - 즉, 앞선 단어들이 주어졌을 때 **"다음에 올 가장 확률이 높은 단어(Next Token)"**를 맞추는 자기지도 학습(Self-Supervised Learning)입니다.
 
 ### 2) 왜 Base 모델만으로는 대화형 비서가 될 수 없는가?
@@ -42,15 +42,15 @@ title: "17.1 LLM 사후 학습과 정렬의 필요성: 야생의 사전학습 �
 
 ---
 
-## 17.1.2 사후 학습(Post-training)의 2단계 구조
+## 18.1.2 사후 학습(Post-training)의 2단계 구조
 
 이를 극복하기 위해 Anthropic과 OpenAI는 사전 학습 이후 모델의 태도를 교정하는 **사후 학습(Post-training)**을 도입했습니다:
 
 ### 1단계: 지도학습 미세조정 (SFT: Supervised Fine-Tuning)
 - 전문가들이 직접 작성한 고품질의 지시-응답 쌍 $(x, y)$ 수만 건을 모델에게 교과서처럼 가르칩니다:
   $$
-  \mathcal{L}_{\text{SFT}}(\theta) = -\sum_{(x, y) \in \mathcal{D}_{\text{SFT}}} \sum_{t=1}^{|y|} \log P_\theta(y_t \mid x, y_{<t})
-  $$
+\mathcal{L}_{\text{SFT}}(\theta) = -\sum_{(x, y) \in \mathcal{D}_{\text{SFT}}} \sum_{t=1}^{ \mid y|} \log P_\theta(y_t \mid x, y_{<t})
+$$
 - 이 단계를 거치면 모델은 비로소 "질문을 받으면 답변을 해야 한다"는 대화 인터페이스의 기본 양식을 습득합니다.
 
 ### 2단계: 강화학습 정렬 (RL Alignment: RLHF / DPO / GRPO)
@@ -63,7 +63,7 @@ title: "17.1 LLM 사후 학습과 정렬의 필요성: 야생의 사전학습 �
 
 ---
 
-## 17.1.3 AI 정렬의 3대 핵심 원칙 (The 3H Principles)
+## 18.1.3 AI 정렬의 3대 핵심 원칙 (The 3H Principles)
 
 Anthropic의 연구진(Askell et al., 2021)은 성공적인 정렬이 지향해야 할 3대 표준을 정립했습니다:
 

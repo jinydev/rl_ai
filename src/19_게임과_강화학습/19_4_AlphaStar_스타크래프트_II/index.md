@@ -1,12 +1,12 @@
 ---
 layout: docs
-title: "18.4 AlphaStar (스타크래프트 II): 리그 트레이닝과 자기회귀 다중 행동 제어"
+title: "19.4 AlphaStar (스타크래프트 II): 리그 트레이닝과 자기회귀 다중 행동 제어"
 ---
 
-# 18.4 AlphaStar (스타크래프트 II): 리그 트레이닝과 자기회귀 다중 행동 제어
+# 19.4 AlphaStar (스타크래프트 II): 리그 트레이닝과 자기회귀 다중 행동 제어
 
-![18.4 AlphaStar 스타크래프트 II](./19_4_AlphaStar_스타크래프트_II.png)
-**그림 18-4** 전략적 가위바위보 순환 편향을 깨부수기 위해 Main Agent, Main Exploiter, League Exploiter로 편성된 3대 리그 트레이닝 부대를 지휘하는 사령관 도로시
+![19.4 AlphaStar 스타크래프트 II](./19_4_AlphaStar_스타크래프트_II.png)
+**그림 19-4** 전략적 가위바위보 순환 편향을 깨부수기 위해 Main Agent, Main Exploiter, League Exploiter로 편성된 3대 리그 트레이닝 부대를 지휘하는 사령관 도로시
 
 ---
 
@@ -17,7 +17,7 @@ title: "18.4 AlphaStar (스타크래프트 II): 리그 트레이닝과 자기회
 
 ---
 
-## 18.4.1 AlphaStar의 신경망 아키텍처 (멀티모달 인코딩)
+## 19.4.1 AlphaStar의 신경망 아키텍처 (멀티모달 인코딩)
 
 스타크래프트 II(Vinyals et al., Nature 2019)는 화면 이미지 픽셀만으로는 수백 개의 유닛 속성을 정확히 파악할 수 없습니다. 
 AlphaStar는 게임 엔진 인터페이스로부터 추출된 구조화된 데이터를 다음과 같이 3개 인코더로 나누어 처리합니다:
@@ -38,32 +38,32 @@ AlphaStar는 게임 엔진 인터페이스로부터 추출된 구조화된 데�
 
 ---
 
-## 18.4.2 포인터 네트워크(Pointer Network)와 자기회귀 행동 생성
+## 19.4.2 포인터 네트워크(Pointer Network)와 자기회귀 행동 생성
 
-$10^{26}$에 달하는 결합 행동을 한 번에 예측할 수 없으므로, 조건부 확률 체인 규칙(Chain Rule)을 적용하여 **순차적으로 분해하여 결정하는 자기회귀(Autoregressive) 정책**을 사용합니다:
+$10^{26}$ 에 달하는 결합 행동을 한 번에 예측할 수 없으므로, 조건부 확률 체인 규칙(Chain Rule)을 적용하여 **순차적으로 분해하여 결정하는 자기회귀(Autoregressive) 정책**을 사용합니다:
 
 $$
 \pi(A_t \mid S_t) = \pi(a^{\text{type}} \mid S_t) \times \pi(a^{\text{delay}} \mid S_t, a^{\text{type}}) \times \pi(a^{\text{unit}} \mid S_t, a^{\text{type}}) \times \pi(a^{\text{target}} \mid S_t, a^{\text{type}}, a^{\text{unit}})
 $$
 
-[식 18.3] 자기회귀 행동 분해 공식
+[식 19.3] 자기회귀 행동 분해 공식
 
 - **포인터 네트워크(Pointer Network)**: 내가 명령을 내릴 유닛이나 공격할 목표 유닛을 고를 때, 고정된 번호가 아니라 **현재 엔티티 인코더에 존재하는 유닛 벡터들에 Attention 가중치를 쏘아 특정 유닛을 직접 '지목(Point)'**합니다. 유닛이 몇 기가 있든 가변적인 수의 유닛을 자유자재로 선택할 수 있습니다.
 
 ---
 
-## 18.4.3 분산 강화학습 알고리즘: V-Trace와 UPGO
+## 19.4.3 분산 강화학습 알고리즘: V-Trace와 UPGO
 
 AlphaStar는 수천 개의 분산 게임 환경에서 비동기식으로 데이터를 수집하므로 다음 두 가지 고급 강화학습 기법을 적용했습니다:
 
 1. **V-Trace**:
-   - 데이터 수집 시점의 구형 정책 $\mu$와 현재 학습 중인 타깃 정책 $\pi$ 사이의 불일치를 잘라낸 중요도 샘플링(Truncated Importance Sampling)으로 보정하여 안정적인 가치 함수 갱신을 보장합니다.
+   - 데이터 수집 시점의 구형 정책 $\mu$ 와 현재 학습 중인 타깃 정책 $\pi$ 사이의 불일치를 잘라낸 중요도 샘플링(Truncated Importance Sampling)으로 보정하여 안정적인 가치 함수 갱신을 보장합니다.
 2. **UPGO (Unrealized Potential Generalized Option)**:
    - 승리한 경기 중에서도 가치 추정치보다 더 높은 성과를 낸 긍정적인 행동 궤적에 대해, 미래 보상이 높을 때만 선택적으로 부트스트래핑하여 좋은 전략을 공격적으로 학습합니다.
 
 ---
 
-## 18.4.4 리그 트레이닝 (League Training) 아키텍처
+## 19.4.4 리그 트레이닝 (League Training) 아키텍처
 
 단순한 셀프플레이는 "가위는 바위를 이기지 못하고 바위는 보를 이기지 못하는" **전략적 순환 편향(Non-transitive Cycles)**에 갇히기 쉽습니다. AlphaStar는 이를 타파하기 위해 서로 다른 목적 함수를 가진 3종류의 에이전트로 구성된 **리그(League)**를 운영했습니다:
 

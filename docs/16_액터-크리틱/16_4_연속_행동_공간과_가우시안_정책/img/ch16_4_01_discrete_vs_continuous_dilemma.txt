@@ -1,0 +1,13 @@
+[TAG LAYER]
+studio ghibli style, clean anime line art, 2D cel shading, masterpiece, best quality, pure solid white background, isolated cutout, soft contact shadow
+
+[PROMPT]
+Studio Ghibli 2D anime style, clean crisp dark espresso line art (#26211E), warm flat cel shading, storybook educational illustration, masterpiece. Dorothy comparing two controllers: in her left hand, a simple retro gamepad with 4 chunky discrete buttons (Up, Down, Left, Right); in her right hand, a precision smooth analog steering wheel with infinite 360-degree rotation and an analog throttle lever. Cat Jiny watches curious about continuous control. Pure solid clean white background (#FFFFFF), isolated character and prop cutout, subtle soft contact shadow at feet, centered, 1:1 square ratio, zero slide frames, no Japanese text.
+
+[NEGATIVE PROMPT]
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, dark background, blurry, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, extra fingers, garbled text, kanji, hiragana, katakana, japanese text
+
+[LORA INFO]
+Model: Dorothy Universe Master v1.0
+Aspect Ratio: 1:1 (1024x1024)
+Target: ch16_4_01_discrete_vs_continuous_dilemma

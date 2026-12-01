@@ -1870,7 +1870,7 @@
 
 <blockquote>
   <p><strong>도로시와 지니의 탐험 노트로 이해하기</strong>:
-“지금까지 우리는 모험할 때마다 ‘각 행동이 몇 점짜리인가?’(Q값)를 일일이 계산해서 가장 점수가 높은 길을 골랐어요. 그런데 만약 행동할 수 있는 선택지가 수억 개이거나 자동차 핸들 각도처럼 무한히 연속적인 각도라면 어떨까요? 모든 선택지의 점수를 계산하다가 날이 새고 말 거예요!
+“지금까지 우리는 모험할 때마다 ‘각 행동이 몇 점짜리인가?’($Q$ 값)를 일일이 계산해서 가장 점수가 높은 길을 골랐어요. 그런데 만약 행동할 수 있는 선택지가 수억 개이거나 자동차 핸들 각도처럼 무한히 연속적인 각도라면 어떨까요? 모든 선택지의 점수를 계산하다가 날이 새고 말 거예요!
 그래서 이번 15장에서는 점수 계산을 완전히 건너뛰고, 상태를 보자마자 ‘어느 행동을 취할 확률이 가장 높은지’ 정책 자체를 인공신경망으로 직접 학습하는 <strong>정책 기반 에이전트(Policy-based Agent)</strong>와 그 기초가 되는 <strong>REINFORCE 알고리즘</strong>을 탐험합니다!”</p>
 </blockquote>
 
@@ -1878,7 +1878,7 @@
 
 <h3 id="1-가치-기반의-한계와-새로운-패러다임의-필요성">1. 가치 기반의 한계와 새로운 패러다임의 필요성</h3>
 
-<p>우리가 12장까지 다루었던 Q-러닝, DQN, Double DQN 등은 모두 <strong>가치 기반 기법(Value-based Method)</strong>이었습니다:</p>
+<p>우리가 12장까지 다루었던 $Q$-러닝, DQN, Double DQN 등은 모두 <strong>가치 기반 기법(Value-based Method)</strong>이었습니다:</p>
 
 \[\text{상태 } s \xrightarrow{\quad} Q(s, a) \text{ 추정} \xrightarrow{\quad} a^* = \arg\max_a Q(s, a)\]
 
@@ -1887,7 +1887,7 @@
 <ol>
   <li><strong>연속 행동 공간(Continuous Action Space) 제어의 불가능</strong>:
     <ul>
-      <li>로봇 관절의 토크($[-10.0, 10.0]\,\text{Nm}$), 자율주행차의 조향각($[-180^\circ, 180^\circ]$)과 같은 연속적인 행동에서는 $\arg\max_a Q(s, a)$를 계산하기 위해 매 순간 무한개의 행동을 최적화 탐색해야 합니다.</li>
+      <li>로봇 관절의 토크($[-10.0, 10.0]\,\text{Nm}$), 자율주행차의 조향각($[-180^\circ, 180^\circ]$)과 같은 연속적인 행동에서는 $\arg\max_a Q(s, a)$ 를 계산하기 위해 매 순간 무한개의 행동을 최적화 탐색해야 합니다.</li>
     </ul>
   </li>
   <li><strong>확률적 최적 정책(Stochastic Policy) 학습의 한계</strong>:
@@ -1897,19 +1897,12 @@
   </li>
   <li><strong>가치 함수의 미세한 오차가 초래하는 정책 붕괴(Policy Chattering)</strong>:
     <ul>
-      <li>두 행동의 Q값이 $10.001$과 $10.000$처럼 근소한 차이만 나도 $\arg\max$ 연산자로 인해 행동 선택 확률이 $100\%$에서 $0\%$로 극단적으로 뒤집힙니다.</li>
+      <li>두 행동의 $Q$ 값이 $10.001$ 과 $10.000$ 처럼 근소한 차이만 나도 $\arg\max$ 연산자로 인해 행동 선택 확률이 $100\%$ 에서 $0\%$ 로 극단적으로 뒤집힙니다.</li>
     </ul>
   </li>
 </ol>
 
-<table>
-  <tbody>
-    <tr>
-      <td><strong>정책 기반 에이전트(Policy-based Agent)</strong>는 가치 함수를 거치지 않고, 상태 $s$를 입력받아 행동 $a$의 선택 확률 분포 $\pi_\theta(a</td>
-      <td>s)$를 인공신경망 파라미터 $\theta$로 직접 모델링하고 최적화합니다.</td>
-    </tr>
-  </tbody>
-</table>
+<p><strong>정책 기반 에이전트(Policy-based Agent)</strong>는 가치 함수를 거치지 않고, 상태 $s$ 를 입력받아 행동 $a$ 의 선택 확률 분포 $\pi_\theta(a \mid s)$ 를 인공신경망 파라미터 $\theta$ 로 직접 모델링하고 최적화합니다.</p>
 
 <hr />
 
@@ -1933,27 +1926,9 @@
   </li>
   <li><strong><a href="./15_3_정책_그래디언트_정리와_로그_미분_트릭/">15.3 정책 그래디언트 정리와 로그 미분 트릭</a></strong>:
     <ul>
-      <li>
-        <table>
-          <tbody>
-            <tr>
-              <td>Model-free 환경에서 전이 확률 $P(s’</td>
-              <td>s, a)$를 모를 때 목적 함수를 미분하는 수학적 원리</td>
-            </tr>
-          </tbody>
-        </table>
-      </li>
+      <li>Model-free 환경에서 전이 확률 $P(s’ \mid s, a)$ 를 모를 때 목적 함수를 미분하는 수학적 원리</li>
       <li>로그 미분 트릭(Log-Derivative Trick / Likelihood Ratio)</li>
-      <li>
-        <table>
-          <tbody>
-            <tr>
-              <td>환경 전이 역학의 기적적 소거(Cancellation of Dynamics)와 점수 함수(Score Function, $\nabla_\theta \log \pi_\theta(a</td>
-              <td>s)$)</td>
-            </tr>
-          </tbody>
-        </table>
-      </li>
+      <li>환경 전이 역학의 기적적 소거(Cancellation of Dynamics)와 점수 함수(Score Function, $\nabla_\theta \log \pi_\theta(a \mid s)$)</li>
     </ul>
   </li>
   <li><strong><a href="./15_4_REINFORCE_알고리즘과_분산_문제/">15.4 REINFORCE 알고리즘과 분산 문제</a></strong>:

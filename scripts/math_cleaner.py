@@ -194,6 +194,13 @@ def clean_slide_math(text: str) -> str:
     # 0. Strip metadata div blocks like <div align="right"><b>...</b></div>
     t = re.sub(r"<div\b[^>]*>.*?</div>", "", t, flags=re.IGNORECASE | re.DOTALL)
 
+    # 0.5. Protect inline code spans (`next_state`, `loss_pi`, etc.) from subscript/math mangling
+    code_placeholders = []
+    def _save_code(m):
+        code_placeholders.append(m.group(1))
+        return f"@@CODE{len(code_placeholders)-1}@@"
+    t = re.sub(r"`([^`\n]+)`", _save_code, t)
+
     # 1. HTML sup / sub conversions
     t = re.sub(r"<sup\b[^>]*>(.*?)</sup>", lambda m: to_superscript(m.group(1)), t, flags=re.IGNORECASE)
     t = re.sub(r"<sub\b[^>]*>(.*?)</sub>", lambda m: to_subscript(m.group(1)), t, flags=re.IGNORECASE)
@@ -206,9 +213,19 @@ def clean_slide_math(text: str) -> str:
     t = t.replace("\x0b", "\\v").replace("\x0c", "\\f")
     t = re.sub(r"₩([a-zA-Z]+)", r"\\\1", t)
 
-    # 4. LaTeX Greek symbols to Unicode (longer names first)
+    # 3.5. Strip display math delimiters and aligned environments
+    t = re.sub(r"\\begin\{(?:aligned|align\*?|equation\*?|cases)\}", "", t)
+    t = re.sub(r"\\end\{(?:aligned|align\*?|equation\*?|cases)\}", "", t)
+    t = t.replace("&=", "=")
+    t = re.sub(r"\\\\", " ; ", t)
+    t = re.sub(r"\\(?:left|right|Big|big|Bigg|bigg)\s*([\(\)\[\]\{\}|.])", lambda m: "" if m.group(1) == "." else m.group(1), t)
+    t = re.sub(r"\\(?:left|right|Big|big|Bigg|bigg)\\([\{\}])", r"\1", t)
+    t = re.sub(r"\\(?:quad|qquad|,|;|!)\b", " ", t)
+    t = re.sub(r"\\[,;!]", " ", t)
+
+    # 4. LaTeX Greek symbols to Unicode (longer names first; use (?![a-zA-Z]) because _ is a word char!)
     for cmd in sorted(GREEK_TO_UNICODE.keys(), key=len, reverse=True):
-        t = re.sub(rf"\\{cmd}\b", GREEK_TO_UNICODE[cmd], t)
+        t = re.sub(rf"\\{cmd}(?![a-zA-Z])", GREEK_TO_UNICODE[cmd], t)
 
     # 5. Fractions: \frac{A}{B} -> A / B or (A) / (B)
     while "\\frac" in t:
@@ -244,40 +261,51 @@ def clean_slide_math(text: str) -> str:
     # 6. Square roots: \sqrt{x} -> √(x)
     t = re.sub(r"\\sqrt\{([^{}]+)\}", r"√(\1)", t)
 
-    # 7. LaTeX Subscripts & Superscripts
+    # 7. LaTeX Subscripts & Superscripts (avoid mangling snake_case Python identifiers like next_state, loss_v)
     t = re.sub(r"\^\{([^{}]+)\}", lambda m: to_superscript(m.group(1)), t)
     t = re.sub(r"\^([0-9a-zA-Z*])", lambda m: to_superscript(m.group(1)), t)
     t = re.sub(r"_\{([^{}]+)\}", lambda m: to_subscript(m.group(1)), t)
-    t = re.sub(r"_([0-9a-zA-Z*])", lambda m: to_subscript(m.group(1)), t)
+    t = re.sub(r"(?<![a-z]{2})_([0-9a-zA-Z*])(?![a-zA-Z0-9_])", lambda m: to_subscript(m.group(1)), t)
 
-    # 8. Operators and relation symbols
-    t = re.sub(r"\\leftarrow|\\gets", "←", t)
-    t = re.sub(r"\\rightarrow|\\to", "→", t)
-    t = re.sub(r"\\leftrightarrow", "↔", t)
-    t = re.sub(r"\\approx", "≈", t)
-    t = re.sub(r"\\neq", "≠", t)
-    t = re.sub(r"\\leq|\\le", "≤", t)
-    t = re.sub(r"\\geq|\\ge", "≥", t)
-    t = re.sub(r"\\times", "×", t)
-    t = re.sub(r"\\cdot", "·", t)
-    t = re.sub(r"\\sum\b", "∑", t)
-    t = re.sub(r"\\prod\b", "∏", t)
-    t = re.sub(r"\\infty\b", "∞", t)
-    t = re.sub(r"\\pm\b", "±", t)
-    t = re.sub(r"\\in\b", "∈", t)
-    t = re.sub(r"\\notin\b", "∉", t)
+    # 8. Operators and relation symbols (use (?![a-zA-Z]) because _ is a word char!)
+    t = re.sub(r"\\implies(?![a-zA-Z])", "⇒", t)
+    t = re.sub(r"\\leftarrow|\\gets(?![a-zA-Z])", "←", t)
+    t = re.sub(r"\\rightarrow|\\to(?![a-zA-Z])", "→", t)
+    t = re.sub(r"\\leftrightarrow(?![a-zA-Z])", "↔", t)
+    t = re.sub(r"\\approx(?![a-zA-Z])", "≈", t)
+    t = re.sub(r"\\equiv(?![a-zA-Z])", "≡", t)
+    t = re.sub(r"\\neq(?![a-zA-Z])", "≠", t)
+    t = re.sub(r"\\leq|\\le(?![a-zA-Z])", "≤", t)
+    t = re.sub(r"\\geq|\\ge(?![a-zA-Z])", "≥", t)
+    t = re.sub(r"\\times(?![a-zA-Z])", "×", t)
+    t = re.sub(r"\\cdot(?![a-zA-Z])", "·", t)
+    t = re.sub(r"\\sum(?![a-zA-Z])", "∑", t)
+    t = re.sub(r"\\prod(?![a-zA-Z])", "∏", t)
+    t = re.sub(r"\\infty(?![a-zA-Z])", "∞", t)
+    t = re.sub(r"\\pm(?![a-zA-Z])", "±", t)
+    t = re.sub(r"\\in(?![a-zA-Z])", "∈", t)
+    t = re.sub(r"\\notin(?![a-zA-Z])", "∉", t)
+    t = re.sub(r"\\sim(?![a-zA-Z])", "~", t)
+    t = re.sub(r"\\mid(?![a-zA-Z])", "|", t)
+    t = re.sub(r"\\dots(?![a-zA-Z])|\\cdots(?![a-zA-Z])|\\ldots(?![a-zA-Z])", "…", t)
 
     # 9. Text formatting wrappers inside formulas
-    t = re.sub(r"\\(text|mathbf|mathit|mathrm|bm|operatorname)\{([^{}]+)\}", r"\2", t)
+    t = re.sub(r"\\(text|mathbf|mathit|mathrm|mathcal|bm|operatorname)\{([^{}]+)\}", r"\2", t)
     t = re.sub(r"\\mathbb\{E\}", "E", t)
+    t = re.sub(r"\\mathbb\{P\}", "P", t)
     t = re.sub(r"\\mathbb\{R\}", "ℝ", t)
-    t = re.sub(r"\\max\b", "max", t)
-    t = re.sub(r"\\min\b", "min", t)
-    t = re.sub(r"\\argmax|\\arg\\max", "argmax", t)
+    t = re.sub(r"\\exp(?![a-zA-Z])", "exp", t)
+    t = re.sub(r"\\log(?![a-zA-Z])", "log", t)
+    t = re.sub(r"\\max(?![a-zA-Z])", "max", t)
+    t = re.sub(r"\\min(?![a-zA-Z])", "min", t)
+    t = re.sub(r"\\arg\\max(?![a-zA-Z])|\\argmax(?![a-zA-Z])", "argmax", t)
 
-    # 10. Strip dollar delimiters ($ ... $ or $$ ... $$)
+    # 10. Strip dollar delimiters ($ ... $ or $$ ... $$ or standalone $$)
     t = re.sub(r"\$\$(.*?)\$\$", r"\1", t, flags=re.DOTALL)
     t = re.sub(r"\$(.*?)\$", r"\1", t)
+    t = t.replace("$$", "").replace("$", "")
+    # Clean stray empty braces left from LaTeX subscript/superscript or formatting
+    t = re.sub(r"\{([^{}]+)\}", r"\1", t)
 
     # 11. Inline code backticks: `code` -> code
     t = re.sub(r"`([^`\n]+)`", r"\1", t)
@@ -296,6 +324,10 @@ def clean_slide_math(text: str) -> str:
     # 15. Clean any remaining raw LaTeX backslashes attached to word identifiers
     t = re.sub(r"\\([a-zA-Z]+)", r"\1", t)
     t = t.replace("\\", "")
+
+    # 15.5. Restore protected inline code spans intact
+    for idx, code_val in enumerate(code_placeholders):
+        t = t.replace(f"@@CODE{idx}@@", code_val)
 
     # 16. Normalize extra spaces
     t = re.sub(r"[ \t]+", " ", t)
@@ -337,6 +369,8 @@ def clean_notes_math(text: str) -> str:
         korean_parts = [_int_to_korean(int(p)) for p in parts]
         return "점".join(korean_parts)
     t = re.sub(r"\b\d+(?:\.\d+)+\b", dotted_num_repl, t)
+    # CHAPTER 13 -> 챕터 십삼
+    t = re.sub(r"\bCHAPTER\s+(\d+)\b", lambda m: f"챕터 {_int_to_korean(int(m.group(1)))}", t, flags=re.IGNORECASE)
 
     # Specific Chapter 9 math & RL terms
     t = re.sub(r"\bQ\s*\(\s*s\s*,\s*a\s*\)", "큐 에스 에이", t)

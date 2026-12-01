@@ -1,12 +1,12 @@
 ---
 layout: docs
-title: "17.5 GRPO와 추론형 LLM 정렬: DeepSeek-R1의 혁신과 상대적 그룹 보상"
+title: "18.5 GRPO와 추론형 LLM 정렬: DeepSeek-R1의 혁신과 상대적 그룹 보상"
 ---
 
-# 17.5 GRPO와 추론형 LLM 정렬: DeepSeek-R1의 혁신과 상대적 그룹 보상
+# 18.5 GRPO와 추론형 LLM 정렬: DeepSeek-R1의 혁신과 상대적 그룹 보상
 
-![17.5 GRPO와 추론형 LLM 정렬](./18_5_GRPO와_추론형_LLM_정렬.png)
-**그림 17-5** 복잡한 수학 추론 문제에 대해 4개의 서로 다른 사고의 사슬(Chain of Thought)을 생성하고, 별도의 Critic 없이 그룹 내 상대적 우열을 비교하여 최적의 풀이 경로를 찾아내는 도로시와 토토
+![18.5 GRPO와 추론형 LLM 정렬](./18_5_GRPO와_추론형_LLM_정렬.png)
+**그림 18-5** 복잡한 수학 추론 문제에 대해 4개의 서로 다른 사고의 사슬(Chain of Thought)을 생성하고, 별도의 Critic 없이 그룹 내 상대적 우열을 비교하여 최적의 풀이 경로를 찾아내는 도로시와 토토
 
 ---
 
@@ -18,7 +18,7 @@ title: "17.5 GRPO와 추론형 LLM 정렬: DeepSeek-R1의 혁신과 상대적 �
 
 ---
 
-## 17.5.1 추론형 언어모델(Reasoning LLMs)의 도래와 강화학습
+## 18.5.1 추론형 언어모델(Reasoning LLMs)의 도래와 강화학습
 
 OpenAI o1 및 **DeepSeek-R1(2025)**의 등장은 대형언어모델 정렬 패러다임을 '단순한 예의 바른 대화'에서 **'수학, 코딩, 과학적 추론(Reasoning) 능력의 자가 강화'**로 완전히 전환시켰습니다.
 
@@ -27,15 +27,15 @@ OpenAI o1 및 **DeepSeek-R1(2025)**의 등장은 대형언어모델 정렬 패�
 
 ---
 
-## 17.5.2 GRPO (Group Relative Policy Optimization)의 수학적 원리
+## 18.5.2 GRPO (Group Relative Policy Optimization)의 수학적 원리
 
 DeepSeek 연구진이 고안한 **GRPO**는 PPO의 가장 큰 병목이었던 **가치 네트워크(Critic)를 완전히 제거**하여 GPU 메모리를 대폭 절감하면서도, PPO의 클리핑 안정성을 그대로 유지한 혁신적 알고리즘입니다:
 
 ### 1) 그룹 샘플링 (Group Generation)
-하나의 질문 프롬프트 $q$에 대해, 이전 정책 $\pi_{\theta_{\text{old}}}$로부터 **$G$개의 서로 다른 응답 후보군 $\{o_1, o_2, \dots, o_G\}$을 동시에 병렬 생성**합니다.
+하나의 질문 프롬프트 $q$ 에 대해, 이전 정책 $\pi_{\theta_{\text{old}}}$ 로부터 **$G$ 개의 서로 다른 응답 후보군 $\{o_1, o_2, \dots, o_G\}$ 을 동시에 병렬 생성**합니다.
 
 ### 2) 그룹 내 상대적 어드밴티지(Advantage) 산출
-각 출력 $o_i$에 대해 규칙 기반 검증기(정답 여부, 포맷 준수 여부)가 채점한 보상 점수 $r_i$를 구한 뒤, **해당 그룹의 표본 평균과 표준편차를 사용하여 어드밴티지를 직접 계산**합니다:
+각 출력 $o_i$ 에 대해 규칙 기반 검증기(정답 여부, 포맷 준수 여부)가 채점한 보상 점수 $r_i$ 를 구한 뒤, **해당 그룹의 표본 평균과 표준편차를 사용하여 어드밴티지를 직접 계산**합니다:
 
 $$
 \bar{r} = \frac{1}{G} \sum_{i=1}^G r_i, \quad \sigma_r = \sqrt{\frac{1}{G} \sum_{i=1}^G (r_i - \bar{r})^2}
@@ -44,29 +44,29 @@ $$
 \hat{A}_i = \frac{r_i - \bar{r}}{\sigma_r + \epsilon}
 $$
 
-[식 17.8] GRPO의 그룹 상대적 어드밴티지 계산 공식
+[식 18.8] GRPO의 그룹 상대적 어드밴티지 계산 공식
 
 - **Critic 네트워크가 전혀 필요 없습니다!**
-- 같은 질문에 대해 생성된 $G$개의 답변들 사이의 상대적 편차 자체가 곧 자연스러운 어드밴티지가 됩니다.
+- 같은 질문에 대해 생성된 $G$ 개의 답변들 사이의 상대적 편차 자체가 곧 자연스러운 어드밴티지가 됩니다.
 
 ---
 
-## 17.5.3 GRPO의 목적 함수
+## 18.5.3 GRPO의 목적 함수
 
 GRPO는 PPO-Clip 형태의 클리핑을 적용하면서, 기준 정책과의 KL 발산 역시 역방향 정규화(Unbiased Estimator)로 우아하게 통합합니다:
 
 $$
-\mathcal{J}_{\text{GRPO}}(\theta) = \mathbb{E}_{\substack{q \sim P(Q) \\ \{o_i\}_{i=1}^G \sim \pi_{\theta_{\text{old}}}(O \mid q)}} \left[ \frac{1}{G} \sum_{i=1}^G \frac{1}{|o_i|} \sum_{t=1}^{|o_i|} \left( \min\left( \frac{\pi_\theta(o_{i, t} \mid q, o_{i, <t})}{\pi_{\theta_{\text{old}}}(o_{i, t} \mid q, o_{i, <t})} \hat{A}_i, \; \text{clip}\left( \frac{\pi_\theta}{\pi_{\theta_{\text{old}}}}, 1-\epsilon, 1+\epsilon \right) \hat{A}_i \right) - \beta D_{\text{KL}}(\pi_\theta \parallel \pi_{\text{ref}}) \right) \right]
+\mathcal{J}_{\text{GRPO}}(\theta) = \mathbb{E}_{\substack{q \sim P(Q) \\ \{o_i\}_{i=1}^G \sim \pi_{\theta_{\text{old}}}(O \mid q)}} \left[ \frac{1}{G} \sum_{i=1}^G \frac{1}{ \mid o_i|} \sum_{t=1}^{ \mid o_i|} \left( \min\left( \frac{\pi_\theta(o_{i, t} \mid q, o_{i, <t})}{\pi_{\theta_{\text{old}}}(o_{i, t} \mid q, o_{i, <t})} \hat{A}_i, \; \text{clip}\left( \frac{\pi_\theta}{\pi_{\theta_{\text{old}}}}, 1-\epsilon, 1+\epsilon \right) \hat{A}_i \right) - \beta D_{\text{KL}}(\pi_\theta \parallel \pi_{\text{ref}}) \right) \right]
 $$
 
-[식 17.9] GRPO 최종 목적 함수
+[식 18.9] GRPO 최종 목적 함수
 
 ---
 
-## 17.5.4 과정 보상 모델 (PRM)과 AI 피드백 (RLAIF)
+## 18.5.4 과정 보상 모델 (PRM)과 AI 피드백 (RLAIF)
 
 - **결과 보상 모델 (ORM: Outcome Reward Model)**:
-  - 수식이 10줄일 때 최종 답만 맞으면 $+1$, 틀리면 $0$을 줍니다. 중간에 치명적인 논리 오류가 있어도 우연히 답이 맞으면 잘못된 풀이를 보상하는 문제가 생깁니다.
+  - 수식이 10줄일 때 최종 답만 맞으면 $+1$, 틀리면 $0$ 을 줍니다. 중간에 치명적인 논리 오류가 있어도 우연히 답이 맞으면 잘못된 풀이를 보상하는 문제가 생깁니다.
 - **과정 보상 모델 (PRM: Process Reward Model)**:
   - 수학 문제의 매 단계(Step-by-step)마다 논리적 타당성을 채점합니다. 모델이 올바른 사고 궤적을 밟아가도록 정밀 유도합니다.
 - **RLAIF (RL from AI Feedback)**:

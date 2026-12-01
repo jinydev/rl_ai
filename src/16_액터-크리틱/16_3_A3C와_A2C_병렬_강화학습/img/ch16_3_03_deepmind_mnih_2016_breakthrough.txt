@@ -1,0 +1,13 @@
+[TAG LAYER]
+studio ghibli style, clean anime line art, 2D cel shading, masterpiece, best quality, pure solid white background, isolated cutout, soft contact shadow
+
+[PROMPT]
+Studio Ghibli 2D anime style, clean crisp dark espresso line art (#26211E), warm flat cel shading, storybook educational illustration, masterpiece. Professor Hojin (youthful early 40s Korean professor, thin wire glasses, navy polo shirt) in a high-tech AI research lab, demonstrating multiple CPU worker threads on a multi-screen terminal displaying Atari game simulators to Dorothy and cat Jiny. A banner on the wall reads 'DeepMind A3C 2016'. Pure solid clean white background (#FFFFFF), isolated character and prop cutout, subtle soft contact shadow at feet, centered, 1:1 square ratio, zero slide frames, no Japanese text.
+
+[NEGATIVE PROMPT]
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, dark background, blurry, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, extra fingers, garbled text, kanji, hiragana, katakana, japanese text
+
+[LORA INFO]
+Model: Dorothy Universe Master v1.0
+Aspect Ratio: 1:1 (1024x1024)
+Target: ch16_3_03_deepmind_mnih_2016_breakthrough

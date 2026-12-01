@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece. A bustling circular 3-step workflow diagram brought to life with characters. At the center stands a glowing blue Master Brain pedestal (Global Network). Three industrious mini Dorothy worker agents run along curved arrow tracks: Worker 1 gathers glowing TD-error crystals, Worker 2 runs to the central brain to deposit gradients without waiting, and Worker 3 runs back carrying freshly copied master blueprints. Pure solid clean white background (#FFFFFF), isolated conceptual diagram cutout, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Global Master Brain pedestal, 3 mini Dorothy worker runners on circular tracks, gradients crystals, blueprint copies, Ghibli cel shading, 1:1 square white background

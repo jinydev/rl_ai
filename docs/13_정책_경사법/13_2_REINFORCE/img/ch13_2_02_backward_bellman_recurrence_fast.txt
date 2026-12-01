@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece. The speed of backward Bellman recurrence: G_t = R_t + gamma * G_{t+1} in O(T). Jiny the tuxedo cat wearing running sneakers zips backwards along the timeline from T to 0 with lightning speed, smoothly accumulating future returns in a single linear pass. A glowing stopwatch shows 'Time: O(T) Ultra Fast!'. Dorothy and Toto cheer at the elegant shortcut. Pure solid clean white background (#FFFFFF), isolated presentation graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Jiny cat running backward along timeline accumulating G_t in O(T), ultra fast stopwatch, cheering Dorothy and Toto, Ghibli cel shading, 1:1 square white background

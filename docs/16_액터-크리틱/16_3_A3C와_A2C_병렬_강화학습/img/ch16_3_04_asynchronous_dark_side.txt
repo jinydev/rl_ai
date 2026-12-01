@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece. The subtle hidden dark side of asynchronous updates. Dorothy and Jiny look puzzled and concerned as glowing data cables connecting parallel workers to the central brain become tangled in knots, with occasional yellow error sparks and conflicting signals. A small dark raincloud with question marks hovers over the desk, illustrating the unexpected complexity of thread race conditions and stale information. Pure solid clean white background (#FFFFFF), isolated presentation graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Dorothy and Jiny looking concerned, tangled glowing data cables, yellow error sparks, stale gradient dilemma, Ghibli cel shading, 1:1 square white background

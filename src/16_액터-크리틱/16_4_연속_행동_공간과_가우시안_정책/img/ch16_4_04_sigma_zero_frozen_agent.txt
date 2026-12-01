@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece. The danger of standard deviation collapsing to zero (sigma -> 0). A mechanical pendulum arm is rusted tight with a giant zero-shaped lock 'sigma = 0', completely unable to swing or discover new possibilities. Toto the cream-white puppy sniffs at the frozen gear curiously, and Jiny the cat points with a ruler at the flat, collapsed distribution line on a graph paper. Pure solid clean white background (#FFFFFF), isolated presentation graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Mechanical pendulum locked with sigma=0, collapsed flat distribution, Jiny cat and Toto puppy, Ghibli cel shading, 1:1 square white background

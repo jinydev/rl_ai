@@ -30,7 +30,7 @@ title: "15.5 카트폴 실전 예제 구현"
   - `1`: 카트를 오른쪽으로 밀기 (Push cart to the right)
 * **보상 및 종료 조건**:
   - 막대가 쓰러지지 않고 버티는 매 스텝마다 **`+1.0`** 보상 획득.
-  - 막대 각도가 $\pm 12^\circ$를 벗어나거나 카트가 $\pm 2.4$ 범위를 이탈하면 에피소드 즉시 실패 종료 (`terminated`).
+  - 막대 각도가 $\pm 12^\circ$ 를 벗어나거나 카트가 $\pm 2.4$ 범위를 이탈하면 에피소드 즉시 실패 종료 (`terminated`).
   - 최대 500스텝을 버텨내면 환경 해결로 간주 (`truncated`).
 
 ---
@@ -61,7 +61,7 @@ class PolicyNetwork(nn.Module):
 
 ### 3. 확률적 행동 샘플링과 로그 확률 추적
 
-`torch.distributions.Categorical` 클래스를 사용하면 신경망이 출력한 확률 분포에서 행동을 무작위 샘플링하고, 해당 행동의 로그 확률($\log \pi(a|s)$)을 한 줄로 계산할 수 있습니다:
+`torch.distributions.Categorical` 클래스를 사용하면 신경망이 출력한 확률 분포에서 행동을 무작위 샘플링하고, 해당 행동의 로그 확률($\log \pi(a \mid s)$)을 한 줄로 계산할 수 있습니다:
 
 ```python
 from torch.distributions import Categorical
@@ -84,9 +84,13 @@ def select_action(self, state):
 
 ### 4. 반환값 $G_t$ 역순 계산 및 정규화
 
-에피소드가 끝난 뒤 수집된 보상 리스트 `rewards = [r_1, r_2, ..., r_T]`를 뒤에서부터 역순으로 순회하며 할인 누적 반환값 $G_t$를 효율적으로 구합니다:
+에피소드가 끝난 뒤 수집된 보상 리스트 `rewards = [r_1, r_2, ..., r_T]`를 뒤에서부터 역순으로 순회하며 할인 누적 반환값 $G_t$ 를 효율적으로 구합니다:
 
-$$G_t = r_{t+1} + \gamma G_{t+1}$$
+
+$$
+G_t = r_{t+1} + \gamma G_{t+1}
+$$
+
 
 ```python
 discounted_returns = []
@@ -106,9 +110,13 @@ if len(returns) > 1:
 
 ### 5. 정책 손실 함수 계산 및 파라미터 갱신
 
-파이토치의 기본 옵티마이저는 손실 최소화(경사하강법)를 수행하므로, 목적 함수 $J(\theta) = \sum \log \pi(a_t|s_t) G_t$에 음수 부호를 취한 **서로게이트 손실(Surrogate Loss)**을 정의합니다:
+파이토치의 기본 옵티마이저는 손실 최소화(경사하강법)를 수행하므로, 목적 함수 $J(\theta) = \sum \log \pi(a_t \mid s_t) G_t$ 에 음수 부호를 취한 **서로게이트 손실(Surrogate Loss)**을 정의합니다:
 
-$$\mathcal{L}(\theta) = - \sum_{t=0}^{T-1} \log \pi_\theta(a_t \mid s_t) \cdot G_t$$
+
+$$
+\mathcal{L}(\theta) = - \sum_{t=0}^{T-1} \log \pi_\theta(a_t \mid s_t) \cdot G_t
+$$
+
 
 ```python
 policy_loss = []

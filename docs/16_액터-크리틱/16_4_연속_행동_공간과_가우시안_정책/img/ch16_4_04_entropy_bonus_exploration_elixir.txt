@@ -1,0 +1,11 @@
+TAG LAYER:
+Studio Ghibli 2D anime style, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece, pure solid clean white background (#FFFFFF), isolated cutout graphic, subtle contact shadow at feet, 1:1 square ratio, no slide borders, no text banners, no Japanese text.
+
+PROMPT:
+Studio Ghibli 2D anime style, 2D animation aesthetic, clean crisp dark espresso brown line art (#26211E), warm vibrant flat cel shading, storybook educational illustration, masterpiece. The miracle elixir of curiosity: Entropy Bonus (beta * H). Professor Hojin (early 40s Korean professor, smooth skin, stylish salt-and-pepper hair, round glasses, plain navy polo shirt) holds a glowing golden flask labeled 'Entropy Bonus H', gently pouring a drop of warm radiant light onto the frozen robot. As the elixir touches the gears, vibrant rainbow sparks burst forth, melting the ice and restoring the robot's lively exploration spirit. Dorothy claps happily. Pure solid clean white background (#FFFFFF), isolated emotional science illustration, subtle contact shadow at feet, 1:1 square ratio, no SNU badge, no slide borders, no Japanese text.
+
+NEGATIVE PROMPT:
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, text containers, powerpoint template, dark background, blurry, low resolution, extra fingers, deformed hands, mutated limbs, garbled text, kanji, hiragana, katakana, japanese text, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, spots on dog, multi-colored dog fur, duplicate cats, watermark
+
+LORA INFO:
+Professor Hojin early 40s navy polo pouring glowing golden Entropy Bonus elixir, melting ice on robot, Dorothy cheering, Ghibli cel shading, 1:1 square white background

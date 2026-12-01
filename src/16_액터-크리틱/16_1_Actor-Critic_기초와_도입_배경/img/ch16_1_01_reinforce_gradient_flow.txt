@@ -1,0 +1,13 @@
+[TAG LAYER]
+studio ghibli style, clean anime line art, 2D cel shading, masterpiece, best quality, pure solid white background, isolated cutout, soft contact shadow
+
+[PROMPT]
+Studio Ghibli 2D anime style, clean crisp dark espresso line art (#26211E), warm flat cel shading, storybook educational illustration, masterpiece. Dorothy in her denim overalls holding a brass magnifying glass, inspecting glowing log-probability arrows along a stepping stone trajectory, while Professor Hojin (youthful early 40s Korean professor, smooth skin, stylish salt-and-pepper hair, thin round glasses, solid navy polo shirt) kindly points to a large wooden treasure chest labeled G_t at the end of the path. Cat assistant Jiny in cute tuxedo fur and mini glasses sits beside them watching attentively. Pure solid clean white background (#FFFFFF), isolated character and prop cutout, subtle soft contact shadow at feet, centered, 1:1 square ratio, zero slide frames, no Japanese text.
+
+[NEGATIVE PROMPT]
+3d, photorealistic, realistic photograph, 3d cgi render, oil painting, presentation slide frame, slide border, title banner, dark background, blurry, wrinkles, old man, elderly, snu, snu badge, snu logo, name tag, extra fingers, garbled text, kanji, hiragana, katakana, japanese text
+
+[LORA INFO]
+Model: Dorothy Universe Master v1.0
+Aspect Ratio: 1:1 (1024x1024)
+Target: ch16_1_01_reinforce_gradient_flow
